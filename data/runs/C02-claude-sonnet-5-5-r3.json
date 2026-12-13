@@ -1,0 +1,2293 @@
+{
+ "case": "C02",
+ "run": 3,
+ "model": "claude-sonnet-5-5",
+ "prompt": "p1",
+ "pipeline": "v2",
+ "started": "2026-12-13T12:29:07+00:00",
+ "attempts": [
+  {
+   "attempt": 1,
+   "feedback": [],
+   "record": {
+    "policy": {
+     "insurer": {
+      "value": "Cedarpoint General Insurance",
+      "quote": "Cedarpoint General Insurance",
+      "page": 1
+     },
+     "policy_number": {
+      "value": "CG-20931-ON",
+      "quote": "CG-20931-ON",
+      "page": 1
+     },
+     "effective_date": {
+      "value": "2026-01-09",
+      "quote": "2026/01/09",
+      "page": 1
+     },
+     "expiry_date": {
+      "value": "2027-01-09",
+      "quote": "2027/01/09 12:01 a.m.",
+      "page": 1
+     },
+     "date_prepared": {
+      "value": "2025-12-18",
+      "quote": "2025/12/18",
+      "page": 1
+     },
+     "broker": {
+      "value": "Kingsmere Insurance Brokers",
+      "quote": "Kingsmere Insurance Brokers",
+      "page": 1
+     }
+    },
+    "named_insured": {
+     "name": {
+      "value": "Marcus Oyelaran",
+      "quote": "Marcus Oyelaran, 7 Quarry Ridge Lane, Hamilton ON L9C 0B6",
+      "page": 1
+     },
+     "address": {
+      "value": "7 Quarry Ridge Lane, Hamilton ON L9C 0B6",
+      "quote": "7 Quarry Ridge Lane, Hamilton ON L9C 0B6",
+      "page": 1
+     }
+    },
+    "autos": [
+     {
+      "auto": 1,
+      "model_year": {
+       "value": 2025,
+       "quote": "2025 Honda",
+       "page": 1
+      },
+      "make": {
+       "value": "Honda",
+       "quote": "2025 Honda",
+       "page": 1
+      },
+      "model_body": {
+       "value": "CR-V EX-L 4DR SUV",
+       "quote": "CR-V EX-L 4DR SUV",
+       "page": 1
+      },
+      "vin": {
+       "value": "2HKRS3H7XSH302177",
+       "quote": "2HKRS3H7XSH302177",
+       "page": 1
+      },
+      "purchase_price": {
+       "value": 44850,
+       "quote": "New $44,850",
+       "page": 1
+      },
+      "annual_km": {
+       "value": 16000,
+       "quote": "16,000 km",
+       "page": 2
+      },
+      "commute_km": {
+       "value": 22,
+       "quote": "22 km",
+       "page": 2
+      },
+      "lienholder": {
+       "value": "Honda Financial Services",
+       "quote": "Honda Financial Services",
+       "page": 2
+      }
+     },
+     {
+      "auto": 2,
+      "model_year": {
+       "value": 2018,
+       "quote": "2018 Mazda",
+       "page": 1
+      },
+      "make": {
+       "value": "Mazda",
+       "quote": "2018 Mazda",
+       "page": 1
+      },
+      "model_body": {
+       "value": "MAZDA3 GS 4DR SEDAN",
+       "quote": "MAZDA3 GS 4DR SEDAN",
+       "page": 1
+      },
+      "vin": {
+       "value": "3MZBN1U75JM219443",
+       "quote": "3MZBN1U75JM219443",
+       "page": 1
+      },
+      "purchase_price": {
+       "value": 19200,
+       "quote": "$19,200",
+       "page": 1
+      },
+      "annual_km": {
+       "value": 9000,
+       "quote": "9,000 km",
+       "page": 2
+      },
+      "commute_km": {
+       "value": 0,
+       "quote": "0 km",
+       "page": 2
+      },
+      "lienholder": {
+       "value": null,
+       "quote": null,
+       "page": null
+      }
+     }
+    ],
+    "drivers": [
+     {
+      "driver": 1,
+      "name": {
+       "value": "Marcus Oyelaran",
+       "quote": "Marcus Oyelaran 41",
+       "page": 2
+      },
+      "age": {
+       "value": 41,
+       "quote": "Marcus Oyelaran 41",
+       "page": 2
+      },
+      "marital_status": {
+       "value": "Married",
+       "quote": "41 Married 23",
+       "page": 2
+      },
+      "years_licensed": {
+       "value": 23,
+       "quote": "Married 23",
+       "page": 2
+      },
+      "principal": {
+       "value": "1",
+       "quote": "Marcus Oyelaran 41 Married 23 1 2 0 0 0",
+       "page": 2
+      },
+      "secondary": {
+       "value": "2",
+       "quote": "Marcus Oyelaran 41 Married 23 1 2 0 0 0",
+       "page": 2
+      },
+      "occasional": {
+       "value": "",
+       "quote": "Marcus Oyelaran 41 Married 23 1 2 0 0 0",
+       "page": 2
+      },
+      "excluded": {
+       "value": "",
+       "quote": "Marcus Oyelaran 41 Married 23 1 2 0 0 0",
+       "page": 2
+      },
+      "conv_serious": {
+       "value": 0,
+       "quote": "Marcus Oyelaran 41 Married 23 1 2 0 0 0",
+       "page": 2
+      },
+      "conv_major": {
+       "value": 0,
+       "quote": "Marcus Oyelaran 41 Married 23 1 2 0 0 0",
+       "page": 2
+      },
+      "conv_minor": {
+       "value": 0,
+       "quote": "Marcus Oyelaran 41 Married 23 1 2 0 0 0",
+       "page": 2
+      }
+     },
+     {
+      "driver": 2,
+      "name": {
+       "value": "Danielle Oyelaran",
+       "quote": "Danielle Oyelaran 39",
+       "page": 2
+      },
+      "age": {
+       "value": 39,
+       "quote": "Danielle Oyelaran 39",
+       "page": 2
+      },
+      "marital_status": {
+       "value": "Married",
+       "quote": "39 Married 21",
+       "page": 2
+      },
+      "years_licensed": {
+       "value": 21,
+       "quote": "Married 21",
+       "page": 2
+      },
+      "principal": {
+       "value": "2",
+       "quote": "Danielle Oyelaran 39 Married 21 2 1 0 0 1",
+       "page": 2
+      },
+      "secondary": {
+       "value": "1",
+       "quote": "Danielle Oyelaran 39 Married 21 2 1 0 0 1",
+       "page": 2
+      },
+      "occasional": {
+       "value": "",
+       "quote": "Danielle Oyelaran 39 Married 21 2 1 0 0 1",
+       "page": 2
+      },
+      "excluded": {
+       "value": "",
+       "quote": "Danielle Oyelaran 39 Married 21 2 1 0 0 1",
+       "page": 2
+      },
+      "conv_serious": {
+       "value": 0,
+       "quote": "Danielle Oyelaran 39 Married 21 2 1 0 0 1",
+       "page": 2
+      },
+      "conv_major": {
+       "value": 0,
+       "quote": "Danielle Oyelaran 39 Married 21 2 1 0 0 1",
+       "page": 2
+      },
+      "conv_minor": {
+       "value": 1,
+       "quote": "Danielle Oyelaran 39 Married 21 2 1 0 0 1",
+       "page": 2
+      }
+     }
+    ],
+    "coverages": [
+     {
+      "auto": 1,
+      "line": "bodily_injury",
+      "selected": true,
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 698,
+      "quote": "Liability Limit $2,000,000 $2,000,000 Bodily Injury $698 $604",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "property_damage",
+      "selected": true,
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 162,
+      "quote": "Liability Limit $2,000,000 $2,000,000 Bodily Injury $698 $604 Property Damage $162 $150",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "ab_standard",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 417,
+      "quote": "Accident Benefits (Standard Benefits) As stated in Section 4 of Policy $417",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "uninsured_automobile",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 24,
+      "quote": "Uninsured Automobile As stated in Section 5 of Policy $24",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "dcpd",
+      "selected": true,
+      "limit": null,
+      "deductible": 0,
+      "premium": 233,
+      "quote": "Direct Compensation - Property Damage Deductible $0 Premium $233",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "comprehensive",
+      "selected": true,
+      "limit": null,
+      "deductible": 500,
+      "premium": 248,
+      "quote": "Comprehensive (excluding Collision or Deductible $500 Premium $248",
+      "page": 2
+     },
+     {
+      "auto": 1,
+      "line": "collision",
+      "selected": true,
+      "limit": null,
+      "deductible": 1000,
+      "premium": 721,
+      "quote": "Collision or Upset Deductible $1,000 Premium $721",
+      "page": 2
+     },
+     {
+      "auto": 2,
+      "line": "bodily_injury",
+      "selected": true,
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 604,
+      "quote": "Liability Limit $2,000,000 $2,000,000 Bodily Injury $698 $604",
+      "page": 1
+     },
+     {
+      "auto": 2,
+      "line": "property_damage",
+      "selected": true,
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 150,
+      "quote": "Liability Limit $2,000,000 $2,000,000 Bodily Injury $698 $604 Property Damage $162 $150",
+      "page": 1
+     },
+     {
+      "auto": 2,
+      "line": "ab_standard",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 402,
+      "quote": "As stated in Section 4 of Policy $402",
+      "page": 1
+     },
+     {
+      "auto": 2,
+      "line": "uninsured_automobile",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 24,
+      "quote": "As stated in Section 5 of Policy $24 Direct Compensation",
+      "page": 1
+     },
+     {
+      "auto": 2,
+      "line": "dcpd",
+      "selected": true,
+      "limit": null,
+      "deductible": 0,
+      "premium": 201,
+      "quote": "Deductible $0 Premium $201",
+      "page": 1
+     },
+     {
+      "auto": 2,
+      "line": "specified_perils",
+      "selected": true,
+      "limit": null,
+      "deductible": 500,
+      "premium": 58,
+      "quote": "Not purchased Deductible $500 Premium $58",
+      "page": 1
+     }
+    ],
+    "endorsements": [
+     {
+      "auto": 1,
+      "form": "OPCF 43",
+      "title": "Removing Depreciation Deduction",
+      "limit": null,
+      "premium": 89,
+      "quote": "OPCF 43 Removing Depreciation Deduction $89",
+      "page": 2
+     },
+     {
+      "auto": 1,
+      "form": "OPCF 44R",
+      "title": "Family Protection Coverage",
+      "limit": null,
+      "premium": 27,
+      "quote": "1 OPCF 44R Family Protection Coverage $27",
+      "page": 2
+     },
+     {
+      "auto": 2,
+      "form": "OPCF 44R",
+      "title": "Family Protection Coverage",
+      "limit": null,
+      "premium": 27,
+      "quote": "2 OPCF 44R Family Protection Coverage $27",
+      "page": 2
+     }
+    ],
+    "claims": [
+     {
+      "auto": 2,
+      "date": "2024-03-02",
+      "coverages": "COLL/AP",
+      "quote": "2 2024/03/02 COLL/AP",
+      "page": 2
+     }
+    ],
+    "premiums": {
+     "autos": [
+      {
+       "auto": 1,
+       "total": {
+        "value": 2619,
+        "quote": "Total Premium for each Automobile $2,619 $1,466",
+        "page": 2
+       }
+      },
+      {
+       "auto": 2,
+       "total": {
+        "value": 1466,
+        "quote": "Total Premium for each Automobile $2,619 $1,466",
+        "page": 2
+       }
+      }
+     ],
+     "total_policy_premium": {
+      "value": 4085,
+      "quote": "Total Policy Premium $4,085",
+      "page": 2
+     }
+    },
+    "remarks": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "findings": [
+    {
+     "check": "table_column",
+     "severity": "error",
+     "path": "drivers[0].secondary",
+     "message": "By position, the page has nothing under Secondary for driver 1; the read has 2."
+    },
+    {
+     "check": "table_column",
+     "severity": "error",
+     "path": "drivers[0].occasional",
+     "message": "By position, the page has 2 under Occasional for driver 1; the read has nothing."
+    },
+    {
+     "check": "table_column",
+     "severity": "error",
+     "path": "drivers[1].secondary",
+     "message": "By position, the page has nothing under Secondary for driver 2; the read has 1."
+    },
+    {
+     "check": "table_column",
+     "severity": "error",
+     "path": "drivers[1].occasional",
+     "message": "By position, the page has 1 under Occasional for driver 2; the read has nothing."
+    },
+    {
+     "check": "expiring_soon",
+     "severity": "warn",
+     "path": "policy.expiry_date",
+     "message": "Renews in 27 days. Bind the new policy to start on 2027-01-09 to avoid a gap."
+    }
+   ],
+   "cost_usd": 0.07195680000000002,
+   "duration_ms": 39198,
+   "wall_ms": 39652,
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 7058,
+    "cache_read_input_tokens": 8253,
+    "cache_creation_input_tokens": 0
+   }
+  },
+  {
+   "attempt": 2,
+   "feedback": [
+    {
+     "check": "table_column",
+     "severity": "error",
+     "path": "drivers[0].secondary",
+     "message": "By position, the page has nothing under Secondary for driver 1; the read has 2."
+    },
+    {
+     "check": "table_column",
+     "severity": "error",
+     "path": "drivers[0].occasional",
+     "message": "By position, the page has 2 under Occasional for driver 1; the read has nothing."
+    },
+    {
+     "check": "table_column",
+     "severity": "error",
+     "path": "drivers[1].secondary",
+     "message": "By position, the page has nothing under Secondary for driver 2; the read has 1."
+    },
+    {
+     "check": "table_column",
+     "severity": "error",
+     "path": "drivers[1].occasional",
+     "message": "By position, the page has 1 under Occasional for driver 2; the read has nothing."
+    }
+   ],
+   "record": {
+    "policy": {
+     "insurer": {
+      "value": "Cedarpoint General Insurance",
+      "quote": "Cedarpoint General Insurance",
+      "page": 1
+     },
+     "policy_number": {
+      "value": "CG-20931-ON",
+      "quote": "CG-20931-ON",
+      "page": 1
+     },
+     "effective_date": {
+      "value": "2026-01-09",
+      "quote": "CG-20931-ON            2026/01/09",
+      "page": 1
+     },
+     "expiry_date": {
+      "value": "2027-01-09",
+      "quote": "2027/01/09 12:01 a.m.",
+      "page": 1
+     },
+     "date_prepared": {
+      "value": "2025-12-18",
+      "quote": "2025/12/18",
+      "page": 1
+     },
+     "broker": {
+      "value": "Kingsmere Insurance Brokers",
+      "quote": "Kingsmere Insurance Brokers",
+      "page": 1
+     }
+    },
+    "named_insured": {
+     "name": {
+      "value": "Marcus Oyelaran",
+      "quote": "Marcus Oyelaran, 7 Quarry Ridge Lane",
+      "page": 1
+     },
+     "address": {
+      "value": "7 Quarry Ridge Lane, Hamilton ON L9C 0B6",
+      "quote": "7 Quarry Ridge Lane, Hamilton ON L9C 0B6",
+      "page": 1
+     }
+    },
+    "autos": [
+     {
+      "auto": 1,
+      "model_year": {
+       "value": 2025,
+       "quote": "2025 Honda",
+       "page": 1
+      },
+      "make": {
+       "value": "Honda",
+       "quote": "2025 Honda",
+       "page": 1
+      },
+      "model_body": {
+       "value": "CR-V EX-L 4DR SUV",
+       "quote": "CR-V EX-L 4DR SUV",
+       "page": 1
+      },
+      "vin": {
+       "value": "2HKRS3H7XSH302177",
+       "quote": "2HKRS3H7XSH302177",
+       "page": 1
+      },
+      "purchase_price": {
+       "value": 44850,
+       "quote": "New $44,850",
+       "page": 1
+      },
+      "annual_km": {
+       "value": 16000,
+       "quote": "16,000 km",
+       "page": 2
+      },
+      "commute_km": {
+       "value": 22,
+       "quote": "22 km",
+       "page": 2
+      },
+      "lienholder": {
+       "value": "Honda Financial Services",
+       "quote": "Honda Financial Services",
+       "page": 2
+      }
+     },
+     {
+      "auto": 2,
+      "model_year": {
+       "value": 2018,
+       "quote": "2018 Mazda",
+       "page": 1
+      },
+      "make": {
+       "value": "Mazda",
+       "quote": "2018 Mazda",
+       "page": 1
+      },
+      "model_body": {
+       "value": "MAZDA3 GS 4DR SEDAN",
+       "quote": "MAZDA3 GS 4DR SEDAN",
+       "page": 1
+      },
+      "vin": {
+       "value": "3MZBN1U75JM219443",
+       "quote": "3MZBN1U75JM219443",
+       "page": 1
+      },
+      "purchase_price": {
+       "value": 19200,
+       "quote": "$19,200",
+       "page": 1
+      },
+      "annual_km": {
+       "value": 9000,
+       "quote": "9,000 km",
+       "page": 2
+      },
+      "commute_km": {
+       "value": 0,
+       "quote": "0 km",
+       "page": 2
+      },
+      "lienholder": {
+       "value": null,
+       "quote": null,
+       "page": null
+      }
+     }
+    ],
+    "drivers": [
+     {
+      "driver": 1,
+      "name": {
+       "value": "Marcus Oyelaran",
+       "quote": "Marcus Oyelaran 41",
+       "page": 2
+      },
+      "age": {
+       "value": 41,
+       "quote": "Marcus Oyelaran 41",
+       "page": 2
+      },
+      "marital_status": {
+       "value": "Married",
+       "quote": "41  Married 23",
+       "page": 2
+      },
+      "years_licensed": {
+       "value": 23,
+       "quote": "Married 23",
+       "page": 2
+      },
+      "principal": {
+       "value": "1",
+       "quote": "Marcus Oyelaran 41  Married 23    1           2            0    0    0",
+       "page": 2
+      },
+      "secondary": {
+       "value": "",
+       "quote": "Marcus Oyelaran 41  Married 23    1           2            0    0    0",
+       "page": 2
+      },
+      "occasional": {
+       "value": "2",
+       "quote": "Marcus Oyelaran 41  Married 23    1           2            0    0    0",
+       "page": 2
+      },
+      "excluded": {
+       "value": "",
+       "quote": "Marcus Oyelaran 41  Married 23    1           2            0    0    0",
+       "page": 2
+      },
+      "conv_serious": {
+       "value": 0,
+       "quote": "Marcus Oyelaran 41  Married 23    1           2            0    0    0",
+       "page": 2
+      },
+      "conv_major": {
+       "value": 0,
+       "quote": "Marcus Oyelaran 41  Married 23    1           2            0    0    0",
+       "page": 2
+      },
+      "conv_minor": {
+       "value": 0,
+       "quote": "Marcus Oyelaran 41  Married 23    1           2            0    0    0",
+       "page": 2
+      }
+     },
+     {
+      "driver": 2,
+      "name": {
+       "value": "Danielle Oyelaran",
+       "quote": "Danielle Oyelaran 39",
+       "page": 2
+      },
+      "age": {
+       "value": 39,
+       "quote": "Danielle Oyelaran 39",
+       "page": 2
+      },
+      "marital_status": {
+       "value": "Married",
+       "quote": "39 Married 21",
+       "page": 2
+      },
+      "years_licensed": {
+       "value": 21,
+       "quote": "Married 21",
+       "page": 2
+      },
+      "principal": {
+       "value": "2",
+       "quote": "Danielle Oyelaran 39 Married 21   2           1            0    0    1",
+       "page": 2
+      },
+      "secondary": {
+       "value": "",
+       "quote": "Danielle Oyelaran 39 Married 21   2           1            0    0    1",
+       "page": 2
+      },
+      "occasional": {
+       "value": "1",
+       "quote": "Danielle Oyelaran 39 Married 21   2           1            0    0    1",
+       "page": 2
+      },
+      "excluded": {
+       "value": "",
+       "quote": "Danielle Oyelaran 39 Married 21   2           1            0    0    1",
+       "page": 2
+      },
+      "conv_serious": {
+       "value": 0,
+       "quote": "Danielle Oyelaran 39 Married 21   2           1            0    0    1",
+       "page": 2
+      },
+      "conv_major": {
+       "value": 0,
+       "quote": "Danielle Oyelaran 39 Married 21   2           1            0    0    1",
+       "page": 2
+      },
+      "conv_minor": {
+       "value": 1,
+       "quote": "Danielle Oyelaran 39 Married 21   2           1            0    0    1",
+       "page": 2
+      }
+     }
+    ],
+    "coverages": [
+     {
+      "auto": 1,
+      "line": "bodily_injury",
+      "selected": true,
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 698,
+      "quote": "Liability Limit      $2,000,000              $2,000,000 Bodily Injury        $698                    $604",
+      "page": 1
+     },
+     {
+      "auto": 2,
+      "line": "bodily_injury",
+      "selected": true,
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 604,
+      "quote": "Liability Limit      $2,000,000              $2,000,000 Bodily Injury        $698                    $604",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "property_damage",
+      "selected": true,
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 162,
+      "quote": "Liability Limit      $2,000,000              $2,000,000 Property Damage      $162                    $150",
+      "page": 1
+     },
+     {
+      "auto": 2,
+      "line": "property_damage",
+      "selected": true,
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 150,
+      "quote": "Liability Limit      $2,000,000              $2,000,000 Property Damage      $162                    $150",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "ab_standard",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 417,
+      "quote": "As stated in Section 4 of Policy $417",
+      "page": 1
+     },
+     {
+      "auto": 2,
+      "line": "ab_standard",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 402,
+      "quote": "As stated in Section 4 of Policy $402",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "uninsured_automobile",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 24,
+      "quote": "Uninsured Automobile As stated in Section 5 of Policy $24",
+      "page": 1
+     },
+     {
+      "auto": 2,
+      "line": "uninsured_automobile",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 24,
+      "quote": "As stated in Section 5 of Policy $24",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "dcpd",
+      "selected": true,
+      "limit": null,
+      "deductible": 0,
+      "premium": 233,
+      "quote": "Deductible $0 Premium $233",
+      "page": 1
+     },
+     {
+      "auto": 2,
+      "line": "dcpd",
+      "selected": true,
+      "limit": null,
+      "deductible": 0,
+      "premium": 201,
+      "quote": "Deductible $0 Premium $201",
+      "page": 1
+     },
+     {
+      "auto": 2,
+      "line": "specified_perils",
+      "selected": true,
+      "limit": null,
+      "deductible": 500,
+      "premium": 58,
+      "quote": "Deductible $500 Premium $58",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "comprehensive",
+      "selected": true,
+      "limit": null,
+      "deductible": 500,
+      "premium": 248,
+      "quote": "Deductible $500 Premium $248",
+      "page": 2
+     },
+     {
+      "auto": 1,
+      "line": "collision",
+      "selected": true,
+      "limit": null,
+      "deductible": 1000,
+      "premium": 721,
+      "quote": "Deductible $1,000 Premium $721",
+      "page": 2
+     }
+    ],
+    "endorsements": [
+     {
+      "auto": 1,
+      "form": "OPCF 43",
+      "title": "Removing Depreciation Deduction",
+      "limit": null,
+      "premium": 89,
+      "quote": "1    OPCF 43  Removing Depreciation Deduction              $89",
+      "page": 2
+     },
+     {
+      "auto": 1,
+      "form": "OPCF 44R",
+      "title": "Family Protection Coverage",
+      "limit": null,
+      "premium": 27,
+      "quote": "1    OPCF 44R Family Protection Coverage                   $27",
+      "page": 2
+     },
+     {
+      "auto": 2,
+      "form": "OPCF 44R",
+      "title": "Family Protection Coverage",
+      "limit": null,
+      "premium": 27,
+      "quote": "2    OPCF 44R Family Protection Coverage                   $27",
+      "page": 2
+     }
+    ],
+    "claims": [
+     {
+      "auto": 2,
+      "date": "2024-03-02",
+      "coverages": "COLL/AP",
+      "quote": "2                 2024/03/02      COLL/AP",
+      "page": 2
+     }
+    ],
+    "premiums": {
+     "autos": [
+      {
+       "auto": 1,
+       "total": {
+        "value": 2619,
+        "quote": "Total Premium for each Automobile $2,619     $1,466",
+        "page": 2
+       }
+      },
+      {
+       "auto": 2,
+       "total": {
+        "value": 1466,
+        "quote": "Total Premium for each Automobile $2,619     $1,466",
+        "page": 2
+       }
+      }
+     ],
+     "total_policy_premium": {
+      "value": 4085,
+      "quote": "Total Policy Premium $4,085",
+      "page": 2
+     }
+    },
+    "remarks": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "findings": [
+    {
+     "check": "expiring_soon",
+     "severity": "warn",
+     "path": "policy.expiry_date",
+     "message": "Renews in 27 days. Bind the new policy to start on 2027-01-09 to avoid a gap."
+    }
+   ],
+   "cost_usd": 0.054487799999999996,
+   "duration_ms": 27397,
+   "wall_ms": 27822,
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 5306,
+    "cache_read_input_tokens": 8460,
+    "cache_creation_input_tokens": 0
+   }
+  }
+ ],
+ "record": {
+  "policy": {
+   "insurer": {
+    "value": "Cedarpoint General Insurance",
+    "quote": "Cedarpoint General Insurance",
+    "page": 1
+   },
+   "policy_number": {
+    "value": "CG-20931-ON",
+    "quote": "CG-20931-ON",
+    "page": 1
+   },
+   "effective_date": {
+    "value": "2026-01-09",
+    "quote": "2026/01/09",
+    "page": 1
+   },
+   "expiry_date": {
+    "value": "2027-01-09",
+    "quote": "2027/01/09 12:01 a.m.",
+    "page": 1
+   },
+   "date_prepared": {
+    "value": "2025-12-18",
+    "quote": "2025/12/18",
+    "page": 1
+   },
+   "broker": {
+    "value": "Kingsmere Insurance Brokers",
+    "quote": "Kingsmere Insurance Brokers",
+    "page": 1
+   }
+  },
+  "named_insured": {
+   "name": {
+    "value": "Marcus Oyelaran",
+    "quote": "Marcus Oyelaran, 7 Quarry Ridge Lane, Hamilton ON L9C 0B6",
+    "page": 1
+   },
+   "address": {
+    "value": "7 Quarry Ridge Lane, Hamilton ON L9C 0B6",
+    "quote": "7 Quarry Ridge Lane, Hamilton ON L9C 0B6",
+    "page": 1
+   }
+  },
+  "autos": [
+   {
+    "auto": 1,
+    "model_year": {
+     "value": 2025,
+     "quote": "2025 Honda",
+     "page": 1
+    },
+    "make": {
+     "value": "Honda",
+     "quote": "2025 Honda",
+     "page": 1
+    },
+    "model_body": {
+     "value": "CR-V EX-L 4DR SUV",
+     "quote": "CR-V EX-L 4DR SUV",
+     "page": 1
+    },
+    "vin": {
+     "value": "2HKRS3H7XSH302177",
+     "quote": "2HKRS3H7XSH302177",
+     "page": 1
+    },
+    "purchase_price": {
+     "value": 44850,
+     "quote": "New $44,850",
+     "page": 1
+    },
+    "annual_km": {
+     "value": 16000,
+     "quote": "16,000 km",
+     "page": 2
+    },
+    "commute_km": {
+     "value": 22,
+     "quote": "22 km",
+     "page": 2
+    },
+    "lienholder": {
+     "value": "Honda Financial Services",
+     "quote": "Honda Financial Services",
+     "page": 2
+    }
+   },
+   {
+    "auto": 2,
+    "model_year": {
+     "value": 2018,
+     "quote": "2018 Mazda",
+     "page": 1
+    },
+    "make": {
+     "value": "Mazda",
+     "quote": "2018 Mazda",
+     "page": 1
+    },
+    "model_body": {
+     "value": "MAZDA3 GS 4DR SEDAN",
+     "quote": "MAZDA3 GS 4DR SEDAN",
+     "page": 1
+    },
+    "vin": {
+     "value": "3MZBN1U75JM219443",
+     "quote": "3MZBN1U75JM219443",
+     "page": 1
+    },
+    "purchase_price": {
+     "value": 19200,
+     "quote": "$19,200",
+     "page": 1
+    },
+    "annual_km": {
+     "value": 9000,
+     "quote": "9,000 km",
+     "page": 2
+    },
+    "commute_km": {
+     "value": 0,
+     "quote": "0 km",
+     "page": 2
+    },
+    "lienholder": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   }
+  ],
+  "drivers": [
+   {
+    "driver": 1,
+    "name": {
+     "value": "Marcus Oyelaran",
+     "quote": "Marcus Oyelaran 41",
+     "page": 2
+    },
+    "age": {
+     "value": 41,
+     "quote": "Marcus Oyelaran 41",
+     "page": 2
+    },
+    "marital_status": {
+     "value": "Married",
+     "quote": "41 Married 23",
+     "page": 2
+    },
+    "years_licensed": {
+     "value": 23,
+     "quote": "Married 23",
+     "page": 2
+    },
+    "principal": {
+     "value": "1",
+     "quote": "Marcus Oyelaran 41 Married 23 1 2 0 0 0",
+     "page": 2
+    },
+    "secondary": {
+     "value": "",
+     "quote": "Marcus Oyelaran 41  Married 23    1           2            0    0    0",
+     "page": 2
+    },
+    "occasional": {
+     "value": "2",
+     "quote": "Marcus Oyelaran 41  Married 23    1           2            0    0    0",
+     "page": 2
+    },
+    "excluded": {
+     "value": "",
+     "quote": "Marcus Oyelaran 41 Married 23 1 2 0 0 0",
+     "page": 2
+    },
+    "conv_serious": {
+     "value": 0,
+     "quote": "Marcus Oyelaran 41 Married 23 1 2 0 0 0",
+     "page": 2
+    },
+    "conv_major": {
+     "value": 0,
+     "quote": "Marcus Oyelaran 41 Married 23 1 2 0 0 0",
+     "page": 2
+    },
+    "conv_minor": {
+     "value": 0,
+     "quote": "Marcus Oyelaran 41 Married 23 1 2 0 0 0",
+     "page": 2
+    }
+   },
+   {
+    "driver": 2,
+    "name": {
+     "value": "Danielle Oyelaran",
+     "quote": "Danielle Oyelaran 39",
+     "page": 2
+    },
+    "age": {
+     "value": 39,
+     "quote": "Danielle Oyelaran 39",
+     "page": 2
+    },
+    "marital_status": {
+     "value": "Married",
+     "quote": "39 Married 21",
+     "page": 2
+    },
+    "years_licensed": {
+     "value": 21,
+     "quote": "Married 21",
+     "page": 2
+    },
+    "principal": {
+     "value": "2",
+     "quote": "Danielle Oyelaran 39 Married 21 2 1 0 0 1",
+     "page": 2
+    },
+    "secondary": {
+     "value": "",
+     "quote": "Danielle Oyelaran 39 Married 21   2           1            0    0    1",
+     "page": 2
+    },
+    "occasional": {
+     "value": "1",
+     "quote": "Danielle Oyelaran 39 Married 21   2           1            0    0    1",
+     "page": 2
+    },
+    "excluded": {
+     "value": "",
+     "quote": "Danielle Oyelaran 39 Married 21 2 1 0 0 1",
+     "page": 2
+    },
+    "conv_serious": {
+     "value": 0,
+     "quote": "Danielle Oyelaran 39 Married 21 2 1 0 0 1",
+     "page": 2
+    },
+    "conv_major": {
+     "value": 0,
+     "quote": "Danielle Oyelaran 39 Married 21 2 1 0 0 1",
+     "page": 2
+    },
+    "conv_minor": {
+     "value": 1,
+     "quote": "Danielle Oyelaran 39 Married 21 2 1 0 0 1",
+     "page": 2
+    }
+   }
+  ],
+  "coverages": [
+   {
+    "auto": 1,
+    "line": "bodily_injury",
+    "selected": true,
+    "limit": 2000000,
+    "deductible": null,
+    "premium": 698,
+    "quote": "Liability Limit $2,000,000 $2,000,000 Bodily Injury $698 $604",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "property_damage",
+    "selected": true,
+    "limit": 2000000,
+    "deductible": null,
+    "premium": 162,
+    "quote": "Liability Limit $2,000,000 $2,000,000 Bodily Injury $698 $604 Property Damage $162 $150",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "ab_standard",
+    "selected": true,
+    "limit": null,
+    "deductible": null,
+    "premium": 417,
+    "quote": "Accident Benefits (Standard Benefits) As stated in Section 4 of Policy $417",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "uninsured_automobile",
+    "selected": true,
+    "limit": null,
+    "deductible": null,
+    "premium": 24,
+    "quote": "Uninsured Automobile As stated in Section 5 of Policy $24",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "dcpd",
+    "selected": true,
+    "limit": null,
+    "deductible": 0,
+    "premium": 233,
+    "quote": "Direct Compensation - Property Damage Deductible $0 Premium $233",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "comprehensive",
+    "selected": true,
+    "limit": null,
+    "deductible": 500,
+    "premium": 248,
+    "quote": "Comprehensive (excluding Collision or Deductible $500 Premium $248",
+    "page": 2
+   },
+   {
+    "auto": 1,
+    "line": "collision",
+    "selected": true,
+    "limit": null,
+    "deductible": 1000,
+    "premium": 721,
+    "quote": "Collision or Upset Deductible $1,000 Premium $721",
+    "page": 2
+   },
+   {
+    "auto": 2,
+    "line": "bodily_injury",
+    "selected": true,
+    "limit": 2000000,
+    "deductible": null,
+    "premium": 604,
+    "quote": "Liability Limit $2,000,000 $2,000,000 Bodily Injury $698 $604",
+    "page": 1
+   },
+   {
+    "auto": 2,
+    "line": "property_damage",
+    "selected": true,
+    "limit": 2000000,
+    "deductible": null,
+    "premium": 150,
+    "quote": "Liability Limit $2,000,000 $2,000,000 Bodily Injury $698 $604 Property Damage $162 $150",
+    "page": 1
+   },
+   {
+    "auto": 2,
+    "line": "ab_standard",
+    "selected": true,
+    "limit": null,
+    "deductible": null,
+    "premium": 402,
+    "quote": "As stated in Section 4 of Policy $402",
+    "page": 1
+   },
+   {
+    "auto": 2,
+    "line": "uninsured_automobile",
+    "selected": true,
+    "limit": null,
+    "deductible": null,
+    "premium": 24,
+    "quote": "As stated in Section 5 of Policy $24 Direct Compensation",
+    "page": 1
+   },
+   {
+    "auto": 2,
+    "line": "dcpd",
+    "selected": true,
+    "limit": null,
+    "deductible": 0,
+    "premium": 201,
+    "quote": "Deductible $0 Premium $201",
+    "page": 1
+   },
+   {
+    "auto": 2,
+    "line": "specified_perils",
+    "selected": true,
+    "limit": null,
+    "deductible": 500,
+    "premium": 58,
+    "quote": "Not purchased Deductible $500 Premium $58",
+    "page": 1
+   }
+  ],
+  "endorsements": [
+   {
+    "auto": 1,
+    "form": "OPCF 43",
+    "title": "Removing Depreciation Deduction",
+    "limit": null,
+    "premium": 89,
+    "quote": "OPCF 43 Removing Depreciation Deduction $89",
+    "page": 2
+   },
+   {
+    "auto": 1,
+    "form": "OPCF 44R",
+    "title": "Family Protection Coverage",
+    "limit": null,
+    "premium": 27,
+    "quote": "1 OPCF 44R Family Protection Coverage $27",
+    "page": 2
+   },
+   {
+    "auto": 2,
+    "form": "OPCF 44R",
+    "title": "Family Protection Coverage",
+    "limit": null,
+    "premium": 27,
+    "quote": "2 OPCF 44R Family Protection Coverage $27",
+    "page": 2
+   }
+  ],
+  "claims": [
+   {
+    "auto": 2,
+    "date": "2024-03-02",
+    "coverages": "COLL/AP",
+    "quote": "2 2024/03/02 COLL/AP",
+    "page": 2
+   }
+  ],
+  "premiums": {
+   "autos": [
+    {
+     "auto": 1,
+     "total": {
+      "value": 2619,
+      "quote": "Total Premium for each Automobile $2,619 $1,466",
+      "page": 2
+     }
+    },
+    {
+     "auto": 2,
+     "total": {
+      "value": 1466,
+      "quote": "Total Premium for each Automobile $2,619 $1,466",
+      "page": 2
+     }
+    }
+   ],
+   "total_policy_premium": {
+    "value": 4085,
+    "quote": "Total Policy Premium $4,085",
+    "page": 2
+   }
+  },
+  "remarks": {
+   "value": null,
+   "quote": null,
+   "page": null
+  }
+ },
+ "findings": [
+  {
+   "check": "expiring_soon",
+   "severity": "warn",
+   "path": "policy.expiry_date",
+   "message": "Renews in 27 days. Bind the new policy to start on 2027-01-09 to avoid a gap."
+  }
+ ],
+ "states": {
+  "policy.expiry_date": "confirm"
+ },
+ "status": "confirm",
+ "where": {
+  "policy.insurer": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0779,
+     "y": 0.0581,
+     "w": 0.2243,
+     "h": 0.0157
+    }
+   ],
+   "quote": "Cedarpoint General Insurance"
+  },
+  "policy.policy_number": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.1466,
+     "w": 0.0913,
+     "h": 0.0141
+    }
+   ],
+   "quote": "CG-20931-ON"
+  },
+  "policy.effective_date": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3603,
+     "y": 0.1466,
+     "w": 0.0719,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2026/01/09"
+  },
+  "policy.expiry_date": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.6426,
+     "y": 0.1466,
+     "w": 0.1391,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2027/01/09 12:01 a.m."
+  },
+  "policy.date_prepared": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.1879,
+     "w": 0.0719,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2025/12/18"
+  },
+  "policy.broker": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3603,
+     "y": 0.1879,
+     "w": 0.1814,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Kingsmere Insurance Brokers"
+  },
+  "named_insured.name": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.2292,
+     "w": 0.3788,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Marcus Oyelaran, 7 Quarry Ridge Lane, Hamilton ON L9C 0B6"
+  },
+  "named_insured.address": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.1992,
+     "y": 0.2292,
+     "w": 0.2693,
+     "h": 0.0141
+    }
+   ],
+   "quote": "7 Quarry Ridge Lane, Hamilton ON L9C 0B6"
+  },
+  "autos[0].model_year": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.2919,
+     "w": 0.0779,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2025 Honda"
+  },
+  "autos[0].make": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.2919,
+     "w": 0.0779,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2025 Honda"
+  },
+  "autos[0].model_body": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.3106,
+     "w": 0.133,
+     "h": 0.0141
+    }
+   ],
+   "quote": "CR-V EX-L 4DR SUV"
+  },
+  "autos[0].vin": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.3294,
+     "w": 0.1464,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2HKRS3H7XSH302177"
+  },
+  "autos[0].purchase_price": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.2431,
+     "y": 0.3481,
+     "w": 0.1469,
+     "h": 0.0141
+    }
+   ],
+   "quote": "New $44,850"
+  },
+  "autos[0].annual_km": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.1485,
+     "y": 0.4506,
+     "w": 0.0675,
+     "h": 0.0141
+    }
+   ],
+   "quote": "16,000 km"
+  },
+  "autos[0].commute_km": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.3603,
+     "y": 0.4506,
+     "w": 0.0413,
+     "h": 0.0141
+    }
+   ],
+   "quote": "22 km"
+  },
+  "autos[0].lienholder": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.525,
+     "y": 0.4506,
+     "w": 0.1569,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Honda Financial Services"
+  },
+  "autos[1].model_year": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.6309,
+     "y": 0.2919,
+     "w": 0.0786,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2018 Mazda"
+  },
+  "autos[1].make": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.6309,
+     "y": 0.2919,
+     "w": 0.0786,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2018 Mazda"
+  },
+  "autos[1].model_body": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.6309,
+     "y": 0.3106,
+     "w": 0.1627,
+     "h": 0.0141
+    }
+   ],
+   "quote": "MAZDA3 GS 4DR SEDAN"
+  },
+  "autos[1].vin": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.6309,
+     "y": 0.3294,
+     "w": 0.1449,
+     "h": 0.0141
+    }
+   ],
+   "quote": "3MZBN1U75JM219443"
+  },
+  "autos[1].purchase_price": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.6309,
+     "y": 0.3481,
+     "w": 0.0533,
+     "h": 0.0141
+    }
+   ],
+   "quote": "$19,200"
+  },
+  "autos[1].annual_km": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.1485,
+     "y": 0.4693,
+     "w": 0.06,
+     "h": 0.0141
+    }
+   ],
+   "quote": "9,000 km"
+  },
+  "autos[1].commute_km": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.3603,
+     "y": 0.4693,
+     "w": 0.034,
+     "h": 0.0141
+    }
+   ],
+   "quote": "0 km"
+  },
+  "drivers[0].name": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3468,
+     "w": 0.2021,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Marcus Oyelaran 41"
+  },
+  "drivers[0].age": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3468,
+     "w": 0.2021,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Marcus Oyelaran 41"
+  },
+  "drivers[0].marital_status": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.2779,
+     "y": 0.3468,
+     "w": 0.1668,
+     "h": 0.0141
+    }
+   ],
+   "quote": "41 Married 23"
+  },
+  "drivers[0].years_licensed": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.325,
+     "y": 0.3468,
+     "w": 0.1198,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Married 23"
+  },
+  "drivers[0].principal": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3468,
+     "w": 0.8242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Marcus Oyelaran 41 Married 23 1 2 0 0 0"
+  },
+  "drivers[0].secondary": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3468,
+     "w": 0.8242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Marcus Oyelaran 41  Married 23    1           2            0    0    0"
+  },
+  "drivers[0].occasional": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3468,
+     "w": 0.8242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Marcus Oyelaran 41  Married 23    1           2            0    0    0"
+  },
+  "drivers[0].excluded": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3468,
+     "w": 0.8242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Marcus Oyelaran 41 Married 23 1 2 0 0 0"
+  },
+  "drivers[0].conv_serious": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3468,
+     "w": 0.8242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Marcus Oyelaran 41 Married 23 1 2 0 0 0"
+  },
+  "drivers[0].conv_major": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3468,
+     "w": 0.8242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Marcus Oyelaran 41 Married 23 1 2 0 0 0"
+  },
+  "drivers[0].conv_minor": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3468,
+     "w": 0.8242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Marcus Oyelaran 41 Married 23 1 2 0 0 0"
+  },
+  "drivers[1].name": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3655,
+     "w": 0.2021,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Danielle Oyelaran 39"
+  },
+  "drivers[1].age": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3655,
+     "w": 0.2021,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Danielle Oyelaran 39"
+  },
+  "drivers[1].marital_status": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.2779,
+     "y": 0.3655,
+     "w": 0.1668,
+     "h": 0.0141
+    }
+   ],
+   "quote": "39 Married 21"
+  },
+  "drivers[1].years_licensed": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.325,
+     "y": 0.3655,
+     "w": 0.1198,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Married 21"
+  },
+  "drivers[1].principal": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3655,
+     "w": 0.8242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Danielle Oyelaran 39 Married 21 2 1 0 0 1"
+  },
+  "drivers[1].secondary": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3655,
+     "w": 0.8242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Danielle Oyelaran 39 Married 21   2           1            0    0    1"
+  },
+  "drivers[1].occasional": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3655,
+     "w": 0.8242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Danielle Oyelaran 39 Married 21   2           1            0    0    1"
+  },
+  "drivers[1].excluded": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3655,
+     "w": 0.8242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Danielle Oyelaran 39 Married 21 2 1 0 0 1"
+  },
+  "drivers[1].conv_serious": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3655,
+     "w": 0.8242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Danielle Oyelaran 39 Married 21 2 1 0 0 1"
+  },
+  "drivers[1].conv_major": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3655,
+     "w": 0.8242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Danielle Oyelaran 39 Married 21 2 1 0 0 1"
+  },
+  "drivers[1].conv_minor": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3655,
+     "w": 0.8242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Danielle Oyelaran 39 Married 21 2 1 0 0 1"
+  },
+  "premiums.autos[0].total": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.254,
+     "w": 0.5871,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Total Premium for each Automobile $2,619 $1,466"
+  },
+  "premiums.autos[1].total": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.254,
+     "w": 0.5871,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Total Premium for each Automobile $2,619 $1,466"
+  },
+  "premiums.total_policy_premium": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.2727,
+     "w": 0.293,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Total Policy Premium $4,085"
+  },
+  "coverages[auto=1,line=bodily_injury]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.4109,
+     "w": 0.6131,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4295,
+     "w": 0.5758,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Liability Limit $2,000,000 $2,000,000 Bodily Injury $698 $604"
+  },
+  "coverages[auto=1,line=property_damage]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.4109,
+     "w": 0.6131,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4295,
+     "w": 0.5758,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4484,
+     "w": 0.5758,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Liability Limit $2,000,000 $2,000,000 Bodily Injury $698 $604 Property Damage $162 $150"
+  },
+  "coverages[auto=1,line=ab_standard]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.467,
+     "w": 0.4732,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Accident Benefits (Standard Benefits) As stated in Section 4 of Policy $417"
+  },
+  "coverages[auto=1,line=uninsured_automobile]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.8482,
+     "w": 0.4657,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Uninsured Automobile As stated in Section 5 of Policy $24"
+  },
+  "coverages[auto=1,line=dcpd]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.867,
+     "w": 0.4284,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Direct Compensation - Property Damage Deductible $0 Premium $233"
+  },
+  "coverages[auto=1,line=comprehensive]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.0607,
+     "w": 0.4433,
+     "h": 0.0144
+    }
+   ],
+   "quote": "Comprehensive (excluding Collision or Deductible $500 Premium $248"
+  },
+  "coverages[auto=1,line=collision]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.0898,
+     "w": 0.4546,
+     "h": 0.0144
+    }
+   ],
+   "quote": "Collision or Upset Deductible $1,000 Premium $721"
+  },
+  "coverages[auto=2,line=bodily_injury]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.4109,
+     "w": 0.6131,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4295,
+     "w": 0.5758,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Liability Limit $2,000,000 $2,000,000 Bodily Injury $698 $604"
+  },
+  "coverages[auto=2,line=property_damage]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.4109,
+     "w": 0.6131,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4295,
+     "w": 0.5758,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4484,
+     "w": 0.5758,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Liability Limit $2,000,000 $2,000,000 Bodily Injury $698 $604 Property Damage $162 $150"
+  },
+  "coverages[auto=2,line=ab_standard]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.6309,
+     "y": 0.467,
+     "w": 0.2261,
+     "h": 0.0141
+    }
+   ],
+   "quote": "As stated in Section 4 of Policy $402"
+  },
+  "coverages[auto=2,line=uninsured_automobile]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.6309,
+     "y": 0.8482,
+     "w": 0.2186,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.867,
+     "w": 0.1301,
+     "h": 0.0141
+    }
+   ],
+   "quote": "As stated in Section 5 of Policy $24 Direct Compensation"
+  },
+  "coverages[auto=2,line=dcpd]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.6309,
+     "y": 0.867,
+     "w": 0.1814,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Deductible $0 Premium $201"
+  },
+  "coverages[auto=2,line=specified_perils]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.8857,
+     "w": 0.483,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Not purchased Deductible $500 Premium $58"
+  },
+  "endorsements[auto=1,form=OPCF 43]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.1485,
+     "y": 0.1715,
+     "w": 0.6743,
+     "h": 0.0141
+    }
+   ],
+   "quote": "OPCF 43 Removing Depreciation Deduction $89"
+  },
+  "endorsements[auto=1,form=OPCF 44R]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.1903,
+     "w": 0.7332,
+     "h": 0.0141
+    }
+   ],
+   "quote": "1 OPCF 44R Family Protection Coverage $27"
+  },
+  "endorsements[auto=2,form=OPCF 44R]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.209,
+     "w": 0.7332,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2 OPCF 44R Family Protection Coverage $27"
+  },
+  "claims[auto=2,date=2024-03-02]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.2132,
+     "y": 0.4081,
+     "w": 0.4614,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2 2024/03/02 COLL/AP"
+  }
+ }
+}

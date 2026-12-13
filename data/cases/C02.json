@@ -1,0 +1,228 @@
+{
+  "id": "C02",
+  "layout": "fsra2026",
+  "title": "Two cars, two drivers, renews in January",
+  "planted": "A lienholder, OPCF 43 on one car only, and an expiry inside 30 days of the as-of date.",
+  "policy": {
+    "insurer": "Cedarpoint General Insurance",
+    "policy_number": "CG-20931-ON",
+    "effective_date": "2026-01-09",
+    "expiry_date": "2027-01-09",
+    "date_prepared": "2025-12-18",
+    "broker": "Kingsmere Insurance Brokers"
+  },
+  "named_insured": {
+    "name": "Marcus Oyelaran",
+    "address": "7 Quarry Ridge Lane, Hamilton ON L9C 0B6"
+  },
+  "autos": [
+    {
+      "auto": 1,
+      "model_year": 2025,
+      "make": "Honda",
+      "model_body": "CR-V EX-L 4DR SUV",
+      "vin": "2HKRS3H7XSH302177",
+      "purchase_price": 44850,
+      "annual_km": 16000,
+      "commute_km": 22,
+      "lienholder": "Honda Financial Services"
+    },
+    {
+      "auto": 2,
+      "model_year": 2018,
+      "make": "Mazda",
+      "model_body": "MAZDA3 GS 4DR SEDAN",
+      "vin": "3MZBN1U75JM219443",
+      "purchase_price": 19200,
+      "annual_km": 9000,
+      "commute_km": 0,
+      "lienholder": null
+    }
+  ],
+  "drivers": [
+    {
+      "driver": 1,
+      "name": "Marcus Oyelaran",
+      "age": 41,
+      "marital_status": "Married",
+      "years_licensed": 23,
+      "principal": "1",
+      "secondary": "",
+      "occasional": "2",
+      "excluded": "",
+      "conv_serious": 0,
+      "conv_major": 0,
+      "conv_minor": 0
+    },
+    {
+      "driver": 2,
+      "name": "Danielle Oyelaran",
+      "age": 39,
+      "marital_status": "Married",
+      "years_licensed": 21,
+      "principal": "2",
+      "secondary": "",
+      "occasional": "1",
+      "excluded": "",
+      "conv_serious": 0,
+      "conv_major": 0,
+      "conv_minor": 1
+    }
+  ],
+  "coverages": [
+    {
+      "auto": 1,
+      "line": "bodily_injury",
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 698,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "property_damage",
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 162,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "ab_standard",
+      "limit": null,
+      "deductible": null,
+      "premium": 417,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "uninsured_automobile",
+      "limit": null,
+      "deductible": null,
+      "premium": 24,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "dcpd",
+      "limit": null,
+      "deductible": 0,
+      "premium": 233,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "collision",
+      "limit": null,
+      "deductible": 1000,
+      "premium": 721,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "comprehensive",
+      "limit": null,
+      "deductible": 500,
+      "premium": 248,
+      "selected": true
+    },
+    {
+      "auto": 2,
+      "line": "bodily_injury",
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 604,
+      "selected": true
+    },
+    {
+      "auto": 2,
+      "line": "property_damage",
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 150,
+      "selected": true
+    },
+    {
+      "auto": 2,
+      "line": "ab_standard",
+      "limit": null,
+      "deductible": null,
+      "premium": 402,
+      "selected": true
+    },
+    {
+      "auto": 2,
+      "line": "uninsured_automobile",
+      "limit": null,
+      "deductible": null,
+      "premium": 24,
+      "selected": true
+    },
+    {
+      "auto": 2,
+      "line": "dcpd",
+      "limit": null,
+      "deductible": 0,
+      "premium": 201,
+      "selected": true
+    },
+    {
+      "auto": 2,
+      "line": "specified_perils",
+      "limit": null,
+      "deductible": 500,
+      "premium": 58,
+      "selected": true
+    }
+  ],
+  "endorsements": [
+    {
+      "auto": 1,
+      "form": "OPCF 43",
+      "title": "Removing Depreciation Deduction",
+      "limit": null,
+      "premium": 89
+    },
+    {
+      "auto": 1,
+      "form": "OPCF 44R",
+      "title": "Family Protection Coverage",
+      "limit": null,
+      "premium": 27
+    },
+    {
+      "auto": 2,
+      "form": "OPCF 44R",
+      "title": "Family Protection Coverage",
+      "limit": null,
+      "premium": 27
+    }
+  ],
+  "claims": [
+    {
+      "auto": 2,
+      "date": "2024-03-02",
+      "coverages": "COLL/AP"
+    }
+  ],
+  "remarks": null,
+  "expected": [
+    {
+      "check": "expiring_soon",
+      "path": "policy.expiry_date"
+    }
+  ],
+  "premiums": {
+    "autos": [
+      {
+        "auto": 1,
+        "total": 2619
+      },
+      {
+        "auto": 2,
+        "total": 1466
+      }
+    ],
+    "total_policy_premium": 4085
+  }
+}

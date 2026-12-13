@@ -1,0 +1,123 @@
+{
+  "id": "C05",
+  "layout": "fsra2026",
+  "title": "Collision on a policy that opted out of DCPD",
+  "planted": "DCPD is opted out, yet Collision is listed. OAF 1's own text says Collision can't be issued after that election.",
+  "policy": {
+    "insurer": "Cedarpoint General Insurance",
+    "policy_number": "CG-21877-ON",
+    "effective_date": "2026-10-03",
+    "expiry_date": "2027-10-03",
+    "date_prepared": "2026-09-15",
+    "broker": "Kingsmere Insurance Brokers"
+  },
+  "named_insured": {
+    "name": "Hamza Siddiqui",
+    "address": "18 Lantern Bay Court, Kingston ON K7P 0J4"
+  },
+  "autos": [
+    {
+      "auto": 1,
+      "model_year": 2016,
+      "make": "Subaru",
+      "model_body": "IMPREZA 2.0I 4DR HATCHBACK",
+      "vin": "JF1GPAA66G8211904",
+      "purchase_price": 12900,
+      "annual_km": 11000,
+      "commute_km": 9,
+      "lienholder": null
+    }
+  ],
+  "drivers": [
+    {
+      "driver": 1,
+      "name": "Hamza Siddiqui",
+      "age": 26,
+      "marital_status": "Single",
+      "years_licensed": 8,
+      "principal": "1",
+      "secondary": "",
+      "occasional": "",
+      "excluded": "",
+      "conv_serious": 0,
+      "conv_major": 0,
+      "conv_minor": 1
+    }
+  ],
+  "coverages": [
+    {
+      "auto": 1,
+      "line": "bodily_injury",
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 802,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "property_damage",
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 152,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "ab_standard",
+      "limit": null,
+      "deductible": null,
+      "premium": 471,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "uninsured_automobile",
+      "limit": null,
+      "deductible": null,
+      "premium": 25,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "dcpd",
+      "limit": null,
+      "deductible": null,
+      "premium": null,
+      "selected": false
+    },
+    {
+      "auto": 1,
+      "line": "collision",
+      "limit": null,
+      "deductible": 2500,
+      "premium": 388,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "comprehensive",
+      "limit": null,
+      "deductible": 1000,
+      "premium": 142,
+      "selected": true
+    }
+  ],
+  "endorsements": [],
+  "claims": [],
+  "remarks": null,
+  "expected": [
+    {
+      "check": "dcpd_collision",
+      "path": "coverages[auto=1,line=collision]"
+    }
+  ],
+  "premiums": {
+    "autos": [
+      {
+        "auto": 1,
+        "total": 1980
+      }
+    ],
+    "total_policy_premium": 1980
+  }
+}

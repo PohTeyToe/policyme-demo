@@ -1,0 +1,1063 @@
+{
+ "case": "C08",
+ "run": 2,
+ "model": "claude-sonnet-5-5",
+ "prompt": "p1",
+ "pipeline": "v2",
+ "started": "2026-12-13T12:30:39+00:00",
+ "attempts": [
+  {
+   "attempt": 1,
+   "feedback": [],
+   "record": {
+    "policy": {
+     "insurer": {
+      "value": "Cedarpoint General Insurance",
+      "quote": "Cedarpoint General Insurance",
+      "page": 1
+     },
+     "policy_number": {
+      "value": "CG-19544-ON",
+      "quote": "CG-19544-ON",
+      "page": 1
+     },
+     "effective_date": {
+      "value": "2025-11-28",
+      "quote": "CG-19544-ON            2025/11/28",
+      "page": 1
+     },
+     "expiry_date": {
+      "value": "2026-11-28",
+      "quote": "2026/11/28 12:01 a.m.",
+      "page": 1
+     },
+     "date_prepared": {
+      "value": "2025-11-07",
+      "quote": "2025/11/07",
+      "page": 1
+     },
+     "broker": {
+      "value": "Kingsmere Insurance Brokers",
+      "quote": "Kingsmere Insurance Brokers",
+      "page": 1
+     }
+    },
+    "named_insured": {
+     "name": {
+      "value": "Wen Li Zhao",
+      "quote": "Wen Li Zhao, 5 Harrowsmith Gate",
+      "page": 1
+     },
+     "address": {
+      "value": "5 Harrowsmith Gate, Markham ON L6E 0R1",
+      "quote": "5 Harrowsmith Gate, Markham ON L6E 0R1",
+      "page": 1
+     }
+    },
+    "autos": [
+     {
+      "auto": 1,
+      "model_year": {
+       "value": 2017,
+       "quote": "2017 Nissan",
+       "page": 1
+      },
+      "make": {
+       "value": "Nissan",
+       "quote": "2017 Nissan",
+       "page": 1
+      },
+      "model_body": {
+       "value": "ROGUE SV AWD 4DR SUV",
+       "quote": "ROGUE SV AWD 4DR SUV",
+       "page": 1
+      },
+      "vin": {
+       "value": "5N1AT2MV3HC761205",
+       "quote": "5N1AT2MV3HC761205",
+       "page": 1
+      },
+      "purchase_price": {
+       "value": 24750,
+       "quote": "New $24,750",
+       "page": 1
+      },
+      "annual_km": {
+       "value": 15000,
+       "quote": "15,000 km",
+       "page": 2
+      },
+      "commute_km": {
+       "value": 35,
+       "quote": "35 km",
+       "page": 2
+      },
+      "lienholder": {
+       "value": null,
+       "quote": null,
+       "page": null
+      }
+     }
+    ],
+    "drivers": [
+     {
+      "driver": 1,
+      "name": {
+       "value": "Wen Li Zhao",
+       "quote": "Wen Li Zhao",
+       "page": 2
+      },
+      "age": {
+       "value": 38,
+       "quote": "Wen Li Zhao     38",
+       "page": 2
+      },
+      "marital_status": {
+       "value": "Married",
+       "quote": "Married",
+       "page": 2
+      },
+      "years_licensed": {
+       "value": 14,
+       "quote": "Married 14",
+       "page": 2
+      },
+      "principal": {
+       "value": "1",
+       "quote": "Married 14    1",
+       "page": 2
+      },
+      "secondary": {
+       "value": "",
+       "quote": "Married 14    1",
+       "page": 2
+      },
+      "occasional": {
+       "value": "",
+       "quote": "Married 14    1",
+       "page": 2
+      },
+      "excluded": {
+       "value": "",
+       "quote": "Married 14    1",
+       "page": 2
+      },
+      "conv_serious": {
+       "value": 0,
+       "quote": "0    0    0",
+       "page": 2
+      },
+      "conv_major": {
+       "value": 0,
+       "quote": "0    0    0",
+       "page": 2
+      },
+      "conv_minor": {
+       "value": 0,
+       "quote": "0    0    0",
+       "page": 2
+      }
+     }
+    ],
+    "coverages": [
+     {
+      "auto": 1,
+      "line": "bodily_injury",
+      "selected": true,
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 883,
+      "quote": "Liability Limit $1,000,000 Bodily Injury $883",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "property_damage",
+      "selected": true,
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 197,
+      "quote": "Liability Limit $1,000,000 Bodily Injury $883 Property Damage $197",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "ab_standard",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 498,
+      "quote": "Accident Benefits (Standard Benefits) As stated in Section 4 of Policy $498",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "uninsured_automobile",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 26,
+      "quote": "Uninsured Automobile As stated in Section 5 of Policy $26",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "dcpd",
+      "selected": true,
+      "limit": null,
+      "deductible": 0,
+      "premium": 259,
+      "quote": "Direct Compensation - Property Damage Deductible $0 Premium $259",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "comprehensive",
+      "selected": true,
+      "limit": null,
+      "deductible": 500,
+      "premium": 233,
+      "quote": "Deductible $500 Premium $233",
+      "page": 2
+     },
+     {
+      "auto": 1,
+      "line": "collision",
+      "selected": true,
+      "limit": null,
+      "deductible": 1000,
+      "premium": 774,
+      "quote": "Collision or Upset   Deductible $1,000 Premium $774",
+      "page": 2
+     }
+    ],
+    "endorsements": [
+     {
+      "auto": 1,
+      "form": "OPCF 44R",
+      "title": "Family Protection Coverage",
+      "limit": null,
+      "premium": 25,
+      "quote": "1    OPCF 44R Family Protection Coverage                   $25",
+      "page": 2
+     }
+    ],
+    "claims": [
+     {
+      "auto": 1,
+      "date": "2023-08-19",
+      "coverages": "COMP/SP",
+      "quote": "1                 2023/08/19      COMP/SP",
+      "page": 2
+     }
+    ],
+    "premiums": {
+     "autos": [
+      {
+       "auto": 1,
+       "total": {
+        "value": 2995,
+        "quote": "Total Premium for each Automobile $2,995",
+        "page": 2
+       }
+      }
+     ],
+     "total_policy_premium": {
+      "value": 2995,
+      "quote": "Total Policy Premium $2,995",
+      "page": 2
+     }
+    },
+    "remarks": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "findings": [
+    {
+     "check": "policy_expired",
+     "severity": "error",
+     "path": "policy.expiry_date",
+     "message": "Expired 2026-11-28, before 2026-12-13. Ask whether the customer has been driving uninsured or has a newer certificate."
+    },
+    {
+     "check": "premium_sum_auto",
+     "severity": "error",
+     "path": "premiums.autos[0].total",
+     "message": "Lines for auto 1 add up to $2,895; the certificate prints $2,995."
+    },
+    {
+     "check": "premium_sum_policy",
+     "severity": "error",
+     "path": "premiums.total_policy_premium",
+     "message": "All coverage lines add up to $2,895; the certificate prints $2,995."
+    }
+   ],
+   "cost_usd": 0.0280683,
+   "duration_ms": 13871,
+   "wall_ms": 14483,
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 2670,
+    "cache_read_input_tokens": 7895,
+    "cache_creation_input_tokens": 0
+   }
+  }
+ ],
+ "record": {
+  "policy": {
+   "insurer": {
+    "value": "Cedarpoint General Insurance",
+    "quote": "Cedarpoint General Insurance",
+    "page": 1
+   },
+   "policy_number": {
+    "value": "CG-19544-ON",
+    "quote": "CG-19544-ON",
+    "page": 1
+   },
+   "effective_date": {
+    "value": "2025-11-28",
+    "quote": "CG-19544-ON            2025/11/28",
+    "page": 1
+   },
+   "expiry_date": {
+    "value": "2026-11-28",
+    "quote": "2026/11/28 12:01 a.m.",
+    "page": 1
+   },
+   "date_prepared": {
+    "value": "2025-11-07",
+    "quote": "2025/11/07",
+    "page": 1
+   },
+   "broker": {
+    "value": "Kingsmere Insurance Brokers",
+    "quote": "Kingsmere Insurance Brokers",
+    "page": 1
+   }
+  },
+  "named_insured": {
+   "name": {
+    "value": "Wen Li Zhao",
+    "quote": "Wen Li Zhao, 5 Harrowsmith Gate",
+    "page": 1
+   },
+   "address": {
+    "value": "5 Harrowsmith Gate, Markham ON L6E 0R1",
+    "quote": "5 Harrowsmith Gate, Markham ON L6E 0R1",
+    "page": 1
+   }
+  },
+  "autos": [
+   {
+    "auto": 1,
+    "model_year": {
+     "value": 2017,
+     "quote": "2017 Nissan",
+     "page": 1
+    },
+    "make": {
+     "value": "Nissan",
+     "quote": "2017 Nissan",
+     "page": 1
+    },
+    "model_body": {
+     "value": "ROGUE SV AWD 4DR SUV",
+     "quote": "ROGUE SV AWD 4DR SUV",
+     "page": 1
+    },
+    "vin": {
+     "value": "5N1AT2MV3HC761205",
+     "quote": "5N1AT2MV3HC761205",
+     "page": 1
+    },
+    "purchase_price": {
+     "value": 24750,
+     "quote": "New $24,750",
+     "page": 1
+    },
+    "annual_km": {
+     "value": 15000,
+     "quote": "15,000 km",
+     "page": 2
+    },
+    "commute_km": {
+     "value": 35,
+     "quote": "35 km",
+     "page": 2
+    },
+    "lienholder": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   }
+  ],
+  "drivers": [
+   {
+    "driver": 1,
+    "name": {
+     "value": "Wen Li Zhao",
+     "quote": "Wen Li Zhao",
+     "page": 2
+    },
+    "age": {
+     "value": 38,
+     "quote": "Wen Li Zhao     38",
+     "page": 2
+    },
+    "marital_status": {
+     "value": "Married",
+     "quote": "Married",
+     "page": 2
+    },
+    "years_licensed": {
+     "value": 14,
+     "quote": "Married 14",
+     "page": 2
+    },
+    "principal": {
+     "value": "1",
+     "quote": "Married 14    1",
+     "page": 2
+    },
+    "secondary": {
+     "value": "",
+     "quote": "Married 14    1",
+     "page": 2
+    },
+    "occasional": {
+     "value": "",
+     "quote": "Married 14    1",
+     "page": 2
+    },
+    "excluded": {
+     "value": "",
+     "quote": "Married 14    1",
+     "page": 2
+    },
+    "conv_serious": {
+     "value": 0,
+     "quote": "0    0    0",
+     "page": 2
+    },
+    "conv_major": {
+     "value": 0,
+     "quote": "0    0    0",
+     "page": 2
+    },
+    "conv_minor": {
+     "value": 0,
+     "quote": "0    0    0",
+     "page": 2
+    }
+   }
+  ],
+  "coverages": [
+   {
+    "auto": 1,
+    "line": "bodily_injury",
+    "selected": true,
+    "limit": 1000000,
+    "deductible": null,
+    "premium": 883,
+    "quote": "Liability Limit $1,000,000 Bodily Injury $883",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "property_damage",
+    "selected": true,
+    "limit": 1000000,
+    "deductible": null,
+    "premium": 197,
+    "quote": "Liability Limit $1,000,000 Bodily Injury $883 Property Damage $197",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "ab_standard",
+    "selected": true,
+    "limit": null,
+    "deductible": null,
+    "premium": 498,
+    "quote": "Accident Benefits (Standard Benefits) As stated in Section 4 of Policy $498",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "uninsured_automobile",
+    "selected": true,
+    "limit": null,
+    "deductible": null,
+    "premium": 26,
+    "quote": "Uninsured Automobile As stated in Section 5 of Policy $26",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "dcpd",
+    "selected": true,
+    "limit": null,
+    "deductible": 0,
+    "premium": 259,
+    "quote": "Direct Compensation - Property Damage Deductible $0 Premium $259",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "comprehensive",
+    "selected": true,
+    "limit": null,
+    "deductible": 500,
+    "premium": 233,
+    "quote": "Deductible $500 Premium $233",
+    "page": 2
+   },
+   {
+    "auto": 1,
+    "line": "collision",
+    "selected": true,
+    "limit": null,
+    "deductible": 1000,
+    "premium": 774,
+    "quote": "Collision or Upset   Deductible $1,000 Premium $774",
+    "page": 2
+   }
+  ],
+  "endorsements": [
+   {
+    "auto": 1,
+    "form": "OPCF 44R",
+    "title": "Family Protection Coverage",
+    "limit": null,
+    "premium": 25,
+    "quote": "1    OPCF 44R Family Protection Coverage                   $25",
+    "page": 2
+   }
+  ],
+  "claims": [
+   {
+    "auto": 1,
+    "date": "2023-08-19",
+    "coverages": "COMP/SP",
+    "quote": "1                 2023/08/19      COMP/SP",
+    "page": 2
+   }
+  ],
+  "premiums": {
+   "autos": [
+    {
+     "auto": 1,
+     "total": {
+      "value": 2995,
+      "quote": "Total Premium for each Automobile $2,995",
+      "page": 2
+     }
+    }
+   ],
+   "total_policy_premium": {
+    "value": 2995,
+    "quote": "Total Policy Premium $2,995",
+    "page": 2
+   }
+  },
+  "remarks": {
+   "value": null,
+   "quote": null,
+   "page": null
+  }
+ },
+ "findings": [
+  {
+   "check": "policy_expired",
+   "severity": "error",
+   "path": "policy.expiry_date",
+   "message": "Expired 2026-11-28, before 2026-12-13. Ask whether the customer has been driving uninsured or has a newer certificate."
+  },
+  {
+   "check": "premium_sum_auto",
+   "severity": "error",
+   "path": "premiums.autos[0].total",
+   "message": "Lines for auto 1 add up to $2,895; the certificate prints $2,995."
+  },
+  {
+   "check": "premium_sum_policy",
+   "severity": "error",
+   "path": "premiums.total_policy_premium",
+   "message": "All coverage lines add up to $2,895; the certificate prints $2,995."
+  }
+ ],
+ "states": {
+  "policy.expiry_date": "conflict",
+  "premiums.autos[0].total": "conflict",
+  "premiums.total_policy_premium": "conflict"
+ },
+ "status": "conflict",
+ "where": {
+  "policy.insurer": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0779,
+     "y": 0.0581,
+     "w": 0.2243,
+     "h": 0.0157
+    }
+   ],
+   "quote": "Cedarpoint General Insurance"
+  },
+  "policy.policy_number": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.1466,
+     "w": 0.0913,
+     "h": 0.0141
+    }
+   ],
+   "quote": "CG-19544-ON"
+  },
+  "policy.effective_date": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.1466,
+     "w": 0.3425,
+     "h": 0.0141
+    }
+   ],
+   "quote": "CG-19544-ON            2025/11/28"
+  },
+  "policy.expiry_date": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.6426,
+     "y": 0.1466,
+     "w": 0.1391,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2026/11/28 12:01 a.m."
+  },
+  "policy.date_prepared": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.1879,
+     "w": 0.0719,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2025/11/07"
+  },
+  "policy.broker": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3603,
+     "y": 0.1879,
+     "w": 0.1814,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Kingsmere Insurance Brokers"
+  },
+  "named_insured.name": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.2292,
+     "w": 0.2111,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Wen Li Zhao, 5 Harrowsmith Gate"
+  },
+  "named_insured.address": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.173,
+     "y": 0.2292,
+     "w": 0.267,
+     "h": 0.0141
+    }
+   ],
+   "quote": "5 Harrowsmith Gate, Markham ON L6E 0R1"
+  },
+  "autos[0].model_year": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.2919,
+     "w": 0.0794,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2017 Nissan"
+  },
+  "autos[0].make": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.2919,
+     "w": 0.0794,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2017 Nissan"
+  },
+  "autos[0].model_body": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.3106,
+     "w": 0.1724,
+     "h": 0.0141
+    }
+   ],
+   "quote": "ROGUE SV AWD 4DR SUV"
+  },
+  "autos[0].vin": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.3294,
+     "w": 0.1456,
+     "h": 0.0141
+    }
+   ],
+   "quote": "5N1AT2MV3HC761205"
+  },
+  "autos[0].purchase_price": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.2431,
+     "y": 0.3481,
+     "w": 0.1469,
+     "h": 0.0141
+    }
+   ],
+   "quote": "New $24,750"
+  },
+  "autos[0].annual_km": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.1485,
+     "y": 0.3944,
+     "w": 0.0675,
+     "h": 0.0141
+    }
+   ],
+   "quote": "15,000 km"
+  },
+  "autos[0].commute_km": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.3603,
+     "y": 0.3944,
+     "w": 0.0413,
+     "h": 0.0141
+    }
+   ],
+   "quote": "35 km"
+  },
+  "drivers[0].name": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3093,
+     "w": 0.0809,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Wen Li Zhao"
+  },
+  "drivers[0].age": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3093,
+     "w": 0.2021,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Wen Li Zhao     38"
+  },
+  "drivers[0].marital_status": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.325,
+     "y": 0.3093,
+     "w": 0.0503,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Married"
+  },
+  "drivers[0].years_licensed": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.325,
+     "y": 0.3093,
+     "w": 0.1198,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Married 14"
+  },
+  "drivers[0].principal": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.325,
+     "y": 0.3093,
+     "w": 0.183,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Married 14    1"
+  },
+  "drivers[0].secondary": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.325,
+     "y": 0.3093,
+     "w": 0.183,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Married 14    1"
+  },
+  "drivers[0].occasional": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.325,
+     "y": 0.3093,
+     "w": 0.183,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Married 14    1"
+  },
+  "drivers[0].excluded": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.325,
+     "y": 0.3093,
+     "w": 0.183,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Married 14    1"
+  },
+  "drivers[0].conv_serious": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.7956,
+     "y": 0.3093,
+     "w": 0.1242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "0    0    0"
+  },
+  "drivers[0].conv_major": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.7956,
+     "y": 0.3093,
+     "w": 0.1242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "0    0    0"
+  },
+  "drivers[0].conv_minor": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.7956,
+     "y": 0.3093,
+     "w": 0.1242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "0    0    0"
+  },
+  "premiums.autos[0].total": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.2165,
+     "w": 0.293,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Total Premium for each Automobile $2,995"
+  },
+  "premiums.total_policy_premium": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.2352,
+     "w": 0.293,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Total Policy Premium $2,995"
+  },
+  "coverages[auto=1,line=bodily_injury]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.4109,
+     "w": 0.319,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4295,
+     "w": 0.2817,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Liability Limit $1,000,000 Bodily Injury $883"
+  },
+  "coverages[auto=1,line=property_damage]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.4109,
+     "w": 0.319,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4295,
+     "w": 0.2817,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4484,
+     "w": 0.2817,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Liability Limit $1,000,000 Bodily Injury $883 Property Damage $197"
+  },
+  "coverages[auto=1,line=ab_standard]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.467,
+     "w": 0.4732,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Accident Benefits (Standard Benefits) As stated in Section 4 of Policy $498"
+  },
+  "coverages[auto=1,line=uninsured_automobile]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.8482,
+     "w": 0.4657,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Uninsured Automobile As stated in Section 5 of Policy $26"
+  },
+  "coverages[auto=1,line=dcpd]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.867,
+     "w": 0.4284,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Direct Compensation - Property Damage Deductible $0 Premium $259"
+  },
+  "coverages[auto=1,line=comprehensive]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.061,
+     "w": 0.1962,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Deductible $500 Premium $233"
+  },
+  "coverages[auto=1,line=collision]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.0898,
+     "w": 0.4546,
+     "h": 0.0144
+    }
+   ],
+   "quote": "Collision or Upset   Deductible $1,000 Premium $774"
+  },
+  "endorsements[auto=1,form=OPCF 44R]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.1715,
+     "w": 0.7332,
+     "h": 0.0141
+    }
+   ],
+   "quote": "1    OPCF 44R Family Protection Coverage                   $25"
+  },
+  "claims[auto=1,date=2023-08-19]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.2132,
+     "y": 0.3519,
+     "w": 0.4667,
+     "h": 0.0141
+    }
+   ],
+   "quote": "1                 2023/08/19      COMP/SP"
+  }
+ }
+}

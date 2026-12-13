@@ -1,0 +1,1953 @@
+{
+ "case": "C07",
+ "run": 1,
+ "model": "claude-sonnet-5-5",
+ "prompt": "p1",
+ "pipeline": "v2",
+ "started": "2026-12-13T12:30:14+00:00",
+ "attempts": [
+  {
+   "attempt": 1,
+   "feedback": [],
+   "record": {
+    "policy": {
+     "insurer": {
+      "value": "Harbourline Mutual Insurance",
+      "quote": "Harbourline Mutual Insurance",
+      "page": 1
+     },
+     "policy_number": {
+      "value": "HM-4388120",
+      "quote": "HM-4388120",
+      "page": 1
+     },
+     "effective_date": {
+      "value": "2026-07-18",
+      "quote": "2026/07/18",
+      "page": 1
+     },
+     "expiry_date": {
+      "value": "2027-07-18",
+      "quote": "2027/07/18 12:01 a.m.",
+      "page": 1
+     },
+     "date_prepared": {
+      "value": "2026-07-02",
+      "quote": "2026/07/02",
+      "page": 1
+     },
+     "broker": {
+      "value": "Kingsmere Insurance Brokers",
+      "quote": "Kingsmere Insurance Brokers",
+      "page": 1
+     }
+    },
+    "named_insured": {
+     "name": {
+      "value": "Colleen Abernathy",
+      "quote": "Colleen Abernathy, 31 Stonebridge Way",
+      "page": 1
+     },
+     "address": {
+      "value": "31 Stonebridge Way, Oshawa ON L1L 0K2",
+      "quote": "31 Stonebridge Way, Oshawa ON L1L 0K2",
+      "page": 1
+     }
+    },
+    "autos": [
+     {
+      "auto": 1,
+      "model_year": {
+       "value": 2019,
+       "quote": "2019 Chevrolet",
+       "page": 1
+      },
+      "make": {
+       "value": "Chevrolet",
+       "quote": "2019 Chevrolet",
+       "page": 1
+      },
+      "model_body": {
+       "value": "EQUINOX LT AWD 4DR SUV",
+       "quote": "EQUINOX LT AWD 4DR SUV",
+       "page": 1
+      },
+      "vin": {
+       "value": "2GNAXUEV2K6153377",
+       "quote": "2GNAXUEV2K6153377",
+       "page": 1
+      },
+      "purchase_price": {
+       "value": 28100,
+       "quote": "New $28,100",
+       "page": 1
+      },
+      "annual_km": {
+       "value": 17000,
+       "quote": "17,000 km",
+       "page": 2
+      },
+      "commute_km": {
+       "value": 27,
+       "quote": "27 km",
+       "page": 2
+      },
+      "lienholder": {
+       "value": null,
+       "quote": null,
+       "page": null
+      }
+     }
+    ],
+    "drivers": [
+     {
+      "driver": 1,
+      "name": {
+       "value": "Colleen Abernathy",
+       "quote": "Colleen Abernathy 49 Married 31",
+       "page": 2
+      },
+      "age": {
+       "value": 49,
+       "quote": "Colleen Abernathy 49 Married 31",
+       "page": 2
+      },
+      "marital_status": {
+       "value": "Married",
+       "quote": "Colleen Abernathy 49 Married 31",
+       "page": 2
+      },
+      "years_licensed": {
+       "value": 31,
+       "quote": "Colleen Abernathy 49 Married 31",
+       "page": 2
+      },
+      "principal": {
+       "value": "1",
+       "quote": "Colleen Abernathy 49 Married 31   1",
+       "page": 2
+      },
+      "secondary": {
+       "value": "",
+       "quote": "Colleen Abernathy 49 Married 31   1",
+       "page": 2
+      },
+      "occasional": {
+       "value": "",
+       "quote": "Colleen Abernathy 49 Married 31   1",
+       "page": 2
+      },
+      "excluded": {
+       "value": "",
+       "quote": "Colleen Abernathy 49 Married 31   1",
+       "page": 2
+      },
+      "conv_serious": {
+       "value": 0,
+       "quote": "1                        0    0    0",
+       "page": 2
+      },
+      "conv_major": {
+       "value": 0,
+       "quote": "1                        0    0    0",
+       "page": 2
+      },
+      "conv_minor": {
+       "value": 0,
+       "quote": "1                        0    0    0",
+       "page": 2
+      }
+     },
+     {
+      "driver": 2,
+      "name": {
+       "value": "Owen Abernathy",
+       "quote": "Owen Abernathy  17  Single  1",
+       "page": 2
+      },
+      "age": {
+       "value": 17,
+       "quote": "Owen Abernathy  17  Single  1",
+       "page": 2
+      },
+      "marital_status": {
+       "value": "Single",
+       "quote": "Owen Abernathy  17  Single  1",
+       "page": 2
+      },
+      "years_licensed": {
+       "value": 1,
+       "quote": "Owen Abernathy  17  Single  1",
+       "page": 2
+      },
+      "principal": {
+       "value": "",
+       "quote": "Owen Abernathy  17  Single  1",
+       "page": 2
+      },
+      "secondary": {
+       "value": "",
+       "quote": "Owen Abernathy  17  Single  1",
+       "page": 2
+      },
+      "occasional": {
+       "value": "2",
+       "quote": "Owen Abernathy  17  Single  1                 1            0    0    0",
+       "page": 2
+      },
+      "excluded": {
+       "value": "",
+       "quote": "Owen Abernathy  17  Single  1",
+       "page": 2
+      },
+      "conv_serious": {
+       "value": 0,
+       "quote": "1            0    0    0",
+       "page": 2
+      },
+      "conv_major": {
+       "value": 0,
+       "quote": "1            0    0    0",
+       "page": 2
+      },
+      "conv_minor": {
+       "value": 0,
+       "quote": "1            0    0    0",
+       "page": 2
+      }
+     },
+     {
+      "driver": 3,
+      "name": {
+       "value": "Brent Abernathy",
+       "quote": "Brent Abernathy 51  Married 33",
+       "page": 2
+      },
+      "age": {
+       "value": 51,
+       "quote": "Brent Abernathy 51  Married 33",
+       "page": 2
+      },
+      "marital_status": {
+       "value": "Married",
+       "quote": "Brent Abernathy 51  Married 33",
+       "page": 2
+      },
+      "years_licensed": {
+       "value": 33,
+       "quote": "Brent Abernathy 51  Married 33",
+       "page": 2
+      },
+      "principal": {
+       "value": "",
+       "quote": "Brent Abernathy 51  Married 33",
+       "page": 2
+      },
+      "secondary": {
+       "value": "",
+       "quote": "Brent Abernathy 51  Married 33",
+       "page": 2
+      },
+      "occasional": {
+       "value": "",
+       "quote": "Brent Abernathy 51  Married 33",
+       "page": 2
+      },
+      "excluded": {
+       "value": "3",
+       "quote": "Brent Abernathy 51  Married 33                       1     1    0    0",
+       "page": 2
+      },
+      "conv_serious": {
+       "value": 1,
+       "quote": "1     1    0    0",
+       "page": 2
+      },
+      "conv_major": {
+       "value": 0,
+       "quote": "1     1    0    0",
+       "page": 2
+      },
+      "conv_minor": {
+       "value": 0,
+       "quote": "1     1    0    0",
+       "page": 2
+      }
+     }
+    ],
+    "coverages": [
+     {
+      "auto": 1,
+      "line": "bodily_injury",
+      "selected": true,
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 1104,
+      "quote": "Liability Limit      $1,000,000 Bodily Injury        $1,104",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "property_damage",
+      "selected": true,
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 240,
+      "quote": "Liability Limit      $1,000,000 Bodily Injury        $1,104 Property Damage      $240",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "ab_standard",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 512,
+      "quote": "Accident Benefits (Standard Benefits) As stated in Section 4 of Policy $512",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "uninsured_automobile",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 28,
+      "quote": "Uninsured Automobile As stated in Section 5 of Policy $28",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "dcpd",
+      "selected": true,
+      "limit": null,
+      "deductible": 0,
+      "premium": 266,
+      "quote": "Direct Compensation - Property Damage Deductible $0 Premium $266",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "comprehensive",
+      "selected": true,
+      "limit": null,
+      "deductible": 500,
+      "premium": 205,
+      "quote": "Deductible $500 Premium $205",
+      "page": 2
+     },
+     {
+      "auto": 1,
+      "line": "collision",
+      "selected": true,
+      "limit": null,
+      "deductible": 1000,
+      "premium": 911,
+      "quote": "Collision or Upset   Deductible $1,000 Premium $911",
+      "page": 2
+     }
+    ],
+    "endorsements": [
+     {
+      "auto": 1,
+      "form": "OPCF 28A",
+      "title": "Excluded Driver",
+      "limit": null,
+      "premium": 0,
+      "quote": "OPCF 28A Excluded Driver                              $0",
+      "page": 2
+     },
+     {
+      "auto": 1,
+      "form": "OPCF 44R",
+      "title": "Family Protection Coverage",
+      "limit": null,
+      "premium": 25,
+      "quote": "OPCF 44R Family Protection Coverage                   $25",
+      "page": 2
+     }
+    ],
+    "claims": [],
+    "premiums": {
+     "autos": [
+      {
+       "auto": 1,
+       "total": {
+        "value": 3291,
+        "quote": "Total Premium for each Automobile $3,291",
+        "page": 2
+       }
+      }
+     ],
+     "total_policy_premium": {
+      "value": 3291,
+      "quote": "Total Policy Premium $3,291",
+      "page": 2
+     }
+    },
+    "remarks": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "findings": [
+    {
+     "check": "inferred",
+     "severity": "warn",
+     "path": "drivers[1].occasional",
+     "message": "Read from the quote's meaning, not printed as such. Confirm."
+    },
+    {
+     "check": "table_column",
+     "severity": "error",
+     "path": "drivers[1].occasional",
+     "message": "By position, the page has 1 under Occasional for driver 2; the read has 2."
+    },
+    {
+     "check": "table_column",
+     "severity": "error",
+     "path": "drivers[2].excluded",
+     "message": "By position, the page has 1 under Excluded for driver 3; the read has 3."
+    },
+    {
+     "check": "excluded_without_28a",
+     "severity": "warn",
+     "path": "drivers[2].excluded",
+     "message": "Excluded on auto 3 but no OPCF 28A on the certificate. Ask for the signed exclusion."
+    }
+   ],
+   "cost_usd": 0.065401,
+   "duration_ms": 39614,
+   "wall_ms": 40032,
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 6407,
+    "cache_read_input_tokens": 7962,
+    "cache_creation_input_tokens": 0
+   }
+  },
+  {
+   "attempt": 2,
+   "feedback": [
+    {
+     "check": "table_column",
+     "severity": "error",
+     "path": "drivers[1].occasional",
+     "message": "By position, the page has 1 under Occasional for driver 2; the read has 2."
+    },
+    {
+     "check": "table_column",
+     "severity": "error",
+     "path": "drivers[2].excluded",
+     "message": "By position, the page has 1 under Excluded for driver 3; the read has 3."
+    }
+   ],
+   "record": {
+    "policy": {
+     "insurer": {
+      "value": "Harbourline Mutual Insurance",
+      "quote": "Harbourline Mutual Insurance",
+      "page": 1
+     },
+     "policy_number": {
+      "value": "HM-4388120",
+      "quote": "HM-4388120",
+      "page": 1
+     },
+     "effective_date": {
+      "value": "2026-07-18",
+      "quote": "2026/07/18",
+      "page": 1
+     },
+     "expiry_date": {
+      "value": "2027-07-18",
+      "quote": "2027/07/18",
+      "page": 1
+     },
+     "date_prepared": {
+      "value": "2026-07-02",
+      "quote": "2026/07/02",
+      "page": 1
+     },
+     "broker": {
+      "value": "Kingsmere Insurance Brokers",
+      "quote": "Kingsmere Insurance Brokers",
+      "page": 1
+     }
+    },
+    "named_insured": {
+     "name": {
+      "value": "Colleen Abernathy",
+      "quote": "Colleen Abernathy, 31 Stonebridge Way",
+      "page": 1
+     },
+     "address": {
+      "value": "31 Stonebridge Way, Oshawa ON L1L 0K2",
+      "quote": "31 Stonebridge Way, Oshawa ON L1L 0K2",
+      "page": 1
+     }
+    },
+    "autos": [
+     {
+      "auto": 1,
+      "model_year": {
+       "value": 2019,
+       "quote": "2019 Chevrolet",
+       "page": 1
+      },
+      "make": {
+       "value": "Chevrolet",
+       "quote": "2019 Chevrolet",
+       "page": 1
+      },
+      "model_body": {
+       "value": "EQUINOX LT AWD 4DR SUV",
+       "quote": "EQUINOX LT AWD 4DR SUV",
+       "page": 1
+      },
+      "vin": {
+       "value": "2GNAXUEV2K6153377",
+       "quote": "2GNAXUEV2K6153377",
+       "page": 1
+      },
+      "purchase_price": {
+       "value": 28100,
+       "quote": "New $28,100",
+       "page": 1
+      },
+      "annual_km": {
+       "value": 17000,
+       "quote": "17,000 km",
+       "page": 2
+      },
+      "commute_km": {
+       "value": 27,
+       "quote": "27 km",
+       "page": 2
+      },
+      "lienholder": {
+       "value": null,
+       "quote": null,
+       "page": null
+      }
+     }
+    ],
+    "drivers": [
+     {
+      "driver": 1,
+      "name": {
+       "value": "Colleen Abernathy",
+       "quote": "1  Colleen Abernathy 49",
+       "page": 2
+      },
+      "age": {
+       "value": 49,
+       "quote": "Colleen Abernathy 49",
+       "page": 2
+      },
+      "marital_status": {
+       "value": "Married",
+       "quote": "49 Married 31",
+       "page": 2
+      },
+      "years_licensed": {
+       "value": 31,
+       "quote": "Married 31",
+       "page": 2
+      },
+      "principal": {
+       "value": "1",
+       "quote": "Married 31   1",
+       "page": 2
+      },
+      "secondary": {
+       "value": "",
+       "quote": "Married 31   1",
+       "page": 2
+      },
+      "occasional": {
+       "value": "",
+       "quote": "Married 31   1",
+       "page": 2
+      },
+      "excluded": {
+       "value": "",
+       "quote": "Married 31   1",
+       "page": 2
+      },
+      "conv_serious": {
+       "value": 0,
+       "quote": "1                        0    0    0",
+       "page": 2
+      },
+      "conv_major": {
+       "value": 0,
+       "quote": "1                        0    0    0",
+       "page": 2
+      },
+      "conv_minor": {
+       "value": 0,
+       "quote": "1                        0    0    0",
+       "page": 2
+      }
+     },
+     {
+      "driver": 2,
+      "name": {
+       "value": "Owen Abernathy",
+       "quote": "2  Owen Abernathy",
+       "page": 2
+      },
+      "age": {
+       "value": 17,
+       "quote": "Owen Abernathy  17",
+       "page": 2
+      },
+      "marital_status": {
+       "value": "Single",
+       "quote": "17  Single",
+       "page": 2
+      },
+      "years_licensed": {
+       "value": 1,
+       "quote": "Single  1",
+       "page": 2
+      },
+      "principal": {
+       "value": "",
+       "quote": "Single  1                 1            0    0    0",
+       "page": 2
+      },
+      "secondary": {
+       "value": "",
+       "quote": "Single  1                 1            0    0    0",
+       "page": 2
+      },
+      "occasional": {
+       "value": "1",
+       "quote": "Single  1                 1            0    0    0",
+       "page": 2
+      },
+      "excluded": {
+       "value": "",
+       "quote": "Single  1                 1            0    0    0",
+       "page": 2
+      },
+      "conv_serious": {
+       "value": 0,
+       "quote": "1            0    0    0",
+       "page": 2
+      },
+      "conv_major": {
+       "value": 0,
+       "quote": "1            0    0    0",
+       "page": 2
+      },
+      "conv_minor": {
+       "value": 0,
+       "quote": "1            0    0    0",
+       "page": 2
+      }
+     },
+     {
+      "driver": 3,
+      "name": {
+       "value": "Brent Abernathy",
+       "quote": "3  Brent Abernathy",
+       "page": 2
+      },
+      "age": {
+       "value": 51,
+       "quote": "Brent Abernathy 51",
+       "page": 2
+      },
+      "marital_status": {
+       "value": "Married",
+       "quote": "51  Married 33",
+       "page": 2
+      },
+      "years_licensed": {
+       "value": 33,
+       "quote": "Married 33",
+       "page": 2
+      },
+      "principal": {
+       "value": "",
+       "quote": "Married 33                       1     1    0    0",
+       "page": 2
+      },
+      "secondary": {
+       "value": "",
+       "quote": "Married 33                       1     1    0    0",
+       "page": 2
+      },
+      "occasional": {
+       "value": "",
+       "quote": "Married 33                       1     1    0    0",
+       "page": 2
+      },
+      "excluded": {
+       "value": "1",
+       "quote": "Married 33                       1     1    0    0",
+       "page": 2
+      },
+      "conv_serious": {
+       "value": 1,
+       "quote": "1     1    0    0",
+       "page": 2
+      },
+      "conv_major": {
+       "value": 0,
+       "quote": "1     1    0    0",
+       "page": 2
+      },
+      "conv_minor": {
+       "value": 0,
+       "quote": "1     1    0    0",
+       "page": 2
+      }
+     }
+    ],
+    "coverages": [
+     {
+      "auto": 1,
+      "line": "bodily_injury",
+      "selected": true,
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 1104,
+      "quote": "Liability Limit      $1,000,000 Bodily Injury        $1,104",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "property_damage",
+      "selected": true,
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 240,
+      "quote": "Liability Limit      $1,000,000 Bodily Injury        $1,104 Property Damage      $240",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "ab_standard",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 512,
+      "quote": "Accident Benefits (Standard Benefits) As stated in Section 4 of Policy $512",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "uninsured_automobile",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 28,
+      "quote": "Uninsured Automobile As stated in Section 5 of Policy $28",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "dcpd",
+      "selected": true,
+      "limit": null,
+      "deductible": 0,
+      "premium": 266,
+      "quote": "Direct Compensation - Property Damage Deductible $0 Premium $266",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "comprehensive",
+      "selected": true,
+      "limit": null,
+      "deductible": 500,
+      "premium": 205,
+      "quote": "Deductible $500 Premium $205",
+      "page": 2
+     },
+     {
+      "auto": 1,
+      "line": "collision",
+      "selected": true,
+      "limit": null,
+      "deductible": 1000,
+      "premium": 911,
+      "quote": "Collision or Upset   Deductible $1,000 Premium $911",
+      "page": 2
+     }
+    ],
+    "endorsements": [
+     {
+      "auto": 1,
+      "form": "OPCF 28A",
+      "title": "Excluded Driver",
+      "limit": null,
+      "premium": 0,
+      "quote": "OPCF 28A Excluded Driver                              $0",
+      "page": 2
+     },
+     {
+      "auto": 1,
+      "form": "OPCF 44R",
+      "title": "Family Protection Coverage",
+      "limit": null,
+      "premium": 25,
+      "quote": "OPCF 44R Family Protection Coverage                   $25",
+      "page": 2
+     }
+    ],
+    "claims": [],
+    "premiums": {
+     "autos": [
+      {
+       "auto": 1,
+       "total": {
+        "value": 3291,
+        "quote": "Total Premium for each Automobile $3,291",
+        "page": 2
+       }
+      }
+     ],
+     "total_policy_premium": {
+      "value": 3291,
+      "quote": "Total Policy Premium $3,291",
+      "page": 2
+     }
+    },
+    "remarks": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "findings": [],
+   "cost_usd": 0.061791900000000004,
+   "duration_ms": 25610,
+   "wall_ms": 26081,
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 4560,
+    "cache_read_input_tokens": 5404,
+    "cache_creation_input_tokens": 2687
+   }
+  }
+ ],
+ "record": {
+  "policy": {
+   "insurer": {
+    "value": "Harbourline Mutual Insurance",
+    "quote": "Harbourline Mutual Insurance",
+    "page": 1
+   },
+   "policy_number": {
+    "value": "HM-4388120",
+    "quote": "HM-4388120",
+    "page": 1
+   },
+   "effective_date": {
+    "value": "2026-07-18",
+    "quote": "2026/07/18",
+    "page": 1
+   },
+   "expiry_date": {
+    "value": "2027-07-18",
+    "quote": "2027/07/18 12:01 a.m.",
+    "page": 1
+   },
+   "date_prepared": {
+    "value": "2026-07-02",
+    "quote": "2026/07/02",
+    "page": 1
+   },
+   "broker": {
+    "value": "Kingsmere Insurance Brokers",
+    "quote": "Kingsmere Insurance Brokers",
+    "page": 1
+   }
+  },
+  "named_insured": {
+   "name": {
+    "value": "Colleen Abernathy",
+    "quote": "Colleen Abernathy, 31 Stonebridge Way",
+    "page": 1
+   },
+   "address": {
+    "value": "31 Stonebridge Way, Oshawa ON L1L 0K2",
+    "quote": "31 Stonebridge Way, Oshawa ON L1L 0K2",
+    "page": 1
+   }
+  },
+  "autos": [
+   {
+    "auto": 1,
+    "model_year": {
+     "value": 2019,
+     "quote": "2019 Chevrolet",
+     "page": 1
+    },
+    "make": {
+     "value": "Chevrolet",
+     "quote": "2019 Chevrolet",
+     "page": 1
+    },
+    "model_body": {
+     "value": "EQUINOX LT AWD 4DR SUV",
+     "quote": "EQUINOX LT AWD 4DR SUV",
+     "page": 1
+    },
+    "vin": {
+     "value": "2GNAXUEV2K6153377",
+     "quote": "2GNAXUEV2K6153377",
+     "page": 1
+    },
+    "purchase_price": {
+     "value": 28100,
+     "quote": "New $28,100",
+     "page": 1
+    },
+    "annual_km": {
+     "value": 17000,
+     "quote": "17,000 km",
+     "page": 2
+    },
+    "commute_km": {
+     "value": 27,
+     "quote": "27 km",
+     "page": 2
+    },
+    "lienholder": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   }
+  ],
+  "drivers": [
+   {
+    "driver": 1,
+    "name": {
+     "value": "Colleen Abernathy",
+     "quote": "Colleen Abernathy 49 Married 31",
+     "page": 2
+    },
+    "age": {
+     "value": 49,
+     "quote": "Colleen Abernathy 49 Married 31",
+     "page": 2
+    },
+    "marital_status": {
+     "value": "Married",
+     "quote": "Colleen Abernathy 49 Married 31",
+     "page": 2
+    },
+    "years_licensed": {
+     "value": 31,
+     "quote": "Colleen Abernathy 49 Married 31",
+     "page": 2
+    },
+    "principal": {
+     "value": "1",
+     "quote": "Colleen Abernathy 49 Married 31   1",
+     "page": 2
+    },
+    "secondary": {
+     "value": "",
+     "quote": "Colleen Abernathy 49 Married 31   1",
+     "page": 2
+    },
+    "occasional": {
+     "value": "",
+     "quote": "Colleen Abernathy 49 Married 31   1",
+     "page": 2
+    },
+    "excluded": {
+     "value": "",
+     "quote": "Colleen Abernathy 49 Married 31   1",
+     "page": 2
+    },
+    "conv_serious": {
+     "value": 0,
+     "quote": "1                        0    0    0",
+     "page": 2
+    },
+    "conv_major": {
+     "value": 0,
+     "quote": "1                        0    0    0",
+     "page": 2
+    },
+    "conv_minor": {
+     "value": 0,
+     "quote": "1                        0    0    0",
+     "page": 2
+    }
+   },
+   {
+    "driver": 2,
+    "name": {
+     "value": "Owen Abernathy",
+     "quote": "Owen Abernathy  17  Single  1",
+     "page": 2
+    },
+    "age": {
+     "value": 17,
+     "quote": "Owen Abernathy  17  Single  1",
+     "page": 2
+    },
+    "marital_status": {
+     "value": "Single",
+     "quote": "Owen Abernathy  17  Single  1",
+     "page": 2
+    },
+    "years_licensed": {
+     "value": 1,
+     "quote": "Owen Abernathy  17  Single  1",
+     "page": 2
+    },
+    "principal": {
+     "value": "",
+     "quote": "Owen Abernathy  17  Single  1",
+     "page": 2
+    },
+    "secondary": {
+     "value": "",
+     "quote": "Owen Abernathy  17  Single  1",
+     "page": 2
+    },
+    "occasional": {
+     "value": "1",
+     "quote": "Single  1                 1            0    0    0",
+     "page": 2
+    },
+    "excluded": {
+     "value": "",
+     "quote": "Owen Abernathy  17  Single  1",
+     "page": 2
+    },
+    "conv_serious": {
+     "value": 0,
+     "quote": "1            0    0    0",
+     "page": 2
+    },
+    "conv_major": {
+     "value": 0,
+     "quote": "1            0    0    0",
+     "page": 2
+    },
+    "conv_minor": {
+     "value": 0,
+     "quote": "1            0    0    0",
+     "page": 2
+    }
+   },
+   {
+    "driver": 3,
+    "name": {
+     "value": "Brent Abernathy",
+     "quote": "Brent Abernathy 51  Married 33",
+     "page": 2
+    },
+    "age": {
+     "value": 51,
+     "quote": "Brent Abernathy 51  Married 33",
+     "page": 2
+    },
+    "marital_status": {
+     "value": "Married",
+     "quote": "Brent Abernathy 51  Married 33",
+     "page": 2
+    },
+    "years_licensed": {
+     "value": 33,
+     "quote": "Brent Abernathy 51  Married 33",
+     "page": 2
+    },
+    "principal": {
+     "value": "",
+     "quote": "Brent Abernathy 51  Married 33",
+     "page": 2
+    },
+    "secondary": {
+     "value": "",
+     "quote": "Brent Abernathy 51  Married 33",
+     "page": 2
+    },
+    "occasional": {
+     "value": "",
+     "quote": "Brent Abernathy 51  Married 33",
+     "page": 2
+    },
+    "excluded": {
+     "value": "1",
+     "quote": "Married 33                       1     1    0    0",
+     "page": 2
+    },
+    "conv_serious": {
+     "value": 1,
+     "quote": "1     1    0    0",
+     "page": 2
+    },
+    "conv_major": {
+     "value": 0,
+     "quote": "1     1    0    0",
+     "page": 2
+    },
+    "conv_minor": {
+     "value": 0,
+     "quote": "1     1    0    0",
+     "page": 2
+    }
+   }
+  ],
+  "coverages": [
+   {
+    "auto": 1,
+    "line": "bodily_injury",
+    "selected": true,
+    "limit": 1000000,
+    "deductible": null,
+    "premium": 1104,
+    "quote": "Liability Limit      $1,000,000 Bodily Injury        $1,104",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "property_damage",
+    "selected": true,
+    "limit": 1000000,
+    "deductible": null,
+    "premium": 240,
+    "quote": "Liability Limit      $1,000,000 Bodily Injury        $1,104 Property Damage      $240",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "ab_standard",
+    "selected": true,
+    "limit": null,
+    "deductible": null,
+    "premium": 512,
+    "quote": "Accident Benefits (Standard Benefits) As stated in Section 4 of Policy $512",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "uninsured_automobile",
+    "selected": true,
+    "limit": null,
+    "deductible": null,
+    "premium": 28,
+    "quote": "Uninsured Automobile As stated in Section 5 of Policy $28",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "dcpd",
+    "selected": true,
+    "limit": null,
+    "deductible": 0,
+    "premium": 266,
+    "quote": "Direct Compensation - Property Damage Deductible $0 Premium $266",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "comprehensive",
+    "selected": true,
+    "limit": null,
+    "deductible": 500,
+    "premium": 205,
+    "quote": "Deductible $500 Premium $205",
+    "page": 2
+   },
+   {
+    "auto": 1,
+    "line": "collision",
+    "selected": true,
+    "limit": null,
+    "deductible": 1000,
+    "premium": 911,
+    "quote": "Collision or Upset   Deductible $1,000 Premium $911",
+    "page": 2
+   }
+  ],
+  "endorsements": [
+   {
+    "auto": 1,
+    "form": "OPCF 28A",
+    "title": "Excluded Driver",
+    "limit": null,
+    "premium": 0,
+    "quote": "OPCF 28A Excluded Driver                              $0",
+    "page": 2
+   },
+   {
+    "auto": 1,
+    "form": "OPCF 44R",
+    "title": "Family Protection Coverage",
+    "limit": null,
+    "premium": 25,
+    "quote": "OPCF 44R Family Protection Coverage                   $25",
+    "page": 2
+   }
+  ],
+  "claims": [],
+  "premiums": {
+   "autos": [
+    {
+     "auto": 1,
+     "total": {
+      "value": 3291,
+      "quote": "Total Premium for each Automobile $3,291",
+      "page": 2
+     }
+    }
+   ],
+   "total_policy_premium": {
+    "value": 3291,
+    "quote": "Total Policy Premium $3,291",
+    "page": 2
+   }
+  },
+  "remarks": {
+   "value": null,
+   "quote": null,
+   "page": null
+  }
+ },
+ "findings": [],
+ "states": {},
+ "status": "clean",
+ "where": {
+  "policy.insurer": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0779,
+     "y": 0.0581,
+     "w": 0.2217,
+     "h": 0.0157
+    }
+   ],
+   "quote": "Harbourline Mutual Insurance"
+  },
+  "policy.policy_number": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.1466,
+     "w": 0.0824,
+     "h": 0.0141
+    }
+   ],
+   "quote": "HM-4388120"
+  },
+  "policy.effective_date": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3603,
+     "y": 0.1466,
+     "w": 0.0719,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2026/07/18"
+  },
+  "policy.expiry_date": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.6426,
+     "y": 0.1466,
+     "w": 0.1391,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2027/07/18 12:01 a.m."
+  },
+  "policy.date_prepared": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.1879,
+     "w": 0.0719,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2026/07/02"
+  },
+  "policy.broker": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3603,
+     "y": 0.1879,
+     "w": 0.1814,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Kingsmere Insurance Brokers"
+  },
+  "named_insured.name": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.2292,
+     "w": 0.2477,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Colleen Abernathy, 31 Stonebridge Way"
+  },
+  "named_insured.address": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.2074,
+     "y": 0.2292,
+     "w": 0.2603,
+     "h": 0.0141
+    }
+   ],
+   "quote": "31 Stonebridge Way, Oshawa ON L1L 0K2"
+  },
+  "autos[0].model_year": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.2919,
+     "w": 0.0958,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2019 Chevrolet"
+  },
+  "autos[0].make": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.2919,
+     "w": 0.0958,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2019 Chevrolet"
+  },
+  "autos[0].model_body": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.3106,
+     "w": 0.1828,
+     "h": 0.0141
+    }
+   ],
+   "quote": "EQUINOX LT AWD 4DR SUV"
+  },
+  "autos[0].vin": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.3294,
+     "w": 0.1464,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2GNAXUEV2K6153377"
+  },
+  "autos[0].purchase_price": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.2431,
+     "y": 0.3481,
+     "w": 0.1469,
+     "h": 0.0141
+    }
+   ],
+   "quote": "New $28,100"
+  },
+  "autos[0].annual_km": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.1485,
+     "y": 0.4506,
+     "w": 0.0675,
+     "h": 0.0141
+    }
+   ],
+   "quote": "17,000 km"
+  },
+  "autos[0].commute_km": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.3603,
+     "y": 0.4506,
+     "w": 0.0413,
+     "h": 0.0141
+    }
+   ],
+   "quote": "27 km"
+  },
+  "drivers[0].name": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3282,
+     "w": 0.3492,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Colleen Abernathy 49 Married 31"
+  },
+  "drivers[0].age": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3282,
+     "w": 0.3492,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Colleen Abernathy 49 Married 31"
+  },
+  "drivers[0].marital_status": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3282,
+     "w": 0.3492,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Colleen Abernathy 49 Married 31"
+  },
+  "drivers[0].years_licensed": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3282,
+     "w": 0.3492,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Colleen Abernathy 49 Married 31"
+  },
+  "drivers[0].principal": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3282,
+     "w": 0.4124,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Colleen Abernathy 49 Married 31   1"
+  },
+  "drivers[0].secondary": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3282,
+     "w": 0.4124,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Colleen Abernathy 49 Married 31   1"
+  },
+  "drivers[0].occasional": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3282,
+     "w": 0.4124,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Colleen Abernathy 49 Married 31   1"
+  },
+  "drivers[0].excluded": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3282,
+     "w": 0.4124,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Colleen Abernathy 49 Married 31   1"
+  },
+  "drivers[0].conv_serious": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.4956,
+     "y": 0.3282,
+     "w": 0.4242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "1                        0    0    0"
+  },
+  "drivers[0].conv_major": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.4956,
+     "y": 0.3282,
+     "w": 0.4242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "1                        0    0    0"
+  },
+  "drivers[0].conv_minor": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.4956,
+     "y": 0.3282,
+     "w": 0.4242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "1                        0    0    0"
+  },
+  "drivers[1].name": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3468,
+     "w": 0.3418,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Owen Abernathy  17  Single  1"
+  },
+  "drivers[1].age": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3468,
+     "w": 0.3418,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Owen Abernathy  17  Single  1"
+  },
+  "drivers[1].marital_status": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3468,
+     "w": 0.3418,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Owen Abernathy  17  Single  1"
+  },
+  "drivers[1].years_licensed": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3468,
+     "w": 0.3418,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Owen Abernathy  17  Single  1"
+  },
+  "drivers[1].principal": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3468,
+     "w": 0.3418,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Owen Abernathy  17  Single  1"
+  },
+  "drivers[1].secondary": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3468,
+     "w": 0.3418,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Owen Abernathy  17  Single  1"
+  },
+  "drivers[1].occasional": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.325,
+     "y": 0.3468,
+     "w": 0.5948,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Single  1                 1            0    0    0"
+  },
+  "drivers[1].excluded": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3468,
+     "w": 0.3418,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Owen Abernathy  17  Single  1"
+  },
+  "drivers[1].conv_serious": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.4956,
+     "y": 0.3282,
+     "w": 0.4242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "1            0    0    0"
+  },
+  "drivers[1].conv_major": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.4956,
+     "y": 0.3282,
+     "w": 0.4242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "1            0    0    0"
+  },
+  "drivers[1].conv_minor": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.4956,
+     "y": 0.3282,
+     "w": 0.4242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "1            0    0    0"
+  },
+  "drivers[2].name": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3655,
+     "w": 0.3492,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Brent Abernathy 51  Married 33"
+  },
+  "drivers[2].age": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3655,
+     "w": 0.3492,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Brent Abernathy 51  Married 33"
+  },
+  "drivers[2].marital_status": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3655,
+     "w": 0.3492,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Brent Abernathy 51  Married 33"
+  },
+  "drivers[2].years_licensed": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3655,
+     "w": 0.3492,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Brent Abernathy 51  Married 33"
+  },
+  "drivers[2].principal": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3655,
+     "w": 0.3492,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Brent Abernathy 51  Married 33"
+  },
+  "drivers[2].secondary": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3655,
+     "w": 0.3492,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Brent Abernathy 51  Married 33"
+  },
+  "drivers[2].occasional": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3655,
+     "w": 0.3492,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Brent Abernathy 51  Married 33"
+  },
+  "drivers[2].excluded": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.325,
+     "y": 0.3655,
+     "w": 0.5948,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Married 33                       1     1    0    0"
+  },
+  "drivers[2].conv_serious": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.425,
+     "y": 0.3468,
+     "w": 0.4418,
+     "h": 0.0141
+    }
+   ],
+   "quote": "1     1    0    0"
+  },
+  "drivers[2].conv_major": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.425,
+     "y": 0.3468,
+     "w": 0.4418,
+     "h": 0.0141
+    }
+   ],
+   "quote": "1     1    0    0"
+  },
+  "drivers[2].conv_minor": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.425,
+     "y": 0.3468,
+     "w": 0.4418,
+     "h": 0.0141
+    }
+   ],
+   "quote": "1     1    0    0"
+  },
+  "premiums.autos[0].total": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.2352,
+     "w": 0.293,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Total Premium for each Automobile $3,291"
+  },
+  "premiums.total_policy_premium": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.254,
+     "w": 0.293,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Total Policy Premium $3,291"
+  },
+  "coverages[auto=1,line=bodily_injury]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.4109,
+     "w": 0.319,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4295,
+     "w": 0.293,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Liability Limit      $1,000,000 Bodily Injury        $1,104"
+  },
+  "coverages[auto=1,line=property_damage]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.4109,
+     "w": 0.319,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4295,
+     "w": 0.293,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4484,
+     "w": 0.2817,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Liability Limit      $1,000,000 Bodily Injury        $1,104 Property Damage      $240"
+  },
+  "coverages[auto=1,line=ab_standard]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.467,
+     "w": 0.4732,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Accident Benefits (Standard Benefits) As stated in Section 4 of Policy $512"
+  },
+  "coverages[auto=1,line=uninsured_automobile]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.8482,
+     "w": 0.4657,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Uninsured Automobile As stated in Section 5 of Policy $28"
+  },
+  "coverages[auto=1,line=dcpd]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.867,
+     "w": 0.4284,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Direct Compensation - Property Damage Deductible $0 Premium $266"
+  },
+  "coverages[auto=1,line=comprehensive]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.061,
+     "w": 0.1962,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Deductible $500 Premium $205"
+  },
+  "coverages[auto=1,line=collision]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.0898,
+     "w": 0.4546,
+     "h": 0.0144
+    }
+   ],
+   "quote": "Collision or Upset   Deductible $1,000 Premium $911"
+  },
+  "endorsements[auto=1,form=OPCF 28A]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.1485,
+     "y": 0.1715,
+     "w": 0.6668,
+     "h": 0.0141
+    }
+   ],
+   "quote": "OPCF 28A Excluded Driver                              $0"
+  },
+  "endorsements[auto=1,form=OPCF 44R]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.1485,
+     "y": 0.1903,
+     "w": 0.6743,
+     "h": 0.0141
+    }
+   ],
+   "quote": "OPCF 44R Family Protection Coverage                   $25"
+  }
+ }
+}

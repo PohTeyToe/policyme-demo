@@ -1,0 +1,145 @@
+{
+  "id": "C08",
+  "layout": "fsra2026",
+  "title": "Totals that don't add up, and a lapsed policy",
+  "planted": "The printed total for the car is $100 more than its lines. The policy expired before the as-of date, so there may be a gap in coverage.",
+  "policy": {
+    "insurer": "Cedarpoint General Insurance",
+    "policy_number": "CG-19544-ON",
+    "effective_date": "2025-11-28",
+    "expiry_date": "2026-11-28",
+    "date_prepared": "2025-11-07",
+    "broker": "Kingsmere Insurance Brokers"
+  },
+  "named_insured": {
+    "name": "Wen Li Zhao",
+    "address": "5 Harrowsmith Gate, Markham ON L6E 0R1"
+  },
+  "autos": [
+    {
+      "auto": 1,
+      "model_year": 2017,
+      "make": "Nissan",
+      "model_body": "ROGUE SV AWD 4DR SUV",
+      "vin": "5N1AT2MV3HC761205",
+      "purchase_price": 24750,
+      "annual_km": 15000,
+      "commute_km": 35,
+      "lienholder": null
+    }
+  ],
+  "drivers": [
+    {
+      "driver": 1,
+      "name": "Wen Li Zhao",
+      "age": 38,
+      "marital_status": "Married",
+      "years_licensed": 14,
+      "principal": "1",
+      "secondary": "",
+      "occasional": "",
+      "excluded": "",
+      "conv_serious": 0,
+      "conv_major": 0,
+      "conv_minor": 0
+    }
+  ],
+  "coverages": [
+    {
+      "auto": 1,
+      "line": "bodily_injury",
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 883,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "property_damage",
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 197,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "ab_standard",
+      "limit": null,
+      "deductible": null,
+      "premium": 498,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "uninsured_automobile",
+      "limit": null,
+      "deductible": null,
+      "premium": 26,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "dcpd",
+      "limit": null,
+      "deductible": 0,
+      "premium": 259,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "collision",
+      "limit": null,
+      "deductible": 1000,
+      "premium": 774,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "comprehensive",
+      "limit": null,
+      "deductible": 500,
+      "premium": 233,
+      "selected": true
+    }
+  ],
+  "endorsements": [
+    {
+      "auto": 1,
+      "form": "OPCF 44R",
+      "title": "Family Protection Coverage",
+      "limit": null,
+      "premium": 25
+    }
+  ],
+  "claims": [
+    {
+      "auto": 1,
+      "date": "2023-08-19",
+      "coverages": "COMP/SP"
+    }
+  ],
+  "remarks": null,
+  "expected": [
+    {
+      "check": "premium_sum_auto",
+      "path": "premiums.autos[0].total"
+    },
+    {
+      "check": "premium_sum_policy",
+      "path": "premiums.total_policy_premium"
+    },
+    {
+      "check": "policy_expired",
+      "path": "policy.expiry_date"
+    }
+  ],
+  "premiums": {
+    "autos": [
+      {
+        "auto": 1,
+        "total": 2995
+      }
+    ],
+    "total_policy_premium": 2995
+  }
+}

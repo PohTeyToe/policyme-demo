@@ -1,0 +1,161 @@
+{
+  "id": "C07",
+  "layout": "fsra2026",
+  "title": "An occasional driver and an excluded driver",
+  "planted": "A teenage occasional driver and an excluded driver carried with OPCF 28A. Both must reach OAF 1 section 4.",
+  "policy": {
+    "insurer": "Harbourline Mutual Insurance",
+    "policy_number": "HM-4388120",
+    "effective_date": "2026-07-18",
+    "expiry_date": "2027-07-18",
+    "date_prepared": "2026-07-02",
+    "broker": "Kingsmere Insurance Brokers"
+  },
+  "named_insured": {
+    "name": "Colleen Abernathy",
+    "address": "31 Stonebridge Way, Oshawa ON L1L 0K2"
+  },
+  "autos": [
+    {
+      "auto": 1,
+      "model_year": 2019,
+      "make": "Chevrolet",
+      "model_body": "EQUINOX LT AWD 4DR SUV",
+      "vin": "2GNAXUEV2K6153377",
+      "purchase_price": 28100,
+      "annual_km": 17000,
+      "commute_km": 27,
+      "lienholder": null
+    }
+  ],
+  "drivers": [
+    {
+      "driver": 1,
+      "name": "Colleen Abernathy",
+      "age": 49,
+      "marital_status": "Married",
+      "years_licensed": 31,
+      "principal": "1",
+      "secondary": "",
+      "occasional": "",
+      "excluded": "",
+      "conv_serious": 0,
+      "conv_major": 0,
+      "conv_minor": 0
+    },
+    {
+      "driver": 2,
+      "name": "Owen Abernathy",
+      "age": 17,
+      "marital_status": "Single",
+      "years_licensed": 1,
+      "principal": "",
+      "secondary": "",
+      "occasional": "1",
+      "excluded": "",
+      "conv_serious": 0,
+      "conv_major": 0,
+      "conv_minor": 0
+    },
+    {
+      "driver": 3,
+      "name": "Brent Abernathy",
+      "age": 51,
+      "marital_status": "Married",
+      "years_licensed": 33,
+      "principal": "",
+      "secondary": "",
+      "occasional": "",
+      "excluded": "1",
+      "conv_serious": 1,
+      "conv_major": 0,
+      "conv_minor": 0
+    }
+  ],
+  "coverages": [
+    {
+      "auto": 1,
+      "line": "bodily_injury",
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 1104,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "property_damage",
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 240,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "ab_standard",
+      "limit": null,
+      "deductible": null,
+      "premium": 512,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "uninsured_automobile",
+      "limit": null,
+      "deductible": null,
+      "premium": 28,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "dcpd",
+      "limit": null,
+      "deductible": 0,
+      "premium": 266,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "collision",
+      "limit": null,
+      "deductible": 1000,
+      "premium": 911,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "comprehensive",
+      "limit": null,
+      "deductible": 500,
+      "premium": 205,
+      "selected": true
+    }
+  ],
+  "endorsements": [
+    {
+      "auto": 1,
+      "form": "OPCF 28A",
+      "title": "Excluded Driver",
+      "limit": null,
+      "premium": 0
+    },
+    {
+      "auto": 1,
+      "form": "OPCF 44R",
+      "title": "Family Protection Coverage",
+      "limit": null,
+      "premium": 25
+    }
+  ],
+  "claims": [],
+  "remarks": null,
+  "expected": [],
+  "premiums": {
+    "autos": [
+      {
+        "auto": 1,
+        "total": 3291
+      }
+    ],
+    "total_policy_premium": 3291
+  }
+}

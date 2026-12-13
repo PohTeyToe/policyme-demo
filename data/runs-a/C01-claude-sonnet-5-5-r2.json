@@ -1,0 +1,1056 @@
+{
+ "case": "C01",
+ "run": 2,
+ "model": "claude-sonnet-5-5",
+ "prompt": "p1",
+ "started": "2026-12-13T12:24:23+00:00",
+ "attempts": [
+  {
+   "attempt": 1,
+   "feedback": [],
+   "record": {
+    "policy": {
+     "insurer": {
+      "value": "Harbourline Mutual Insurance",
+      "quote": "Harbourline Mutual Insurance",
+      "page": 1
+     },
+     "policy_number": {
+      "value": "HM-4471902",
+      "quote": "HM-4471902",
+      "page": 1
+     },
+     "effective_date": {
+      "value": "2026-08-14",
+      "quote": "HM-4471902             2026/08/14",
+      "page": 1
+     },
+     "expiry_date": {
+      "value": "2027-08-14",
+      "quote": "2027/08/14 12:01 a.m.",
+      "page": 1
+     },
+     "date_prepared": {
+      "value": "2026-07-29",
+      "quote": "2026/07/29",
+      "page": 1
+     },
+     "broker": {
+      "value": "Kingsmere Insurance Brokers",
+      "quote": "Kingsmere Insurance Brokers",
+      "page": 1
+     }
+    },
+    "named_insured": {
+     "name": {
+      "value": "Priya Raman",
+      "quote": "Priya Raman, 112 Fernhollow Road",
+      "page": 1
+     },
+     "address": {
+      "value": "112 Fernhollow Road, Barrie ON L4N 0X3",
+      "quote": "112 Fernhollow Road, Barrie ON L4N 0X3",
+      "page": 1
+     }
+    },
+    "autos": [
+     {
+      "auto": 1,
+      "model_year": {
+       "value": 2022,
+       "quote": "2022 Toyota",
+       "page": 1
+      },
+      "make": {
+       "value": "Toyota",
+       "quote": "2022 Toyota",
+       "page": 1
+      },
+      "model_body": {
+       "value": "RAV4 LE 4DR SUV",
+       "quote": "RAV4 LE 4DR SUV",
+       "page": 1
+      },
+      "vin": {
+       "value": "2T3H1RFVXNW184521",
+       "quote": "2T3H1RFVXNW184521",
+       "page": 1
+      },
+      "purchase_price": {
+       "value": 36900,
+       "quote": "Purchase Price/List Price New $36,900",
+       "page": 1
+      },
+      "annual_km": {
+       "value": 14000,
+       "quote": "14,000 km",
+       "page": 2
+      },
+      "commute_km": {
+       "value": 18,
+       "quote": "14,000 km         18 km",
+       "page": 2
+      },
+      "lienholder": {
+       "value": null,
+       "quote": null,
+       "page": null
+      }
+     }
+    ],
+    "drivers": [
+     {
+      "driver": 1,
+      "name": {
+       "value": "Priya Raman",
+       "quote": "Priya Raman",
+       "page": 2
+      },
+      "age": {
+       "value": 34,
+       "quote": "Priya Raman     34",
+       "page": 2
+      },
+      "marital_status": {
+       "value": "Married",
+       "quote": "34  Married 16",
+       "page": 2
+      },
+      "years_licensed": {
+       "value": 16,
+       "quote": "Married 16",
+       "page": 2
+      },
+      "principal": {
+       "value": "1",
+       "quote": "Priya Raman     34  Married 16    1",
+       "page": 2
+      },
+      "secondary": {
+       "value": "",
+       "quote": "Priya Raman     34  Married 16    1",
+       "page": 2
+      },
+      "occasional": {
+       "value": "",
+       "quote": "Priya Raman     34  Married 16    1",
+       "page": 2
+      },
+      "excluded": {
+       "value": "",
+       "quote": "Priya Raman     34  Married 16    1",
+       "page": 2
+      },
+      "conv_serious": {
+       "value": 0,
+       "quote": "0    0    0",
+       "page": 2
+      },
+      "conv_major": {
+       "value": 0,
+       "quote": "0    0    0",
+       "page": 2
+      },
+      "conv_minor": {
+       "value": 0,
+       "quote": "0    0    0",
+       "page": 2
+      }
+     }
+    ],
+    "coverages": [
+     {
+      "auto": 1,
+      "line": "bodily_injury",
+      "selected": true,
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 512,
+      "quote": "Liability Limit      $1,000,000 Bodily Injury        $512",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "property_damage",
+      "selected": true,
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 141,
+      "quote": "Liability Limit      $1,000,000 Bodily Injury        $512 Property Damage      $141",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "ab_standard",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 388,
+      "quote": "Accident Benefits (Standard Benefits) As stated in Section 4 of Policy $388",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "income_replacement",
+      "selected": true,
+      "limit": 400,
+      "deductible": null,
+      "premium": 61,
+      "quote": "Income Replacement   [X] up to $400 per week $61",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "funeral",
+      "selected": true,
+      "limit": 6000,
+      "deductible": null,
+      "premium": 9,
+      "quote": "Funeral              [X] $6,000 $9",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "uninsured_automobile",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 22,
+      "quote": "Uninsured Automobile As stated in Section 5 of Policy $22",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "dcpd",
+      "selected": true,
+      "limit": null,
+      "deductible": 0,
+      "premium": 214,
+      "quote": "Direct Compensation - Property Damage Deductible $0 Premium $214",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "comprehensive",
+      "selected": true,
+      "limit": null,
+      "deductible": 500,
+      "premium": 176,
+      "quote": "Deductible $500 Premium $176",
+      "page": 2
+     },
+     {
+      "auto": 1,
+      "line": "collision",
+      "selected": true,
+      "limit": null,
+      "deductible": 1000,
+      "premium": 498,
+      "quote": "Collision or Upset   Deductible $1,000 Premium $498",
+      "page": 2
+     }
+    ],
+    "endorsements": [
+     {
+      "auto": 1,
+      "form": "OPCF 44R",
+      "title": "Family Protection Coverage",
+      "limit": null,
+      "premium": 25,
+      "quote": "1    OPCF 44R Family Protection Coverage                   $25",
+      "page": 2
+     }
+    ],
+    "claims": [],
+    "premiums": {
+     "autos": [
+      {
+       "auto": 1,
+       "total": {
+        "value": 2046,
+        "quote": "Total Premium for each Automobile $2,046",
+        "page": 2
+       }
+      }
+     ],
+     "total_policy_premium": {
+      "value": 2046,
+      "quote": "Total Policy Premium $2,046",
+      "page": 2
+     }
+    },
+    "remarks": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "findings": [],
+   "cost_usd": 0.029606099999999996,
+   "duration_ms": 14574,
+   "wall_ms": 15236,
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 2830,
+    "cache_read_input_tokens": 7883,
+    "cache_creation_input_tokens": 0
+   }
+  }
+ ],
+ "record": {
+  "policy": {
+   "insurer": {
+    "value": "Harbourline Mutual Insurance",
+    "quote": "Harbourline Mutual Insurance",
+    "page": 1
+   },
+   "policy_number": {
+    "value": "HM-4471902",
+    "quote": "HM-4471902",
+    "page": 1
+   },
+   "effective_date": {
+    "value": "2026-08-14",
+    "quote": "HM-4471902             2026/08/14",
+    "page": 1
+   },
+   "expiry_date": {
+    "value": "2027-08-14",
+    "quote": "2027/08/14 12:01 a.m.",
+    "page": 1
+   },
+   "date_prepared": {
+    "value": "2026-07-29",
+    "quote": "2026/07/29",
+    "page": 1
+   },
+   "broker": {
+    "value": "Kingsmere Insurance Brokers",
+    "quote": "Kingsmere Insurance Brokers",
+    "page": 1
+   }
+  },
+  "named_insured": {
+   "name": {
+    "value": "Priya Raman",
+    "quote": "Priya Raman, 112 Fernhollow Road",
+    "page": 1
+   },
+   "address": {
+    "value": "112 Fernhollow Road, Barrie ON L4N 0X3",
+    "quote": "112 Fernhollow Road, Barrie ON L4N 0X3",
+    "page": 1
+   }
+  },
+  "autos": [
+   {
+    "auto": 1,
+    "model_year": {
+     "value": 2022,
+     "quote": "2022 Toyota",
+     "page": 1
+    },
+    "make": {
+     "value": "Toyota",
+     "quote": "2022 Toyota",
+     "page": 1
+    },
+    "model_body": {
+     "value": "RAV4 LE 4DR SUV",
+     "quote": "RAV4 LE 4DR SUV",
+     "page": 1
+    },
+    "vin": {
+     "value": "2T3H1RFVXNW184521",
+     "quote": "2T3H1RFVXNW184521",
+     "page": 1
+    },
+    "purchase_price": {
+     "value": 36900,
+     "quote": "Purchase Price/List Price New $36,900",
+     "page": 1
+    },
+    "annual_km": {
+     "value": 14000,
+     "quote": "14,000 km",
+     "page": 2
+    },
+    "commute_km": {
+     "value": 18,
+     "quote": "14,000 km         18 km",
+     "page": 2
+    },
+    "lienholder": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   }
+  ],
+  "drivers": [
+   {
+    "driver": 1,
+    "name": {
+     "value": "Priya Raman",
+     "quote": "Priya Raman",
+     "page": 2
+    },
+    "age": {
+     "value": 34,
+     "quote": "Priya Raman     34",
+     "page": 2
+    },
+    "marital_status": {
+     "value": "Married",
+     "quote": "34  Married 16",
+     "page": 2
+    },
+    "years_licensed": {
+     "value": 16,
+     "quote": "Married 16",
+     "page": 2
+    },
+    "principal": {
+     "value": "1",
+     "quote": "Priya Raman     34  Married 16    1",
+     "page": 2
+    },
+    "secondary": {
+     "value": "",
+     "quote": "Priya Raman     34  Married 16    1",
+     "page": 2
+    },
+    "occasional": {
+     "value": "",
+     "quote": "Priya Raman     34  Married 16    1",
+     "page": 2
+    },
+    "excluded": {
+     "value": "",
+     "quote": "Priya Raman     34  Married 16    1",
+     "page": 2
+    },
+    "conv_serious": {
+     "value": 0,
+     "quote": "0    0    0",
+     "page": 2
+    },
+    "conv_major": {
+     "value": 0,
+     "quote": "0    0    0",
+     "page": 2
+    },
+    "conv_minor": {
+     "value": 0,
+     "quote": "0    0    0",
+     "page": 2
+    }
+   }
+  ],
+  "coverages": [
+   {
+    "auto": 1,
+    "line": "bodily_injury",
+    "selected": true,
+    "limit": 1000000,
+    "deductible": null,
+    "premium": 512,
+    "quote": "Liability Limit      $1,000,000 Bodily Injury        $512",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "property_damage",
+    "selected": true,
+    "limit": 1000000,
+    "deductible": null,
+    "premium": 141,
+    "quote": "Liability Limit      $1,000,000 Bodily Injury        $512 Property Damage      $141",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "ab_standard",
+    "selected": true,
+    "limit": null,
+    "deductible": null,
+    "premium": 388,
+    "quote": "Accident Benefits (Standard Benefits) As stated in Section 4 of Policy $388",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "income_replacement",
+    "selected": true,
+    "limit": 400,
+    "deductible": null,
+    "premium": 61,
+    "quote": "Income Replacement   [X] up to $400 per week $61",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "funeral",
+    "selected": true,
+    "limit": 6000,
+    "deductible": null,
+    "premium": 9,
+    "quote": "Funeral              [X] $6,000 $9",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "uninsured_automobile",
+    "selected": true,
+    "limit": null,
+    "deductible": null,
+    "premium": 22,
+    "quote": "Uninsured Automobile As stated in Section 5 of Policy $22",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "dcpd",
+    "selected": true,
+    "limit": null,
+    "deductible": 0,
+    "premium": 214,
+    "quote": "Direct Compensation - Property Damage Deductible $0 Premium $214",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "comprehensive",
+    "selected": true,
+    "limit": null,
+    "deductible": 500,
+    "premium": 176,
+    "quote": "Deductible $500 Premium $176",
+    "page": 2
+   },
+   {
+    "auto": 1,
+    "line": "collision",
+    "selected": true,
+    "limit": null,
+    "deductible": 1000,
+    "premium": 498,
+    "quote": "Collision or Upset   Deductible $1,000 Premium $498",
+    "page": 2
+   }
+  ],
+  "endorsements": [
+   {
+    "auto": 1,
+    "form": "OPCF 44R",
+    "title": "Family Protection Coverage",
+    "limit": null,
+    "premium": 25,
+    "quote": "1    OPCF 44R Family Protection Coverage                   $25",
+    "page": 2
+   }
+  ],
+  "claims": [],
+  "premiums": {
+   "autos": [
+    {
+     "auto": 1,
+     "total": {
+      "value": 2046,
+      "quote": "Total Premium for each Automobile $2,046",
+      "page": 2
+     }
+    }
+   ],
+   "total_policy_premium": {
+    "value": 2046,
+    "quote": "Total Policy Premium $2,046",
+    "page": 2
+   }
+  },
+  "remarks": {
+   "value": null,
+   "quote": null,
+   "page": null
+  }
+ },
+ "findings": [],
+ "states": {},
+ "status": "clean",
+ "where": {
+  "policy.insurer": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0779,
+     "y": 0.0581,
+     "w": 0.2217,
+     "h": 0.0157
+    }
+   ],
+   "quote": "Harbourline Mutual Insurance"
+  },
+  "policy.policy_number": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.1466,
+     "w": 0.0824,
+     "h": 0.0141
+    }
+   ],
+   "quote": "HM-4471902"
+  },
+  "policy.effective_date": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.1466,
+     "w": 0.3425,
+     "h": 0.0141
+    }
+   ],
+   "quote": "HM-4471902             2026/08/14"
+  },
+  "policy.expiry_date": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.6426,
+     "y": 0.1466,
+     "w": 0.1391,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2027/08/14 12:01 a.m."
+  },
+  "policy.date_prepared": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.1879,
+     "w": 0.0719,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2026/07/29"
+  },
+  "policy.broker": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3603,
+     "y": 0.1879,
+     "w": 0.1814,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Kingsmere Insurance Brokers"
+  },
+  "named_insured.name": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.2292,
+     "w": 0.2209,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Priya Raman, 112 Fernhollow Road"
+  },
+  "named_insured.address": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.1745,
+     "y": 0.2292,
+     "w": 0.2552,
+     "h": 0.0141
+    }
+   ],
+   "quote": "112 Fernhollow Road, Barrie ON L4N 0X3"
+  },
+  "autos[0].model_year": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.2919,
+     "w": 0.0794,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2022 Toyota"
+  },
+  "autos[0].make": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.2919,
+     "w": 0.0794,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2022 Toyota"
+  },
+  "autos[0].model_body": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.3106,
+     "w": 0.1217,
+     "h": 0.0141
+    }
+   ],
+   "quote": "RAV4 LE 4DR SUV"
+  },
+  "autos[0].vin": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.3294,
+     "w": 0.1479,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2T3H1RFVXNW184521"
+  },
+  "autos[0].purchase_price": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.3481,
+     "w": 0.3003,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Purchase Price/List Price New $36,900"
+  },
+  "autos[0].annual_km": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.1485,
+     "y": 0.3944,
+     "w": 0.0675,
+     "h": 0.0141
+    }
+   ],
+   "quote": "14,000 km"
+  },
+  "autos[0].commute_km": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.1485,
+     "y": 0.3944,
+     "w": 0.2531,
+     "h": 0.0141
+    }
+   ],
+   "quote": "14,000 km         18 km"
+  },
+  "drivers[0].name": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3093,
+     "w": 0.0824,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Priya Raman"
+  },
+  "drivers[0].age": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3093,
+     "w": 0.2021,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Priya Raman     34"
+  },
+  "drivers[0].marital_status": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.2779,
+     "y": 0.3093,
+     "w": 0.1668,
+     "h": 0.0141
+    }
+   ],
+   "quote": "34  Married 16"
+  },
+  "drivers[0].years_licensed": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.325,
+     "y": 0.3093,
+     "w": 0.1198,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Married 16"
+  },
+  "drivers[0].principal": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3093,
+     "w": 0.4124,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Priya Raman     34  Married 16    1"
+  },
+  "drivers[0].secondary": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3093,
+     "w": 0.4124,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Priya Raman     34  Married 16    1"
+  },
+  "drivers[0].occasional": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3093,
+     "w": 0.4124,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Priya Raman     34  Married 16    1"
+  },
+  "drivers[0].excluded": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3093,
+     "w": 0.4124,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Priya Raman     34  Married 16    1"
+  },
+  "drivers[0].conv_serious": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.7956,
+     "y": 0.3093,
+     "w": 0.1242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "0    0    0"
+  },
+  "drivers[0].conv_major": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.7956,
+     "y": 0.3093,
+     "w": 0.1242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "0    0    0"
+  },
+  "drivers[0].conv_minor": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.7956,
+     "y": 0.3093,
+     "w": 0.1242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "0    0    0"
+  },
+  "premiums.autos[0].total": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.2165,
+     "w": 0.293,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Total Premium for each Automobile $2,046"
+  },
+  "premiums.total_policy_premium": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.2352,
+     "w": 0.293,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Total Policy Premium $2,046"
+  },
+  "coverages[auto=1,line=bodily_injury]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.4109,
+     "w": 0.319,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4295,
+     "w": 0.2817,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Liability Limit      $1,000,000 Bodily Injury        $512"
+  },
+  "coverages[auto=1,line=property_damage]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.4109,
+     "w": 0.319,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4295,
+     "w": 0.2817,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4484,
+     "w": 0.2817,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Liability Limit      $1,000,000 Bodily Injury        $512 Property Damage      $141"
+  },
+  "coverages[auto=1,line=ab_standard]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.467,
+     "w": 0.4732,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Accident Benefits (Standard Benefits) As stated in Section 4 of Policy $388"
+  },
+  "coverages[auto=1,line=income_replacement]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.5773,
+     "w": 0.4232,
+     "h": 0.0144
+    }
+   ],
+   "quote": "Income Replacement   [X] up to $400 per week $61"
+  },
+  "coverages[auto=1,line=funeral]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.7479,
+     "w": 0.3355,
+     "h": 0.0144
+    }
+   ],
+   "quote": "Funeral              [X] $6,000 $9"
+  },
+  "coverages[auto=1,line=uninsured_automobile]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.8482,
+     "w": 0.4657,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Uninsured Automobile As stated in Section 5 of Policy $22"
+  },
+  "coverages[auto=1,line=dcpd]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.867,
+     "w": 0.4284,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Direct Compensation - Property Damage Deductible $0 Premium $214"
+  },
+  "coverages[auto=1,line=comprehensive]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.061,
+     "w": 0.1962,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Deductible $500 Premium $176"
+  },
+  "coverages[auto=1,line=collision]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.0898,
+     "w": 0.4546,
+     "h": 0.0144
+    }
+   ],
+   "quote": "Collision or Upset   Deductible $1,000 Premium $498"
+  },
+  "endorsements[auto=1,form=OPCF 44R]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.1715,
+     "w": 0.7332,
+     "h": 0.0141
+    }
+   ],
+   "quote": "1    OPCF 44R Family Protection Coverage                   $25"
+  }
+ }
+}

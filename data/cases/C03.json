@@ -1,0 +1,126 @@
+{
+  "id": "C03",
+  "layout": "pre2026",
+  "title": "Before the July 2026 reform",
+  "planted": "Effective 2026-03-01, so its accident benefits were the old standard set. A new policy would drop them unless someone asks.",
+  "policy": {
+    "insurer": "Larkfield Insurance Company",
+    "policy_number": "LIC-0083315",
+    "effective_date": "2026-03-01",
+    "expiry_date": "2027-03-01",
+    "date_prepared": "2026-02-10",
+    "broker": "Kingsmere Insurance Brokers"
+  },
+  "named_insured": {
+    "name": "Tomasz Wierzbicki",
+    "address": "45 Kettle Creek Drive, London ON N6G 0E2"
+  },
+  "autos": [
+    {
+      "auto": 1,
+      "model_year": 2020,
+      "make": "Hyundai",
+      "model_body": "ELANTRA PREFERRED 4DR SEDAN",
+      "vin": "KMHLM4AG0LU007219",
+      "purchase_price": 23400,
+      "annual_km": 20000,
+      "commute_km": 31,
+      "lienholder": null
+    }
+  ],
+  "drivers": [
+    {
+      "driver": 1,
+      "name": "Tomasz Wierzbicki",
+      "age": 29,
+      "marital_status": "Single",
+      "years_licensed": 11,
+      "principal": "1",
+      "secondary": "",
+      "occasional": "",
+      "excluded": "",
+      "conv_serious": 0,
+      "conv_major": 0,
+      "conv_minor": 0
+    }
+  ],
+  "coverages": [
+    {
+      "auto": 1,
+      "line": "bodily_injury",
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 731,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "property_damage",
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 168,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "ab_standard",
+      "limit": null,
+      "deductible": null,
+      "premium": 455,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "income_replacement",
+      "limit": 600,
+      "deductible": null,
+      "premium": 44,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "uninsured_automobile",
+      "limit": null,
+      "deductible": null,
+      "premium": 23,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "dcpd",
+      "limit": null,
+      "deductible": 0,
+      "premium": 241,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "all_perils",
+      "limit": null,
+      "deductible": 1000,
+      "premium": 802,
+      "selected": true
+    }
+  ],
+  "endorsements": [
+    {
+      "auto": 1,
+      "form": "OPCF 20",
+      "title": "Coverage for Transportation Replacement",
+      "limit": 1500,
+      "premium": 31
+    }
+  ],
+  "claims": [],
+  "remarks": null,
+  "expected": [],
+  "premiums": {
+    "autos": [
+      {
+        "auto": 1,
+        "total": 2495
+      }
+    ],
+    "total_policy_premium": 2495
+  }
+}

@@ -1,0 +1,387 @@
+[
+ {
+  "code": "OEF 110",
+  "title": "Reduced Coverage for Lessees or Drivers of Leased Vehicles Endorsement",
+  "form_number": "AF-117",
+  "last_updated": "January 2008",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 111",
+  "title": "Electronic addition endorsement",
+  "form_number": "AF-057",
+  "last_updated": "January 2022",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 120",
+  "title": "Reduction of Coverage for Lessees or Drivers of Leased vehicles Endorsement",
+  "form_number": "AF-118",
+  "last_updated": "January 2018",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 47R",
+  "title": "Optional accident benefits coverage & priority of payment",
+  "form_number": "AF-163",
+  "last_updated": "July 2026",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 70",
+  "title": "Named Chauffeur Endorsement Ontario Garage Automobile Policy (O.A.P. 4)",
+  "form_number": "AF-099",
+  "last_updated": "January 2001",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 71",
+  "title": "Excluding Owned Automobiles Endorsement",
+  "form_number": "AF-100",
+  "last_updated": "January 2001",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 72",
+  "title": "Multiple Alteration Endorsement",
+  "form_number": "AF-129",
+  "last_updated": "July 2026",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 73",
+  "title": "Excluding Financed Automobiles Endorsement",
+  "form_number": "AF-101",
+  "last_updated": "January 2001",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 74",
+  "title": "Open Lot Theft Endorsement - Owned Automobiles",
+  "form_number": "1098",
+  "last_updated": "June 2004",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 75",
+  "title": "Open Lot Theft Endorsement - Customers' Automobiles",
+  "form_number": "AF-103",
+  "last_updated": "June 2004",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 76",
+  "title": "Additional Insured Endorsement",
+  "form_number": "AF-104",
+  "last_updated": "January 2001",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 77",
+  "title": "Liability for Comprehensive Damage to a Customer's Automobile Endorsement",
+  "form_number": "AF-105",
+  "last_updated": "June 2004",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 78",
+  "title": "Reduction of Coverage for Named Persons Endorsement",
+  "form_number": "AF-106",
+  "last_updated": "January 2001",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 78A",
+  "title": "Excluded Driver Endorsement",
+  "form_number": "AF-107",
+  "last_updated": "June 2005",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 79",
+  "title": "Owned Automobiles - Fire and Theft Deductible Endorsement",
+  "form_number": "AF-108",
+  "last_updated": "November 2005",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 80",
+  "title": "Specified Owned Automobile Physical Damage Coverage",
+  "form_number": "AF-110",
+  "last_updated": "June 2004",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 81",
+  "title": "Garage Family Protection Endorsement",
+  "form_number": "AF-109",
+  "last_updated": "November 2005",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 82",
+  "title": "Liability for Damage to Non-Owned Automobiles and Drive Other Automobiles - Named Persons Endorsement",
+  "form_number": "AF-111",
+  "last_updated": "January 2008",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 83",
+  "title": "Automobile Transportation Endorsement",
+  "form_number": "AF-112",
+  "last_updated": "January 2001",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 84",
+  "title": "Owned Automobiles - Agreed Limit for Automobile Electronic Accessories and Equipment",
+  "form_number": "AF-113",
+  "last_updated": "June 2004",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 85",
+  "title": "Final Premium Computation Endorsement",
+  "form_number": "AF-130",
+  "last_updated": "July 2026",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 86",
+  "title": "Customer's Automobiles - Fire & Theft Deductible Endorsement",
+  "form_number": "AF-116",
+  "last_updated": "November 2005",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 87",
+  "title": "Added Coverage to Offset Tort Deductible",
+  "form_number": "AF-131",
+  "last_updated": "September 2010",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 98A",
+  "title": "Excluded Driver",
+  "form_number": "AF-114",
+  "last_updated": "January 2008",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OEF 98B",
+  "title": "Reduction of Coverage for Lessees or Drivers of Leased Vehicles Endorsement",
+  "form_number": "AF-115",
+  "last_updated": "January 2008",
+  "policy": "OAP 4 (garage)"
+ },
+ {
+  "code": "OPCF 16",
+  "title": "Suspension of Coverage",
+  "form_number": "AF-140",
+  "last_updated": "April 1995",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 17",
+  "title": "Reinstatement of Coverage",
+  "form_number": "AF-141",
+  "last_updated": "April 1995",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 19A",
+  "title": "Agreed Value of Automobiles",
+  "form_number": "AF-065",
+  "last_updated": "January 2024",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 20",
+  "title": "Coverage for Transportation Replacement",
+  "form_number": "AF-142",
+  "last_updated": "February 1994",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 21A",
+  "title": "Monthly Basis Reporting Fleet (Applicable to Ontario licensed automobiles)",
+  "form_number": "AF-136",
+  "last_updated": "July 2026",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 21B",
+  "title": "Blanket Fleet Coverage for Ontario Licenced Automobiles",
+  "form_number": "AF-089",
+  "last_updated": "January 2008",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 23A",
+  "title": "Lienholder Protection",
+  "form_number": "AF-067E",
+  "last_updated": "January 2024",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 23B",
+  "title": "Mortgage (broad form)",
+  "form_number": "AF-059",
+  "last_updated": "February 2022",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 25A",
+  "title": "Alteration",
+  "form_number": "AF-121",
+  "last_updated": "July 2026",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 27",
+  "title": "Liability for Damage to Non-Owned Automobile(s) and Other Coverages When Insured Persons Drive, Rent or Lease Other Automobiles",
+  "form_number": "AF-137",
+  "last_updated": "September 2010",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 27B",
+  "title": "Business Operations - Liability for Damage to Non-Owned Automobile(s) in Your Care, Custody or Control",
+  "form_number": "AF-090",
+  "last_updated": "October 2003",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 28",
+  "title": "Reducing Coverage for Named Persons",
+  "form_number": "AF-091",
+  "last_updated": "October 2008",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 28A",
+  "title": "Excluded Driver",
+  "form_number": "AF-092",
+  "last_updated": "June 2005",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 29",
+  "title": "Additional Coverage For Named Person(s)",
+  "form_number": "AF-094",
+  "last_updated": "October 2003",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 2",
+  "title": "Providing Coverage When Named Persons Drive Other Automobiles or Rent or Lease Other Automobiles",
+  "form_number": "AF-132",
+  "last_updated": "September 2010",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 38",
+  "title": "Agreed Limit for Automobile Electronic Accessories and Equipment",
+  "form_number": "AF-095",
+  "last_updated": "January 2001",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 3",
+  "title": "Drive Government Automobiles",
+  "form_number": "AF-135",
+  "last_updated": "July 2026",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 40",
+  "title": "Fire Deductible",
+  "form_number": "AF-096",
+  "last_updated": "November 2005",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 43",
+  "title": "Removing Depreciation Deduction",
+  "form_number": "AF-074",
+  "last_updated": "February 2026",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 43A",
+  "title": "Removing Depreciation Deduction for Specified Lessee(s)",
+  "form_number": "AF-080",
+  "last_updated": "February 2026",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 44R",
+  "title": "Family Protection Coverage",
+  "form_number": "AF-097",
+  "last_updated": "July 2026",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 47",
+  "title": "Agreement not to Rely on SABS Priority of Payment Rules",
+  "form_number": "AF-098",
+  "last_updated": "November 2005",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 47R",
+  "title": "Optional accident benefits coverage & priority of payment",
+  "form_number": "AF-162",
+  "last_updated": "July 2026",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 48",
+  "title": "Added Coverage to Offset Tort Deductibles",
+  "form_number": "AF-138",
+  "last_updated": "September 2010",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 49",
+  "title": "Agreement Not to Recover for Loss or Damage from an Automobile Collision",
+  "form_number": "AF-081",
+  "last_updated": "January 2024",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 5",
+  "title": "Permission to Rent or Lease Automobiles and Extending Coverage to the Specified Lessee(s)",
+  "form_number": "AF-087",
+  "last_updated": "January 2007",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 5C",
+  "title": "Permission to Rent or lease (unspecified lessees- short term leases only)",
+  "form_number": "AF-088",
+  "last_updated": "January 2007",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 6B",
+  "title": "School Bus",
+  "form_number": "AF-062",
+  "last_updated": "January 2024",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 6C",
+  "title": "Public Passenger Vehicles",
+  "form_number": "AF-063",
+  "last_updated": "January 2024",
+  "policy": "OAP 1 (owner)"
+ },
+ {
+  "code": "OPCF 6F",
+  "title": "Public Passenger Vehicles - Combined Limits",
+  "form_number": "AF-064",
+  "last_updated": "January 2024",
+  "policy": "OAP 1 (owner)"
+ }
+]

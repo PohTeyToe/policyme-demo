@@ -1,0 +1,4 @@
+langgraph==1.1.6
+pdfplumber==0.11.9
+reportlab==4.4.9
+pytest==9.0.2

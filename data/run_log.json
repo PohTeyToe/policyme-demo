@@ -1,0 +1,411 @@
+[
+ {
+  "started": "2026-12-13T12:22:54+00:00",
+  "model": "claude-sonnet-5-5",
+  "runs": 1,
+  "cases": [
+   "C01",
+   "C07",
+   "C09"
+  ],
+  "prompt": "p1",
+  "prompt_sha256": "f072fc1418cfe4ecaf58442fdfc84b174e30c6b83788eee7546e93b680ccfbd1",
+  "answer_key_sha256": "d0a65d0e21d5c2e8d0e345a1b2289c9224fe7978b8b17629b44a6413e1e53f98",
+  "claude_cli": "2.1.346 (Claude Code)",
+  "results": [
+   {
+    "case": "C01",
+    "run": 1,
+    "status": "clean",
+    "attempts": 1
+   },
+   {
+    "case": "C09",
+    "run": 1,
+    "status": "conflict",
+    "attempts": 2
+   },
+   {
+    "case": "C07",
+    "run": 1,
+    "status": "clean",
+    "attempts": 1
+   }
+  ],
+  "finished": "2026-12-13T12:23:32+00:00",
+  "note": "Smoke run before the recorded set. Saved in data/runs-smoke, not scored. After it: grounding split into reading errors (money, dates) and inferred values (confirm), and quote boxes ignore edge punctuation. Prompt unchanged."
+ },
+ {
+  "started": "2026-12-13T12:24:23+00:00",
+  "model": "claude-sonnet-5-5",
+  "runs": 3,
+  "cases": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09"
+  ],
+  "prompt": "p1",
+  "prompt_sha256": "f072fc1418cfe4ecaf58442fdfc84b174e30c6b83788eee7546e93b680ccfbd1",
+  "answer_key_sha256": "d0a65d0e21d5c2e8d0e345a1b2289c9224fe7978b8b17629b44a6413e1e53f98",
+  "claude_cli": "2.1.346 (Claude Code)",
+  "results": [
+   {
+    "case": "C01",
+    "run": 1,
+    "status": "clean",
+    "attempts": 1
+   },
+   {
+    "case": "C01",
+    "run": 2,
+    "status": "clean",
+    "attempts": 1
+   },
+   {
+    "case": "C01",
+    "run": 3,
+    "status": "clean",
+    "attempts": 1
+   },
+   {
+    "case": "C03",
+    "run": 1,
+    "status": "clean",
+    "attempts": 1
+   },
+   {
+    "case": "C03",
+    "run": 2,
+    "status": "clean",
+    "attempts": 1
+   },
+   {
+    "case": "C02",
+    "run": 1,
+    "status": "confirm",
+    "attempts": 1
+   },
+   {
+    "case": "C02",
+    "run": 2,
+    "status": "confirm",
+    "attempts": 1
+   },
+   {
+    "case": "C02",
+    "run": 3,
+    "status": "confirm",
+    "attempts": 1
+   },
+   {
+    "case": "C03",
+    "run": 3,
+    "status": "clean",
+    "attempts": 1
+   },
+   {
+    "case": "C04",
+    "run": 1,
+    "status": "conflict",
+    "attempts": 1
+   },
+   {
+    "case": "C04",
+    "run": 2,
+    "status": "conflict",
+    "attempts": 1
+   },
+   {
+    "case": "C04",
+    "run": 3,
+    "status": "conflict",
+    "attempts": 1
+   },
+   {
+    "case": "C05",
+    "run": 1,
+    "status": "conflict",
+    "attempts": 1
+   },
+   {
+    "case": "C05",
+    "run": 2,
+    "status": "conflict",
+    "attempts": 1
+   },
+   {
+    "case": "C05",
+    "run": 3,
+    "status": "conflict",
+    "attempts": 1
+   },
+   {
+    "case": "C06",
+    "run": 1,
+    "status": "confirm",
+    "attempts": 1
+   },
+   {
+    "case": "C06",
+    "run": 2,
+    "status": "confirm",
+    "attempts": 2
+   },
+   {
+    "case": "C07",
+    "run": 2,
+    "status": "confirm",
+    "attempts": 1
+   },
+   {
+    "case": "C06",
+    "run": 3,
+    "status": "conflict",
+    "attempts": 2
+   },
+   {
+    "case": "C07",
+    "run": 3,
+    "status": "confirm",
+    "attempts": 1
+   },
+   {
+    "case": "C07",
+    "run": 1,
+    "status": "confirm",
+    "attempts": 1
+   },
+   {
+    "case": "C08",
+    "run": 1,
+    "status": "conflict",
+    "attempts": 1
+   },
+   {
+    "case": "C08",
+    "run": 2,
+    "status": "conflict",
+    "attempts": 1
+   },
+   {
+    "case": "C08",
+    "run": 3,
+    "status": "conflict",
+    "attempts": 1
+   },
+   {
+    "case": "C09",
+    "run": 1,
+    "status": "confirm",
+    "attempts": 1
+   },
+   {
+    "case": "C09",
+    "run": 2,
+    "status": "confirm",
+    "attempts": 1
+   },
+   {
+    "case": "C09",
+    "run": 3,
+    "status": "confirm",
+    "attempts": 1
+   }
+  ],
+  "finished": "2026-12-13T12:26:20+00:00",
+  "note": "Set A, pipeline v1: retry replaced the whole record, grounding plus rule checks, no table check. Saved in data/runs-a."
+ },
+ {
+  "started": "2026-12-13T12:28:53+00:00",
+  "model": "claude-sonnet-5-5",
+  "runs": 3,
+  "cases": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09"
+  ],
+  "prompt": "p1",
+  "pipeline": "v2",
+  "prompt_sha256": "f072fc1418cfe4ecaf58442fdfc84b174e30c6b83788eee7546e93b680ccfbd1",
+  "answer_key_sha256": "d0a65d0e21d5c2e8d0e345a1b2289c9224fe7978b8b17629b44a6413e1e53f98",
+  "claude_cli": "2.1.346 (Claude Code)",
+  "results": [
+   {
+    "case": "C01",
+    "run": 3,
+    "status": "clean",
+    "attempts": 1
+   },
+   {
+    "case": "C01",
+    "run": 1,
+    "status": "clean",
+    "attempts": 1
+   },
+   {
+    "case": "C01",
+    "run": 2,
+    "status": "clean",
+    "attempts": 1
+   },
+   {
+    "case": "C03",
+    "run": 2,
+    "status": "clean",
+    "attempts": 1
+   },
+   {
+    "case": "C03",
+    "run": 1,
+    "status": "clean",
+    "attempts": 1
+   },
+   {
+    "case": "C04",
+    "run": 1,
+    "status": "conflict",
+    "attempts": 1
+   },
+   {
+    "case": "C03",
+    "run": 3,
+    "status": "clean",
+    "attempts": 1
+   },
+   {
+    "case": "C04",
+    "run": 2,
+    "status": "conflict",
+    "attempts": 1
+   },
+   {
+    "case": "C02",
+    "run": 2,
+    "status": "confirm",
+    "attempts": 2
+   },
+   {
+    "case": "C02",
+    "run": 1,
+    "status": "confirm",
+    "attempts": 2
+   },
+   {
+    "case": "C05",
+    "run": 1,
+    "status": "conflict",
+    "attempts": 1
+   },
+   {
+    "case": "C05",
+    "run": 2,
+    "status": "conflict",
+    "attempts": 1
+   },
+   {
+    "case": "C04",
+    "run": 3,
+    "status": "conflict",
+    "attempts": 2
+   },
+   {
+    "case": "C02",
+    "run": 3,
+    "status": "confirm",
+    "attempts": 2
+   },
+   {
+    "case": "C05",
+    "run": 3,
+    "status": "conflict",
+    "attempts": 1
+   },
+   {
+    "case": "C06",
+    "run": 2,
+    "status": "confirm",
+    "attempts": 1
+   },
+   {
+    "case": "C06",
+    "run": 3,
+    "status": "confirm",
+    "attempts": 1
+   },
+   {
+    "case": "C06",
+    "run": 1,
+    "status": "confirm",
+    "attempts": 2
+   },
+   {
+    "case": "C08",
+    "run": 1,
+    "status": "conflict",
+    "attempts": 1
+   },
+   {
+    "case": "C08",
+    "run": 2,
+    "status": "conflict",
+    "attempts": 1
+   },
+   {
+    "case": "C08",
+    "run": 3,
+    "status": "conflict",
+    "attempts": 1
+   },
+   {
+    "case": "C09",
+    "run": 1,
+    "status": "confirm",
+    "attempts": 1
+   },
+   {
+    "case": "C07",
+    "run": 2,
+    "status": "confirm",
+    "attempts": 2
+   },
+   {
+    "case": "C07",
+    "run": 3,
+    "status": "clean",
+    "attempts": 2
+   },
+   {
+    "case": "C07",
+    "run": 1,
+    "status": "clean",
+    "attempts": 2
+   },
+   {
+    "case": "C09",
+    "run": 2,
+    "status": "confirm",
+    "attempts": 1
+   },
+   {
+    "case": "C09",
+    "run": 3,
+    "status": "confirm",
+    "attempts": 1
+   }
+  ],
+  "finished": "2026-12-13T12:31:25+00:00",
+  "note": "Set B, pipeline v2: position-based table check and merge-on-retry. Saved in data/runs, shown on the workbench. Scored with today's checks, which drop inferred warnings on driver cells the table check verified."
+ }
+]

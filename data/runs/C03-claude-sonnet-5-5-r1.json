@@ -1,0 +1,993 @@
+{
+ "case": "C03",
+ "run": 1,
+ "model": "claude-sonnet-5-5",
+ "prompt": "p1",
+ "pipeline": "v2",
+ "started": "2026-12-13T12:29:08+00:00",
+ "attempts": [
+  {
+   "attempt": 1,
+   "feedback": [],
+   "record": {
+    "policy": {
+     "insurer": {
+      "value": "Larkfield Insurance Company",
+      "quote": "Larkfield Insurance Company",
+      "page": 1
+     },
+     "policy_number": {
+      "value": "LIC-0083315",
+      "quote": "LIC-0083315",
+      "page": 1
+     },
+     "effective_date": {
+      "value": "2026-03-01",
+      "quote": "2026/03/01",
+      "page": 1
+     },
+     "expiry_date": {
+      "value": "2027-03-01",
+      "quote": "2027/03/01 12:01 a.m.",
+      "page": 1
+     },
+     "date_prepared": {
+      "value": "2026-02-10",
+      "quote": "2026/02/10",
+      "page": 1
+     },
+     "broker": {
+      "value": "Kingsmere Insurance Brokers",
+      "quote": "Kingsmere Insurance Brokers",
+      "page": 1
+     }
+    },
+    "named_insured": {
+     "name": {
+      "value": "Tomasz Wierzbicki",
+      "quote": "Tomasz Wierzbicki, 45 Kettle Creek Drive, London ON N6G 0E2",
+      "page": 1
+     },
+     "address": {
+      "value": "45 Kettle Creek Drive, London ON N6G 0E2",
+      "quote": "45 Kettle Creek Drive, London ON N6G 0E2",
+      "page": 1
+     }
+    },
+    "autos": [
+     {
+      "auto": 1,
+      "model_year": {
+       "value": 2020,
+       "quote": "2020 Hyundai",
+       "page": 1
+      },
+      "make": {
+       "value": "Hyundai",
+       "quote": "2020 Hyundai",
+       "page": 1
+      },
+      "model_body": {
+       "value": "ELANTRA PREFERRED 4DR SEDAN",
+       "quote": "ELANTRA PREFERRED 4DR SEDAN",
+       "page": 1
+      },
+      "vin": {
+       "value": "KMHLM4AG0LU007219",
+       "quote": "KMHLM4AG0LU007219",
+       "page": 1
+      },
+      "purchase_price": {
+       "value": 23400,
+       "quote": "New $23,400",
+       "page": 1
+      },
+      "annual_km": {
+       "value": 20000,
+       "quote": "20,000 km",
+       "page": 2
+      },
+      "commute_km": {
+       "value": 31,
+       "quote": "31 km",
+       "page": 2
+      },
+      "lienholder": {
+       "value": null,
+       "quote": null,
+       "page": null
+      }
+     }
+    ],
+    "drivers": [
+     {
+      "driver": 1,
+      "name": {
+       "value": "Tomasz Wierzbicki",
+       "quote": "Tomasz Wierzbicki 29 Single 11",
+       "page": 2
+      },
+      "age": {
+       "value": 29,
+       "quote": "Tomasz Wierzbicki 29 Single 11",
+       "page": 2
+      },
+      "marital_status": {
+       "value": "Single",
+       "quote": "Tomasz Wierzbicki 29 Single 11",
+       "page": 2
+      },
+      "years_licensed": {
+       "value": 11,
+       "quote": "Tomasz Wierzbicki 29 Single 11",
+       "page": 2
+      },
+      "principal": {
+       "value": "1",
+       "quote": "Tomasz Wierzbicki 29 Single 11 1",
+       "page": 2
+      },
+      "secondary": {
+       "value": "",
+       "quote": "Tomasz Wierzbicki 29 Single 11",
+       "page": 2
+      },
+      "occasional": {
+       "value": "",
+       "quote": "Tomasz Wierzbicki 29 Single 11",
+       "page": 2
+      },
+      "excluded": {
+       "value": "",
+       "quote": "Tomasz Wierzbicki 29 Single 11",
+       "page": 2
+      },
+      "conv_serious": {
+       "value": 0,
+       "quote": "0 0 0",
+       "page": 2
+      },
+      "conv_major": {
+       "value": 0,
+       "quote": "0 0 0",
+       "page": 2
+      },
+      "conv_minor": {
+       "value": 0,
+       "quote": "0 0 0",
+       "page": 2
+      }
+     }
+    ],
+    "coverages": [
+     {
+      "auto": 1,
+      "line": "bodily_injury",
+      "selected": true,
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 731,
+      "quote": "Liability Limit $1,000,000 Bodily Injury $731",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "property_damage",
+      "selected": true,
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 168,
+      "quote": "Liability Limit $1,000,000 Bodily Injury $731 Property Damage $168",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "ab_standard",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 455,
+      "quote": "As stated in Section 4 of Policy $455",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "income_replacement",
+      "selected": true,
+      "limit": 600,
+      "deductible": null,
+      "premium": 44,
+      "quote": "up to $600 per week $44",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "uninsured_automobile",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 23,
+      "quote": "As stated in Section 5 of Policy $23",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "dcpd",
+      "selected": true,
+      "limit": null,
+      "deductible": 0,
+      "premium": 241,
+      "quote": "Direct Compensation - Property Damage Deductible $0 Premium $241",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "all_perils",
+      "selected": true,
+      "limit": null,
+      "deductible": 1000,
+      "premium": 802,
+      "quote": "All Perils Deductible $1,000 Premium $802",
+      "page": 1
+     }
+    ],
+    "endorsements": [
+     {
+      "auto": 1,
+      "form": "OPCF 20",
+      "title": "Coverage for Transportation Replacement",
+      "limit": 1500,
+      "premium": 31,
+      "quote": "OPCF 20 Coverage for Transportation Replacement $1,500 $31",
+      "page": 1
+     }
+    ],
+    "claims": [],
+    "premiums": {
+     "autos": [
+      {
+       "auto": 1,
+       "total": {
+        "value": 2495,
+        "quote": "Total Premium for each Automobile $2,495",
+        "page": 2
+       }
+      }
+     ],
+     "total_policy_premium": {
+      "value": 2495,
+      "quote": "Total Policy Premium $2,495",
+      "page": 2
+     }
+    },
+    "remarks": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "findings": [],
+   "cost_usd": 0.029119100000000002,
+   "duration_ms": 14745,
+   "wall_ms": 15384,
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 2784,
+    "cache_read_input_tokens": 7740,
+    "cache_creation_input_tokens": 0
+   }
+  }
+ ],
+ "record": {
+  "policy": {
+   "insurer": {
+    "value": "Larkfield Insurance Company",
+    "quote": "Larkfield Insurance Company",
+    "page": 1
+   },
+   "policy_number": {
+    "value": "LIC-0083315",
+    "quote": "LIC-0083315",
+    "page": 1
+   },
+   "effective_date": {
+    "value": "2026-03-01",
+    "quote": "2026/03/01",
+    "page": 1
+   },
+   "expiry_date": {
+    "value": "2027-03-01",
+    "quote": "2027/03/01 12:01 a.m.",
+    "page": 1
+   },
+   "date_prepared": {
+    "value": "2026-02-10",
+    "quote": "2026/02/10",
+    "page": 1
+   },
+   "broker": {
+    "value": "Kingsmere Insurance Brokers",
+    "quote": "Kingsmere Insurance Brokers",
+    "page": 1
+   }
+  },
+  "named_insured": {
+   "name": {
+    "value": "Tomasz Wierzbicki",
+    "quote": "Tomasz Wierzbicki, 45 Kettle Creek Drive, London ON N6G 0E2",
+    "page": 1
+   },
+   "address": {
+    "value": "45 Kettle Creek Drive, London ON N6G 0E2",
+    "quote": "45 Kettle Creek Drive, London ON N6G 0E2",
+    "page": 1
+   }
+  },
+  "autos": [
+   {
+    "auto": 1,
+    "model_year": {
+     "value": 2020,
+     "quote": "2020 Hyundai",
+     "page": 1
+    },
+    "make": {
+     "value": "Hyundai",
+     "quote": "2020 Hyundai",
+     "page": 1
+    },
+    "model_body": {
+     "value": "ELANTRA PREFERRED 4DR SEDAN",
+     "quote": "ELANTRA PREFERRED 4DR SEDAN",
+     "page": 1
+    },
+    "vin": {
+     "value": "KMHLM4AG0LU007219",
+     "quote": "KMHLM4AG0LU007219",
+     "page": 1
+    },
+    "purchase_price": {
+     "value": 23400,
+     "quote": "New $23,400",
+     "page": 1
+    },
+    "annual_km": {
+     "value": 20000,
+     "quote": "20,000 km",
+     "page": 2
+    },
+    "commute_km": {
+     "value": 31,
+     "quote": "31 km",
+     "page": 2
+    },
+    "lienholder": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   }
+  ],
+  "drivers": [
+   {
+    "driver": 1,
+    "name": {
+     "value": "Tomasz Wierzbicki",
+     "quote": "Tomasz Wierzbicki 29 Single 11",
+     "page": 2
+    },
+    "age": {
+     "value": 29,
+     "quote": "Tomasz Wierzbicki 29 Single 11",
+     "page": 2
+    },
+    "marital_status": {
+     "value": "Single",
+     "quote": "Tomasz Wierzbicki 29 Single 11",
+     "page": 2
+    },
+    "years_licensed": {
+     "value": 11,
+     "quote": "Tomasz Wierzbicki 29 Single 11",
+     "page": 2
+    },
+    "principal": {
+     "value": "1",
+     "quote": "Tomasz Wierzbicki 29 Single 11 1",
+     "page": 2
+    },
+    "secondary": {
+     "value": "",
+     "quote": "Tomasz Wierzbicki 29 Single 11",
+     "page": 2
+    },
+    "occasional": {
+     "value": "",
+     "quote": "Tomasz Wierzbicki 29 Single 11",
+     "page": 2
+    },
+    "excluded": {
+     "value": "",
+     "quote": "Tomasz Wierzbicki 29 Single 11",
+     "page": 2
+    },
+    "conv_serious": {
+     "value": 0,
+     "quote": "0 0 0",
+     "page": 2
+    },
+    "conv_major": {
+     "value": 0,
+     "quote": "0 0 0",
+     "page": 2
+    },
+    "conv_minor": {
+     "value": 0,
+     "quote": "0 0 0",
+     "page": 2
+    }
+   }
+  ],
+  "coverages": [
+   {
+    "auto": 1,
+    "line": "bodily_injury",
+    "selected": true,
+    "limit": 1000000,
+    "deductible": null,
+    "premium": 731,
+    "quote": "Liability Limit $1,000,000 Bodily Injury $731",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "property_damage",
+    "selected": true,
+    "limit": 1000000,
+    "deductible": null,
+    "premium": 168,
+    "quote": "Liability Limit $1,000,000 Bodily Injury $731 Property Damage $168",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "ab_standard",
+    "selected": true,
+    "limit": null,
+    "deductible": null,
+    "premium": 455,
+    "quote": "As stated in Section 4 of Policy $455",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "income_replacement",
+    "selected": true,
+    "limit": 600,
+    "deductible": null,
+    "premium": 44,
+    "quote": "up to $600 per week $44",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "uninsured_automobile",
+    "selected": true,
+    "limit": null,
+    "deductible": null,
+    "premium": 23,
+    "quote": "As stated in Section 5 of Policy $23",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "dcpd",
+    "selected": true,
+    "limit": null,
+    "deductible": 0,
+    "premium": 241,
+    "quote": "Direct Compensation - Property Damage Deductible $0 Premium $241",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "all_perils",
+    "selected": true,
+    "limit": null,
+    "deductible": 1000,
+    "premium": 802,
+    "quote": "All Perils Deductible $1,000 Premium $802",
+    "page": 1
+   }
+  ],
+  "endorsements": [
+   {
+    "auto": 1,
+    "form": "OPCF 20",
+    "title": "Coverage for Transportation Replacement",
+    "limit": 1500,
+    "premium": 31,
+    "quote": "OPCF 20 Coverage for Transportation Replacement $1,500 $31",
+    "page": 1
+   }
+  ],
+  "claims": [],
+  "premiums": {
+   "autos": [
+    {
+     "auto": 1,
+     "total": {
+      "value": 2495,
+      "quote": "Total Premium for each Automobile $2,495",
+      "page": 2
+     }
+    }
+   ],
+   "total_policy_premium": {
+    "value": 2495,
+    "quote": "Total Policy Premium $2,495",
+    "page": 2
+   }
+  },
+  "remarks": {
+   "value": null,
+   "quote": null,
+   "page": null
+  }
+ },
+ "findings": [],
+ "states": {},
+ "status": "clean",
+ "where": {
+  "policy.insurer": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0779,
+     "y": 0.0581,
+     "w": 0.2199,
+     "h": 0.0157
+    }
+   ],
+   "quote": "Larkfield Insurance Company"
+  },
+  "policy.policy_number": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.1466,
+     "w": 0.0824,
+     "h": 0.0141
+    }
+   ],
+   "quote": "LIC-0083315"
+  },
+  "policy.effective_date": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3603,
+     "y": 0.1466,
+     "w": 0.0719,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2026/03/01"
+  },
+  "policy.expiry_date": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.6426,
+     "y": 0.1466,
+     "w": 0.1391,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2027/03/01 12:01 a.m."
+  },
+  "policy.date_prepared": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.1879,
+     "w": 0.0719,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2026/02/10"
+  },
+  "policy.broker": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3603,
+     "y": 0.1879,
+     "w": 0.1814,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Kingsmere Insurance Brokers"
+  },
+  "named_insured.name": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.2292,
+     "w": 0.3869,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Tomasz Wierzbicki, 45 Kettle Creek Drive, London ON N6G 0E2"
+  },
+  "named_insured.address": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.2095,
+     "y": 0.2292,
+     "w": 0.2672,
+     "h": 0.0141
+    }
+   ],
+   "quote": "45 Kettle Creek Drive, London ON N6G 0E2"
+  },
+  "autos[0].model_year": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.2919,
+     "w": 0.0876,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2020 Hyundai"
+  },
+  "autos[0].make": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.2919,
+     "w": 0.0876,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2020 Hyundai"
+  },
+  "autos[0].model_body": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.3106,
+     "w": 0.2335,
+     "h": 0.0141
+    }
+   ],
+   "quote": "ELANTRA PREFERRED 4DR SEDAN"
+  },
+  "autos[0].vin": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.3294,
+     "w": 0.1493,
+     "h": 0.0141
+    }
+   ],
+   "quote": "KMHLM4AG0LU007219"
+  },
+  "autos[0].purchase_price": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.2431,
+     "y": 0.3481,
+     "w": 0.1469,
+     "h": 0.0141
+    }
+   ],
+   "quote": "New $23,400"
+  },
+  "autos[0].annual_km": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.1485,
+     "y": 0.2576,
+     "w": 0.0675,
+     "h": 0.0141
+    }
+   ],
+   "quote": "20,000 km"
+  },
+  "autos[0].commute_km": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.3603,
+     "y": 0.2576,
+     "w": 0.0413,
+     "h": 0.0141
+    }
+   ],
+   "quote": "31 km"
+  },
+  "drivers[0].name": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.1726,
+     "w": 0.3492,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Tomasz Wierzbicki 29 Single 11"
+  },
+  "drivers[0].age": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.1726,
+     "w": 0.3492,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Tomasz Wierzbicki 29 Single 11"
+  },
+  "drivers[0].marital_status": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.1726,
+     "w": 0.3492,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Tomasz Wierzbicki 29 Single 11"
+  },
+  "drivers[0].years_licensed": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.1726,
+     "w": 0.3492,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Tomasz Wierzbicki 29 Single 11"
+  },
+  "drivers[0].principal": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.1726,
+     "w": 0.4124,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Tomasz Wierzbicki 29 Single 11 1"
+  },
+  "drivers[0].secondary": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.1726,
+     "w": 0.3492,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Tomasz Wierzbicki 29 Single 11"
+  },
+  "drivers[0].occasional": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.1726,
+     "w": 0.3492,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Tomasz Wierzbicki 29 Single 11"
+  },
+  "drivers[0].excluded": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.1726,
+     "w": 0.3492,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Tomasz Wierzbicki 29 Single 11"
+  },
+  "drivers[0].conv_serious": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.7956,
+     "y": 0.1726,
+     "w": 0.1242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "0 0 0"
+  },
+  "drivers[0].conv_major": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.7956,
+     "y": 0.1726,
+     "w": 0.1242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "0 0 0"
+  },
+  "drivers[0].conv_minor": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.7956,
+     "y": 0.1726,
+     "w": 0.1242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "0 0 0"
+  },
+  "premiums.autos[0].total": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.0797,
+     "w": 0.293,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Total Premium for each Automobile $2,495"
+  },
+  "premiums.total_policy_premium": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.0985,
+     "w": 0.293,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Total Policy Premium $2,495"
+  },
+  "coverages[auto=1,line=bodily_injury]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.4109,
+     "w": 0.319,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4295,
+     "w": 0.2817,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Liability Limit $1,000,000 Bodily Injury $731"
+  },
+  "coverages[auto=1,line=property_damage]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.4109,
+     "w": 0.319,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4295,
+     "w": 0.2817,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4484,
+     "w": 0.2817,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Liability Limit $1,000,000 Bodily Injury $731 Property Damage $168"
+  },
+  "coverages[auto=1,line=ab_standard]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.467,
+     "w": 0.2261,
+     "h": 0.0141
+    }
+   ],
+   "quote": "As stated in Section 4 of Policy $455"
+  },
+  "coverages[auto=1,line=income_replacement]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3583,
+     "y": 0.511,
+     "w": 0.1621,
+     "h": 0.0141
+    }
+   ],
+   "quote": "up to $600 per week $44"
+  },
+  "coverages[auto=1,line=uninsured_automobile]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.717,
+     "w": 0.2186,
+     "h": 0.0141
+    }
+   ],
+   "quote": "As stated in Section 5 of Policy $23"
+  },
+  "coverages[auto=1,line=dcpd]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.7359,
+     "w": 0.4284,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Direct Compensation - Property Damage Deductible $0 Premium $241"
+  },
+  "coverages[auto=1,line=all_perils]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.8312,
+     "w": 0.4546,
+     "h": 0.0144
+    }
+   ],
+   "quote": "All Perils Deductible $1,000 Premium $802"
+  },
+  "endorsements[auto=1,form=OPCF 20]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.1485,
+     "y": 0.8941,
+     "w": 0.6743,
+     "h": 0.0141
+    }
+   ],
+   "quote": "OPCF 20 Coverage for Transportation Replacement $1,500 $31"
+  }
+ }
+}

@@ -1,0 +1,172 @@
+{
+  "id": "C09",
+  "layout": "prose",
+  "title": "A different insurer's layout",
+  "planted": "Same facts a certificate must carry, written as sentences instead of FSRA's table. Tests that extraction isn't just reading fixed boxes.",
+  "policy": {
+    "insurer": "Larkfield Insurance Company",
+    "policy_number": "LIC-0095560",
+    "effective_date": "2026-12-01",
+    "expiry_date": "2027-12-01",
+    "date_prepared": "2026-11-16",
+    "broker": "Kingsmere Insurance Brokers"
+  },
+  "named_insured": {
+    "name": "Aaliyah Brooks",
+    "address": "77 Wren Hollow Drive, Ottawa ON K2J 0V5"
+  },
+  "autos": [
+    {
+      "auto": 1,
+      "model_year": 2024,
+      "make": "Tesla",
+      "model_body": "MODEL 3 LONG RANGE AWD 4DR SEDAN",
+      "vin": "5YJ3E1EB3RF812664",
+      "purchase_price": 61990,
+      "annual_km": 13000,
+      "commute_km": 16,
+      "lienholder": "TD Auto Finance"
+    }
+  ],
+  "drivers": [
+    {
+      "driver": 1,
+      "name": "Aaliyah Brooks",
+      "age": 31,
+      "marital_status": "Single",
+      "years_licensed": 13,
+      "principal": "1",
+      "secondary": "",
+      "occasional": "",
+      "excluded": "",
+      "conv_serious": 0,
+      "conv_major": 0,
+      "conv_minor": 0
+    }
+  ],
+  "coverages": [
+    {
+      "auto": 1,
+      "line": "bodily_injury",
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 655,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "property_damage",
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 158,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "ab_standard",
+      "limit": null,
+      "deductible": null,
+      "premium": 377,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "income_replacement",
+      "limit": 800,
+      "deductible": null,
+      "premium": 72,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "non_earner",
+      "limit": null,
+      "deductible": null,
+      "premium": 6,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "death",
+      "limit": 25000,
+      "deductible": null,
+      "premium": 8,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "funeral",
+      "limit": 6000,
+      "deductible": null,
+      "premium": 9,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "uninsured_automobile",
+      "limit": null,
+      "deductible": null,
+      "premium": 22,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "dcpd",
+      "limit": null,
+      "deductible": 0,
+      "premium": 225,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "collision",
+      "limit": null,
+      "deductible": 1000,
+      "premium": 966,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "comprehensive",
+      "limit": null,
+      "deductible": 500,
+      "premium": 271,
+      "selected": true
+    }
+  ],
+  "endorsements": [
+    {
+      "auto": 1,
+      "form": "OPCF 43",
+      "title": "Removing Depreciation Deduction",
+      "limit": null,
+      "premium": 112
+    },
+    {
+      "auto": 1,
+      "form": "OPCF 23A",
+      "title": "Lienholder Protection",
+      "limit": null,
+      "premium": 0
+    },
+    {
+      "auto": 1,
+      "form": "OPCF 44R",
+      "title": "Family Protection Coverage",
+      "limit": null,
+      "premium": 27
+    }
+  ],
+  "claims": [],
+  "remarks": null,
+  "expected": [],
+  "premiums": {
+    "autos": [
+      {
+        "auto": 1,
+        "total": 2908
+      }
+    ],
+    "total_policy_premium": 2908
+  }
+}

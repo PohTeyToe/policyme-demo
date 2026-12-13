@@ -1,0 +1,941 @@
+{
+ "case": "C05",
+ "run": 1,
+ "model": "claude-sonnet-5-5",
+ "prompt": "p1",
+ "pipeline": "v2",
+ "started": "2026-12-13T12:29:55+00:00",
+ "attempts": [
+  {
+   "attempt": 1,
+   "feedback": [],
+   "record": {
+    "policy": {
+     "insurer": {
+      "value": "Cedarpoint General Insurance",
+      "quote": "Cedarpoint General Insurance",
+      "page": 1
+     },
+     "policy_number": {
+      "value": "CG-21877-ON",
+      "quote": "CG-21877-ON",
+      "page": 1
+     },
+     "effective_date": {
+      "value": "2026-10-03",
+      "quote": "2026/10/03",
+      "page": 1
+     },
+     "expiry_date": {
+      "value": "2027-10-03",
+      "quote": "2027/10/03 12:01 a.m.",
+      "page": 1
+     },
+     "date_prepared": {
+      "value": "2026-09-15",
+      "quote": "2026/09/15",
+      "page": 1
+     },
+     "broker": {
+      "value": "Kingsmere Insurance Brokers",
+      "quote": "Kingsmere Insurance Brokers",
+      "page": 1
+     }
+    },
+    "named_insured": {
+     "name": {
+      "value": "Hamza Siddiqui",
+      "quote": "Hamza Siddiqui, 18 Lantern Bay Court, Kingston ON K7P 0J4",
+      "page": 1
+     },
+     "address": {
+      "value": "18 Lantern Bay Court, Kingston ON K7P 0J4",
+      "quote": "18 Lantern Bay Court, Kingston ON K7P 0J4",
+      "page": 1
+     }
+    },
+    "autos": [
+     {
+      "auto": 1,
+      "model_year": {
+       "value": 2016,
+       "quote": "2016 Subaru",
+       "page": 1
+      },
+      "make": {
+       "value": "Subaru",
+       "quote": "2016 Subaru",
+       "page": 1
+      },
+      "model_body": {
+       "value": "IMPREZA 2.0I 4DR HATCHBACK",
+       "quote": "IMPREZA 2.0I 4DR HATCHBACK",
+       "page": 1
+      },
+      "vin": {
+       "value": "JF1GPAA66G8211904",
+       "quote": "JF1GPAA66G8211904",
+       "page": 1
+      },
+      "purchase_price": {
+       "value": 12900,
+       "quote": "New $12,900",
+       "page": 1
+      },
+      "annual_km": {
+       "value": 11000,
+       "quote": "11,000 km",
+       "page": 2
+      },
+      "commute_km": {
+       "value": 9,
+       "quote": "9 km",
+       "page": 2
+      },
+      "lienholder": {
+       "value": null,
+       "quote": null,
+       "page": null
+      }
+     }
+    ],
+    "drivers": [
+     {
+      "driver": 1,
+      "name": {
+       "value": "Hamza Siddiqui",
+       "quote": "Hamza Siddiqui  26  Single  8",
+       "page": 2
+      },
+      "age": {
+       "value": 26,
+       "quote": "Hamza Siddiqui  26",
+       "page": 2
+      },
+      "marital_status": {
+       "value": "Single",
+       "quote": "26  Single",
+       "page": 2
+      },
+      "years_licensed": {
+       "value": 8,
+       "quote": "Single  8",
+       "page": 2
+      },
+      "principal": {
+       "value": "1",
+       "quote": "8     1",
+       "page": 2
+      },
+      "secondary": {
+       "value": "",
+       "quote": null,
+       "page": null
+      },
+      "occasional": {
+       "value": "",
+       "quote": null,
+       "page": null
+      },
+      "excluded": {
+       "value": "",
+       "quote": null,
+       "page": null
+      },
+      "conv_serious": {
+       "value": 0,
+       "quote": "0    0    1",
+       "page": 2
+      },
+      "conv_major": {
+       "value": 0,
+       "quote": "0    0    1",
+       "page": 2
+      },
+      "conv_minor": {
+       "value": 1,
+       "quote": "0    0    1",
+       "page": 2
+      }
+     }
+    ],
+    "coverages": [
+     {
+      "auto": 1,
+      "line": "bodily_injury",
+      "selected": true,
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 802,
+      "quote": "Liability Limit $1,000,000 Bodily Injury $802",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "property_damage",
+      "selected": true,
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 152,
+      "quote": "Liability Limit $1,000,000 Bodily Injury $802 Property Damage $152",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "ab_standard",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 471,
+      "quote": "Accident Benefits (Standard Benefits) As stated in Section 4 of Policy $471",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "uninsured_automobile",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 25,
+      "quote": "Uninsured Automobile As stated in Section 5 of Policy $25",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "dcpd",
+      "selected": false,
+      "limit": null,
+      "deductible": null,
+      "premium": null,
+      "quote": "Direct Compensation - Property Damage Not purchased. Written election not to recover under DCPD.",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "comprehensive",
+      "selected": true,
+      "limit": null,
+      "deductible": 1000,
+      "premium": 142,
+      "quote": "Deductible $1,000 Premium $142",
+      "page": 2
+     },
+     {
+      "auto": 1,
+      "line": "collision",
+      "selected": true,
+      "limit": null,
+      "deductible": 2500,
+      "premium": 388,
+      "quote": "Deductible $2,500 Premium $388",
+      "page": 2
+     }
+    ],
+    "endorsements": [],
+    "claims": [],
+    "premiums": {
+     "autos": [
+      {
+       "auto": 1,
+       "total": {
+        "value": 1980,
+        "quote": "Total Premium for each Automobile $1,980",
+        "page": 2
+       }
+      }
+     ],
+     "total_policy_premium": {
+      "value": 1980,
+      "quote": "Total Policy Premium $1,980",
+      "page": 2
+     }
+    },
+    "remarks": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "findings": [
+    {
+     "check": "dcpd_collision",
+     "severity": "error",
+     "path": "coverages[auto=1,line=collision]",
+     "message": "DCPD was opted out, and OAF 1 says Collision can't be issued after that election. One of the two is wrong."
+    }
+   ],
+   "cost_usd": 0.0251639,
+   "duration_ms": 12368,
+   "wall_ms": 13017,
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 2386,
+    "cache_read_input_tokens": 7874,
+    "cache_creation_input_tokens": 0
+   }
+  }
+ ],
+ "record": {
+  "policy": {
+   "insurer": {
+    "value": "Cedarpoint General Insurance",
+    "quote": "Cedarpoint General Insurance",
+    "page": 1
+   },
+   "policy_number": {
+    "value": "CG-21877-ON",
+    "quote": "CG-21877-ON",
+    "page": 1
+   },
+   "effective_date": {
+    "value": "2026-10-03",
+    "quote": "2026/10/03",
+    "page": 1
+   },
+   "expiry_date": {
+    "value": "2027-10-03",
+    "quote": "2027/10/03 12:01 a.m.",
+    "page": 1
+   },
+   "date_prepared": {
+    "value": "2026-09-15",
+    "quote": "2026/09/15",
+    "page": 1
+   },
+   "broker": {
+    "value": "Kingsmere Insurance Brokers",
+    "quote": "Kingsmere Insurance Brokers",
+    "page": 1
+   }
+  },
+  "named_insured": {
+   "name": {
+    "value": "Hamza Siddiqui",
+    "quote": "Hamza Siddiqui, 18 Lantern Bay Court, Kingston ON K7P 0J4",
+    "page": 1
+   },
+   "address": {
+    "value": "18 Lantern Bay Court, Kingston ON K7P 0J4",
+    "quote": "18 Lantern Bay Court, Kingston ON K7P 0J4",
+    "page": 1
+   }
+  },
+  "autos": [
+   {
+    "auto": 1,
+    "model_year": {
+     "value": 2016,
+     "quote": "2016 Subaru",
+     "page": 1
+    },
+    "make": {
+     "value": "Subaru",
+     "quote": "2016 Subaru",
+     "page": 1
+    },
+    "model_body": {
+     "value": "IMPREZA 2.0I 4DR HATCHBACK",
+     "quote": "IMPREZA 2.0I 4DR HATCHBACK",
+     "page": 1
+    },
+    "vin": {
+     "value": "JF1GPAA66G8211904",
+     "quote": "JF1GPAA66G8211904",
+     "page": 1
+    },
+    "purchase_price": {
+     "value": 12900,
+     "quote": "New $12,900",
+     "page": 1
+    },
+    "annual_km": {
+     "value": 11000,
+     "quote": "11,000 km",
+     "page": 2
+    },
+    "commute_km": {
+     "value": 9,
+     "quote": "9 km",
+     "page": 2
+    },
+    "lienholder": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   }
+  ],
+  "drivers": [
+   {
+    "driver": 1,
+    "name": {
+     "value": "Hamza Siddiqui",
+     "quote": "Hamza Siddiqui  26  Single  8",
+     "page": 2
+    },
+    "age": {
+     "value": 26,
+     "quote": "Hamza Siddiqui  26",
+     "page": 2
+    },
+    "marital_status": {
+     "value": "Single",
+     "quote": "26  Single",
+     "page": 2
+    },
+    "years_licensed": {
+     "value": 8,
+     "quote": "Single  8",
+     "page": 2
+    },
+    "principal": {
+     "value": "1",
+     "quote": "8     1",
+     "page": 2
+    },
+    "secondary": {
+     "value": "",
+     "quote": null,
+     "page": null
+    },
+    "occasional": {
+     "value": "",
+     "quote": null,
+     "page": null
+    },
+    "excluded": {
+     "value": "",
+     "quote": null,
+     "page": null
+    },
+    "conv_serious": {
+     "value": 0,
+     "quote": "0    0    1",
+     "page": 2
+    },
+    "conv_major": {
+     "value": 0,
+     "quote": "0    0    1",
+     "page": 2
+    },
+    "conv_minor": {
+     "value": 1,
+     "quote": "0    0    1",
+     "page": 2
+    }
+   }
+  ],
+  "coverages": [
+   {
+    "auto": 1,
+    "line": "bodily_injury",
+    "selected": true,
+    "limit": 1000000,
+    "deductible": null,
+    "premium": 802,
+    "quote": "Liability Limit $1,000,000 Bodily Injury $802",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "property_damage",
+    "selected": true,
+    "limit": 1000000,
+    "deductible": null,
+    "premium": 152,
+    "quote": "Liability Limit $1,000,000 Bodily Injury $802 Property Damage $152",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "ab_standard",
+    "selected": true,
+    "limit": null,
+    "deductible": null,
+    "premium": 471,
+    "quote": "Accident Benefits (Standard Benefits) As stated in Section 4 of Policy $471",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "uninsured_automobile",
+    "selected": true,
+    "limit": null,
+    "deductible": null,
+    "premium": 25,
+    "quote": "Uninsured Automobile As stated in Section 5 of Policy $25",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "dcpd",
+    "selected": false,
+    "limit": null,
+    "deductible": null,
+    "premium": null,
+    "quote": "Direct Compensation - Property Damage Not purchased. Written election not to recover under DCPD.",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "comprehensive",
+    "selected": true,
+    "limit": null,
+    "deductible": 1000,
+    "premium": 142,
+    "quote": "Deductible $1,000 Premium $142",
+    "page": 2
+   },
+   {
+    "auto": 1,
+    "line": "collision",
+    "selected": true,
+    "limit": null,
+    "deductible": 2500,
+    "premium": 388,
+    "quote": "Deductible $2,500 Premium $388",
+    "page": 2
+   }
+  ],
+  "endorsements": [],
+  "claims": [],
+  "premiums": {
+   "autos": [
+    {
+     "auto": 1,
+     "total": {
+      "value": 1980,
+      "quote": "Total Premium for each Automobile $1,980",
+      "page": 2
+     }
+    }
+   ],
+   "total_policy_premium": {
+    "value": 1980,
+    "quote": "Total Policy Premium $1,980",
+    "page": 2
+   }
+  },
+  "remarks": {
+   "value": null,
+   "quote": null,
+   "page": null
+  }
+ },
+ "findings": [
+  {
+   "check": "dcpd_collision",
+   "severity": "error",
+   "path": "coverages[auto=1,line=collision]",
+   "message": "DCPD was opted out, and OAF 1 says Collision can't be issued after that election. One of the two is wrong."
+  }
+ ],
+ "states": {
+  "coverages[auto=1,line=collision]": "conflict"
+ },
+ "status": "conflict",
+ "where": {
+  "policy.insurer": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0779,
+     "y": 0.0581,
+     "w": 0.2243,
+     "h": 0.0157
+    }
+   ],
+   "quote": "Cedarpoint General Insurance"
+  },
+  "policy.policy_number": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.1466,
+     "w": 0.0913,
+     "h": 0.0141
+    }
+   ],
+   "quote": "CG-21877-ON"
+  },
+  "policy.effective_date": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3603,
+     "y": 0.1466,
+     "w": 0.0719,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2026/10/03"
+  },
+  "policy.expiry_date": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.6426,
+     "y": 0.1466,
+     "w": 0.1391,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2027/10/03 12:01 a.m."
+  },
+  "policy.date_prepared": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.1879,
+     "w": 0.0719,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2026/09/15"
+  },
+  "policy.broker": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3603,
+     "y": 0.1879,
+     "w": 0.1814,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Kingsmere Insurance Brokers"
+  },
+  "named_insured.name": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.2292,
+     "w": 0.3712,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Hamza Siddiqui, 18 Lantern Bay Court, Kingston ON K7P 0J4"
+  },
+  "named_insured.address": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.191,
+     "y": 0.2292,
+     "w": 0.2699,
+     "h": 0.0141
+    }
+   ],
+   "quote": "18 Lantern Bay Court, Kingston ON K7P 0J4"
+  },
+  "autos[0].model_year": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.2919,
+     "w": 0.0817,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2016 Subaru"
+  },
+  "autos[0].make": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.2919,
+     "w": 0.0817,
+     "h": 0.0141
+    }
+   ],
+   "quote": "2016 Subaru"
+  },
+  "autos[0].model_body": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.3106,
+     "w": 0.2074,
+     "h": 0.0141
+    }
+   ],
+   "quote": "IMPREZA 2.0I 4DR HATCHBACK"
+  },
+  "autos[0].vin": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.3294,
+     "w": 0.142,
+     "h": 0.0141
+    }
+   ],
+   "quote": "JF1GPAA66G8211904"
+  },
+  "autos[0].purchase_price": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.2431,
+     "y": 0.3481,
+     "w": 0.1469,
+     "h": 0.0141
+    }
+   ],
+   "quote": "New $12,900"
+  },
+  "autos[0].annual_km": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.1485,
+     "y": 0.3944,
+     "w": 0.0675,
+     "h": 0.0141
+    }
+   ],
+   "quote": "11,000 km"
+  },
+  "autos[0].commute_km": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.3603,
+     "y": 0.3944,
+     "w": 0.034,
+     "h": 0.0141
+    }
+   ],
+   "quote": "9 km"
+  },
+  "drivers[0].name": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3093,
+     "w": 0.3418,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Hamza Siddiqui  26  Single  8"
+  },
+  "drivers[0].age": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0956,
+     "y": 0.3093,
+     "w": 0.2021,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Hamza Siddiqui  26"
+  },
+  "drivers[0].marital_status": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.2779,
+     "y": 0.3093,
+     "w": 0.0892,
+     "h": 0.0141
+    }
+   ],
+   "quote": "26  Single"
+  },
+  "drivers[0].years_licensed": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.325,
+     "y": 0.3093,
+     "w": 0.1124,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Single  8"
+  },
+  "drivers[0].principal": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.425,
+     "y": 0.3093,
+     "w": 0.083,
+     "h": 0.0141
+    }
+   ],
+   "quote": "8     1"
+  },
+  "drivers[0].conv_serious": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.7956,
+     "y": 0.3093,
+     "w": 0.1242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "0    0    1"
+  },
+  "drivers[0].conv_major": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.7956,
+     "y": 0.3093,
+     "w": 0.1242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "0    0    1"
+  },
+  "drivers[0].conv_minor": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.7956,
+     "y": 0.3093,
+     "w": 0.1242,
+     "h": 0.0141
+    }
+   ],
+   "quote": "0    0    1"
+  },
+  "premiums.autos[0].total": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.2165,
+     "w": 0.293,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Total Premium for each Automobile $1,980"
+  },
+  "premiums.total_policy_premium": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.2352,
+     "w": 0.293,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Total Policy Premium $1,980"
+  },
+  "coverages[auto=1,line=bodily_injury]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.4109,
+     "w": 0.319,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4295,
+     "w": 0.2817,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Liability Limit $1,000,000 Bodily Injury $802"
+  },
+  "coverages[auto=1,line=property_damage]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.4109,
+     "w": 0.319,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4295,
+     "w": 0.2817,
+     "h": 0.0141
+    },
+    {
+     "x": 0.0897,
+     "y": 0.4484,
+     "w": 0.2817,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Liability Limit $1,000,000 Bodily Injury $802 Property Damage $152"
+  },
+  "coverages[auto=1,line=ab_standard]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.467,
+     "w": 0.4732,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Accident Benefits (Standard Benefits) As stated in Section 4 of Policy $471"
+  },
+  "coverages[auto=1,line=uninsured_automobile]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.8482,
+     "w": 0.4657,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Uninsured Automobile As stated in Section 5 of Policy $25"
+  },
+  "coverages[auto=1,line=dcpd]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0897,
+     "y": 0.8668,
+     "w": 0.5645,
+     "h": 0.0144
+    }
+   ],
+   "quote": "Direct Compensation - Property Damage Not purchased. Written election not to recover under DCPD."
+  },
+  "coverages[auto=1,line=comprehensive]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.061,
+     "w": 0.2075,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Deductible $1,000 Premium $142"
+  },
+  "coverages[auto=1,line=collision]": {
+   "page": 2,
+   "boxes": [
+    {
+     "x": 0.3368,
+     "y": 0.09,
+     "w": 0.2075,
+     "h": 0.0141
+    }
+   ],
+   "quote": "Deductible $2,500 Premium $388"
+  }
+ }
+}

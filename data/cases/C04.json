@@ -1,0 +1,140 @@
+{
+  "id": "C04",
+  "layout": "fsra2026",
+  "title": "A VIN with one digit wrong",
+  "planted": "The VIN was re-keyed with one digit wrong. It looks fine to a person; the ISO 3779 check digit fails.",
+  "policy": {
+    "insurer": "Harbourline Mutual Insurance",
+    "policy_number": "HM-4502288",
+    "effective_date": "2026-09-21",
+    "expiry_date": "2027-09-21",
+    "date_prepared": "2026-09-02",
+    "broker": "Kingsmere Insurance Brokers"
+  },
+  "named_insured": {
+    "name": "Gail Fontaine",
+    "address": "903 Birchgrove Avenue, Sudbury ON P3A 0C9"
+  },
+  "autos": [
+    {
+      "auto": 1,
+      "model_year": 2021,
+      "make": "Ford",
+      "model_body": "F-150 XLT 4WD SUPERCREW",
+      "vin": "1FTFW1E55MFA32816",
+      "purchase_price": 58700,
+      "annual_km": 25000,
+      "commute_km": 12,
+      "lienholder": null
+    }
+  ],
+  "drivers": [
+    {
+      "driver": 1,
+      "name": "Gail Fontaine",
+      "age": 52,
+      "marital_status": "Divorced",
+      "years_licensed": 34,
+      "principal": "1",
+      "secondary": "",
+      "occasional": "",
+      "excluded": "",
+      "conv_serious": 0,
+      "conv_major": 0,
+      "conv_minor": 0
+    }
+  ],
+  "coverages": [
+    {
+      "auto": 1,
+      "line": "bodily_injury",
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 590,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "property_damage",
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 139,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "ab_standard",
+      "limit": null,
+      "deductible": null,
+      "premium": 362,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "increased_mrac",
+      "limit": 130000,
+      "deductible": null,
+      "premium": 57,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "uninsured_automobile",
+      "limit": null,
+      "deductible": null,
+      "premium": 21,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "dcpd",
+      "limit": null,
+      "deductible": 0,
+      "premium": 188,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "collision",
+      "limit": null,
+      "deductible": 1000,
+      "premium": 642,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "comprehensive",
+      "limit": null,
+      "deductible": 1000,
+      "premium": 231,
+      "selected": true
+    }
+  ],
+  "endorsements": [
+    {
+      "auto": 1,
+      "form": "OPCF 44R",
+      "title": "Family Protection Coverage",
+      "limit": null,
+      "premium": 25
+    }
+  ],
+  "claims": [],
+  "remarks": null,
+  "expected": [
+    {
+      "check": "vin_check_digit",
+      "path": "autos[0].vin"
+    }
+  ],
+  "_true_vin": "1FTFW1E55MFA42816",
+  "premiums": {
+    "autos": [
+      {
+        "auto": 1,
+        "total": 2255
+      }
+    ],
+    "total_policy_premium": 2255
+  }
+}

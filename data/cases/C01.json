@@ -1,0 +1,142 @@
+{
+  "id": "C01",
+  "layout": "fsra2026",
+  "title": "Clean read, one car",
+  "planted": "Nothing. A tidy post-reform certificate with two optional accident benefits bought.",
+  "policy": {
+    "insurer": "Harbourline Mutual Insurance",
+    "policy_number": "HM-4471902",
+    "effective_date": "2026-08-14",
+    "expiry_date": "2027-08-14",
+    "date_prepared": "2026-07-29",
+    "broker": "Kingsmere Insurance Brokers"
+  },
+  "named_insured": {
+    "name": "Priya Raman",
+    "address": "112 Fernhollow Road, Barrie ON L4N 0X3"
+  },
+  "autos": [
+    {
+      "auto": 1,
+      "model_year": 2022,
+      "make": "Toyota",
+      "model_body": "RAV4 LE 4DR SUV",
+      "vin": "2T3H1RFVXNW184521",
+      "purchase_price": 36900,
+      "annual_km": 14000,
+      "commute_km": 18,
+      "lienholder": null
+    }
+  ],
+  "drivers": [
+    {
+      "driver": 1,
+      "name": "Priya Raman",
+      "age": 34,
+      "marital_status": "Married",
+      "years_licensed": 16,
+      "principal": "1",
+      "secondary": "",
+      "occasional": "",
+      "excluded": "",
+      "conv_serious": 0,
+      "conv_major": 0,
+      "conv_minor": 0
+    }
+  ],
+  "coverages": [
+    {
+      "auto": 1,
+      "line": "bodily_injury",
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 512,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "property_damage",
+      "limit": 1000000,
+      "deductible": null,
+      "premium": 141,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "ab_standard",
+      "limit": null,
+      "deductible": null,
+      "premium": 388,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "income_replacement",
+      "limit": 400,
+      "deductible": null,
+      "premium": 61,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "funeral",
+      "limit": 6000,
+      "deductible": null,
+      "premium": 9,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "uninsured_automobile",
+      "limit": null,
+      "deductible": null,
+      "premium": 22,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "dcpd",
+      "limit": null,
+      "deductible": 0,
+      "premium": 214,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "collision",
+      "limit": null,
+      "deductible": 1000,
+      "premium": 498,
+      "selected": true
+    },
+    {
+      "auto": 1,
+      "line": "comprehensive",
+      "limit": null,
+      "deductible": 500,
+      "premium": 176,
+      "selected": true
+    }
+  ],
+  "endorsements": [
+    {
+      "auto": 1,
+      "form": "OPCF 44R",
+      "title": "Family Protection Coverage",
+      "limit": null,
+      "premium": 25
+    }
+  ],
+  "claims": [],
+  "remarks": null,
+  "expected": [],
+  "premiums": {
+    "autos": [
+      {
+        "auto": 1,
+        "total": 2046
+      }
+    ],
+    "total_policy_premium": 2046
+  }
+}

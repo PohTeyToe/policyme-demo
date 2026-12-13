@@ -1,0 +1,1381 @@
+{
+ "case": "C09",
+ "run": 1,
+ "model": "claude-sonnet-5-5",
+ "prompt": "p1",
+ "started": "2026-12-13T12:22:54+00:00",
+ "attempts": [
+  {
+   "attempt": 1,
+   "feedback": [],
+   "record": {
+    "policy": {
+     "insurer": {
+      "value": "Larkfield Insurance Company",
+      "quote": "Larkfield Insurance Company",
+      "page": 1
+     },
+     "policy_number": {
+      "value": "LIC-0095560",
+      "quote": "Policy LIC-0095560 runs from",
+      "page": 1
+     },
+     "effective_date": {
+      "value": "2026-12-01",
+      "quote": "runs from 12:01 a.m. on December 1, 2026",
+      "page": 1
+     },
+     "expiry_date": {
+      "value": "2027-12-01",
+      "quote": "to 12:01 a.m. on December 1, 2027",
+      "page": 1
+     },
+     "date_prepared": {
+      "value": "2026-11-16",
+      "quote": "prepared on November 16, 2026",
+      "page": 1
+     },
+     "broker": {
+      "value": "Kingsmere Insurance Brokers",
+      "quote": "your broker, Kingsmere Insurance Brokers",
+      "page": 1
+     }
+    },
+    "named_insured": {
+     "name": {
+      "value": "Aaliyah Brooks",
+      "quote": "Named insured: Aaliyah Brooks",
+      "page": 1
+     },
+     "address": {
+      "value": "77 Wren Hollow Drive, Ottawa ON K2J 0V5",
+      "quote": "77 Wren Hollow Drive, Ottawa ON K2J 0V5",
+      "page": 1
+     }
+    },
+    "autos": [
+     {
+      "auto": 1,
+      "model_year": {
+       "value": 2024,
+       "quote": "a 2024 Tesla MODEL 3 LONG RANGE AWD 4DR SEDAN",
+       "page": 1
+      },
+      "make": {
+       "value": "Tesla",
+       "quote": "a 2024 Tesla MODEL 3 LONG RANGE AWD 4DR SEDAN",
+       "page": 1
+      },
+      "model_body": {
+       "value": "MODEL 3 LONG RANGE AWD 4DR SEDAN",
+       "quote": "Tesla MODEL 3 LONG RANGE AWD 4DR SEDAN",
+       "page": 1
+      },
+      "vin": {
+       "value": "5YJ3E1EB3RF812664",
+       "quote": "VIN 5YJ3E1EB3RF812664",
+       "page": 1
+      },
+      "purchase_price": {
+       "value": 61990,
+       "quote": "bought for $61,990",
+       "page": 1
+      },
+      "annual_km": {
+       "value": 13000,
+       "quote": "about 13,000 km a year",
+       "page": 1
+      },
+      "commute_km": {
+       "value": 16,
+       "quote": "16 km",
+       "page": 1
+      },
+      "lienholder": {
+       "value": "TD Auto Finance",
+       "quote": "financed through TD Auto Finance, who is listed as lienholder",
+       "page": 1
+      }
+     }
+    ],
+    "drivers": [
+     {
+      "driver": 1,
+      "name": {
+       "value": "Aaliyah Brooks",
+       "quote": "Drivers: Aaliyah Brooks, 31, single",
+       "page": 1
+      },
+      "age": {
+       "value": 31,
+       "quote": "Aaliyah Brooks, 31, single",
+       "page": 1
+      },
+      "marital_status": {
+       "value": "single",
+       "quote": "Aaliyah Brooks, 31, single",
+       "page": 1
+      },
+      "years_licensed": {
+       "value": 13,
+       "quote": "licensed 13 years",
+       "page": 1
+      },
+      "principal": {
+       "value": "1",
+       "quote": "principal driver of the car",
+       "page": 1
+      },
+      "secondary": {
+       "value": "",
+       "quote": null,
+       "page": null
+      },
+      "occasional": {
+       "value": "",
+       "quote": null,
+       "page": null
+      },
+      "excluded": {
+       "value": "",
+       "quote": null,
+       "page": null
+      },
+      "conv_serious": {
+       "value": 0,
+       "quote": "no convictions",
+       "page": 1
+      },
+      "conv_major": {
+       "value": 0,
+       "quote": "no convictions",
+       "page": 1
+      },
+      "conv_minor": {
+       "value": 0,
+       "quote": "no convictions",
+       "page": 1
+      }
+     }
+    ],
+    "coverages": [
+     {
+      "auto": 1,
+      "line": "bodily_injury",
+      "selected": true,
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 655,
+      "quote": "covered up to $2,000,000. Bodily injury costs $655",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "property_damage",
+      "selected": true,
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 158,
+      "quote": "covered up to $2,000,000. Bodily injury costs $655 and property damage $158",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "ab_standard",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 377,
+      "quote": "standard benefits as stated in Section 4 of the policy, $377",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "income_replacement",
+      "selected": true,
+      "limit": 800,
+      "deductible": null,
+      "premium": 72,
+      "quote": "income replacement up to $800 a week ($72)",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "non_earner",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 6,
+      "quote": "non-earner ($6)",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "death",
+      "selected": true,
+      "limit": 25000,
+      "deductible": null,
+      "premium": 8,
+      "quote": "death benefit of $25,000 ($8)",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "funeral",
+      "selected": true,
+      "limit": 6000,
+      "deductible": null,
+      "premium": 9,
+      "quote": "funeral benefit of $6,000 ($9)",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "uninsured_automobile",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 22,
+      "quote": "Uninsured automobile: $22",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "dcpd",
+      "selected": true,
+      "limit": null,
+      "deductible": 0,
+      "premium": 225,
+      "quote": "Direct compensation (DCPD): no deductible, $225",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "comprehensive",
+      "selected": true,
+      "limit": null,
+      "deductible": 500,
+      "premium": 271,
+      "quote": "Comprehensive: $500 deductible, $271",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "collision",
+      "selected": true,
+      "limit": null,
+      "deductible": 1000,
+      "premium": 966,
+      "quote": "Collision or Upset: $1,000 deductible, $966",
+      "page": 1
+     }
+    ],
+    "endorsements": [
+     {
+      "auto": 1,
+      "form": "OPCF 43",
+      "title": "Removing Depreciation Deduction",
+      "limit": null,
+      "premium": 112,
+      "quote": "OPCF 43 Removing Depreciation Deduction ($112)",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "form": "OPCF 23A",
+      "title": "Lienholder Protection",
+      "limit": null,
+      "premium": 0,
+      "quote": "OPCF 23A Lienholder Protection (no charge)",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "form": "OPCF 44R",
+      "title": "Family Protection Coverage",
+      "limit": null,
+      "premium": 27,
+      "quote": "44R Family Protection Coverage ($27)",
+      "page": 1
+     }
+    ],
+    "claims": [],
+    "premiums": {
+     "autos": [
+      {
+       "auto": 1,
+       "total": {
+        "value": 2908,
+        "quote": "total premium is $2,908 for the car",
+        "page": 1
+       }
+      }
+     ],
+     "total_policy_premium": {
+      "value": 2908,
+      "quote": "$2,908 for the policy",
+      "page": 1
+     }
+    },
+    "remarks": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "findings": [
+    {
+     "check": "grounded",
+     "severity": "error",
+     "path": "drivers[0].principal",
+     "message": "The quote is on the page but doesn't hold this value."
+    },
+    {
+     "check": "grounded",
+     "severity": "error",
+     "path": "drivers[0].conv_serious",
+     "message": "The quote is on the page but doesn't hold this value."
+    },
+    {
+     "check": "grounded",
+     "severity": "error",
+     "path": "drivers[0].conv_major",
+     "message": "The quote is on the page but doesn't hold this value."
+    },
+    {
+     "check": "grounded",
+     "severity": "error",
+     "path": "drivers[0].conv_minor",
+     "message": "The quote is on the page but doesn't hold this value."
+    },
+    {
+     "check": "grounded",
+     "severity": "error",
+     "path": "endorsements[auto=1,form=OPCF 44R].form",
+     "message": "The quote is on the page but doesn't hold this value."
+    }
+   ],
+   "cost_usd": 0.066629,
+   "duration_ms": 16401,
+   "wall_ms": 17047,
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 3332,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 7008
+   }
+  },
+  {
+   "attempt": 2,
+   "feedback": [
+    {
+     "check": "grounded",
+     "severity": "error",
+     "path": "drivers[0].principal",
+     "message": "The quote is on the page but doesn't hold this value."
+    },
+    {
+     "check": "grounded",
+     "severity": "error",
+     "path": "drivers[0].conv_serious",
+     "message": "The quote is on the page but doesn't hold this value."
+    },
+    {
+     "check": "grounded",
+     "severity": "error",
+     "path": "drivers[0].conv_major",
+     "message": "The quote is on the page but doesn't hold this value."
+    },
+    {
+     "check": "grounded",
+     "severity": "error",
+     "path": "drivers[0].conv_minor",
+     "message": "The quote is on the page but doesn't hold this value."
+    },
+    {
+     "check": "grounded",
+     "severity": "error",
+     "path": "endorsements[auto=1,form=OPCF 44R].form",
+     "message": "The quote is on the page but doesn't hold this value."
+    }
+   ],
+   "record": {
+    "policy": {
+     "insurer": {
+      "value": "Larkfield Insurance Company",
+      "quote": "Larkfield Insurance Company",
+      "page": 1
+     },
+     "policy_number": {
+      "value": "LIC-0095560",
+      "quote": "Policy LIC-0095560",
+      "page": 1
+     },
+     "effective_date": {
+      "value": "2026-12-01",
+      "quote": "from 12:01 a.m. on December 1, 2026",
+      "page": 1
+     },
+     "expiry_date": {
+      "value": "2027-12-01",
+      "quote": "to 12:01 a.m. on December 1, 2027",
+      "page": 1
+     },
+     "date_prepared": {
+      "value": "2026-11-16",
+      "quote": "prepared on November 16, 2026",
+      "page": 1
+     },
+     "broker": {
+      "value": "Kingsmere Insurance Brokers",
+      "quote": "your broker, Kingsmere Insurance Brokers",
+      "page": 1
+     }
+    },
+    "named_insured": {
+     "name": {
+      "value": "Aaliyah Brooks",
+      "quote": "Named insured: Aaliyah Brooks",
+      "page": 1
+     },
+     "address": {
+      "value": "77 Wren Hollow Drive, Ottawa ON K2J 0V5",
+      "quote": "77 Wren Hollow Drive, Ottawa ON K2J 0V5",
+      "page": 1
+     }
+    },
+    "autos": [
+     {
+      "auto": 1,
+      "model_year": {
+       "value": 2024,
+       "quote": "a 2024 Tesla MODEL 3",
+       "page": 1
+      },
+      "make": {
+       "value": "Tesla",
+       "quote": "a 2024 Tesla MODEL 3",
+       "page": 1
+      },
+      "model_body": {
+       "value": "MODEL 3 LONG RANGE AWD 4DR SEDAN",
+       "quote": "MODEL 3 LONG RANGE AWD 4DR SEDAN",
+       "page": 1
+      },
+      "vin": {
+       "value": "5YJ3E1EB3RF812664",
+       "quote": "VIN 5YJ3E1EB3RF812664",
+       "page": 1
+      },
+      "purchase_price": {
+       "value": 61990,
+       "quote": "bought for $61,990",
+       "page": 1
+      },
+      "annual_km": {
+       "value": 13000,
+       "quote": "about 13,000 km a year",
+       "page": 1
+      },
+      "commute_km": {
+       "value": 16,
+       "quote": "16 km",
+       "page": 1
+      },
+      "lienholder": {
+       "value": "TD Auto Finance",
+       "quote": "financed through TD Auto Finance",
+       "page": 1
+      }
+     }
+    ],
+    "drivers": [
+     {
+      "driver": 1,
+      "name": {
+       "value": "Aaliyah Brooks",
+       "quote": "Drivers: Aaliyah Brooks, 31",
+       "page": 1
+      },
+      "age": {
+       "value": 31,
+       "quote": "Aaliyah Brooks, 31, single",
+       "page": 1
+      },
+      "marital_status": {
+       "value": "single",
+       "quote": "31, single",
+       "page": 1
+      },
+      "years_licensed": {
+       "value": 13,
+       "quote": "licensed 13 years",
+       "page": 1
+      },
+      "principal": {
+       "value": "1",
+       "quote": "principal driver of the car",
+       "page": 1
+      },
+      "secondary": {
+       "value": null,
+       "quote": null,
+       "page": null
+      },
+      "occasional": {
+       "value": null,
+       "quote": null,
+       "page": null
+      },
+      "excluded": {
+       "value": null,
+       "quote": null,
+       "page": null
+      },
+      "conv_serious": {
+       "value": 0,
+       "quote": "no convictions",
+       "page": 1
+      },
+      "conv_major": {
+       "value": 0,
+       "quote": "no convictions",
+       "page": 1
+      },
+      "conv_minor": {
+       "value": 0,
+       "quote": "no convictions",
+       "page": 1
+      }
+     }
+    ],
+    "coverages": [
+     {
+      "auto": 1,
+      "line": "bodily_injury",
+      "selected": true,
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 655,
+      "quote": "you're covered up to $2,000,000. Bodily injury costs $655",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "property_damage",
+      "selected": true,
+      "limit": 2000000,
+      "deductible": null,
+      "premium": 158,
+      "quote": "you're covered up to $2,000,000. Bodily injury costs $655 and property damage $158",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "ab_standard",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 377,
+      "quote": "standard benefits as stated in Section 4 of the policy, $377",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "income_replacement",
+      "selected": true,
+      "limit": 800,
+      "deductible": null,
+      "premium": 72,
+      "quote": "income replacement up to $800 a week ($72)",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "non_earner",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 6,
+      "quote": "non-earner ($6)",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "death",
+      "selected": true,
+      "limit": 25000,
+      "deductible": null,
+      "premium": 8,
+      "quote": "death benefit of $25,000 ($8)",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "funeral",
+      "selected": true,
+      "limit": 6000,
+      "deductible": null,
+      "premium": 9,
+      "quote": "funeral benefit of $6,000 ($9)",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "uninsured_automobile",
+      "selected": true,
+      "limit": null,
+      "deductible": null,
+      "premium": 22,
+      "quote": "Uninsured automobile: $22",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "dcpd",
+      "selected": true,
+      "limit": null,
+      "deductible": 0,
+      "premium": 225,
+      "quote": "Direct compensation (DCPD): no deductible, $225",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "comprehensive",
+      "selected": true,
+      "limit": null,
+      "deductible": 500,
+      "premium": 271,
+      "quote": "Comprehensive: $500 deductible, $271",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "line": "collision",
+      "selected": true,
+      "limit": null,
+      "deductible": 1000,
+      "premium": 966,
+      "quote": "Collision or Upset: $1,000 deductible, $966",
+      "page": 1
+     }
+    ],
+    "endorsements": [
+     {
+      "auto": 1,
+      "form": "OPCF 43",
+      "title": "Removing Depreciation Deduction",
+      "limit": null,
+      "premium": 112,
+      "quote": "OPCF 43 Removing Depreciation Deduction ($112)",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "form": "OPCF 23A",
+      "title": "Lienholder Protection",
+      "limit": null,
+      "premium": 0,
+      "quote": "OPCF 23A Lienholder Protection (no charge)",
+      "page": 1
+     },
+     {
+      "auto": 1,
+      "form": "OPCF 44R",
+      "title": "Family Protection Coverage",
+      "limit": null,
+      "premium": 27,
+      "quote": "OPCF 44R Family Protection Coverage ($27)",
+      "page": 1
+     }
+    ],
+    "claims": [],
+    "premiums": {
+     "autos": [
+      {
+       "auto": 1,
+       "total": {
+        "value": 2908,
+        "quote": "total premium is $2,908 for the car",
+        "page": 1
+       }
+      }
+     ],
+     "total_policy_premium": {
+      "value": 2908,
+      "quote": "$2,908 for the policy",
+      "page": 1
+     }
+    },
+    "remarks": {
+     "value": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   "findings": [
+    {
+     "check": "grounded",
+     "severity": "error",
+     "path": "drivers[0].principal",
+     "message": "The quote is on the page but doesn't hold this value."
+    },
+    {
+     "check": "grounded",
+     "severity": "error",
+     "path": "drivers[0].conv_serious",
+     "message": "The quote is on the page but doesn't hold this value."
+    },
+    {
+     "check": "grounded",
+     "severity": "error",
+     "path": "drivers[0].conv_major",
+     "message": "The quote is on the page but doesn't hold this value."
+    },
+    {
+     "check": "grounded",
+     "severity": "error",
+     "path": "drivers[0].conv_minor",
+     "message": "The quote is on the page but doesn't hold this value."
+    }
+   ],
+   "cost_usd": 0.04350589999999999,
+   "duration_ms": 16555,
+   "wall_ms": 16964,
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 3266,
+    "cache_read_input_tokens": 5404,
+    "cache_creation_input_tokens": 1818
+   }
+  }
+ ],
+ "record": {
+  "policy": {
+   "insurer": {
+    "value": "Larkfield Insurance Company",
+    "quote": "Larkfield Insurance Company",
+    "page": 1
+   },
+   "policy_number": {
+    "value": "LIC-0095560",
+    "quote": "Policy LIC-0095560",
+    "page": 1
+   },
+   "effective_date": {
+    "value": "2026-12-01",
+    "quote": "from 12:01 a.m. on December 1, 2026",
+    "page": 1
+   },
+   "expiry_date": {
+    "value": "2027-12-01",
+    "quote": "to 12:01 a.m. on December 1, 2027",
+    "page": 1
+   },
+   "date_prepared": {
+    "value": "2026-11-16",
+    "quote": "prepared on November 16, 2026",
+    "page": 1
+   },
+   "broker": {
+    "value": "Kingsmere Insurance Brokers",
+    "quote": "your broker, Kingsmere Insurance Brokers",
+    "page": 1
+   }
+  },
+  "named_insured": {
+   "name": {
+    "value": "Aaliyah Brooks",
+    "quote": "Named insured: Aaliyah Brooks",
+    "page": 1
+   },
+   "address": {
+    "value": "77 Wren Hollow Drive, Ottawa ON K2J 0V5",
+    "quote": "77 Wren Hollow Drive, Ottawa ON K2J 0V5",
+    "page": 1
+   }
+  },
+  "autos": [
+   {
+    "auto": 1,
+    "model_year": {
+     "value": 2024,
+     "quote": "a 2024 Tesla MODEL 3",
+     "page": 1
+    },
+    "make": {
+     "value": "Tesla",
+     "quote": "a 2024 Tesla MODEL 3",
+     "page": 1
+    },
+    "model_body": {
+     "value": "MODEL 3 LONG RANGE AWD 4DR SEDAN",
+     "quote": "MODEL 3 LONG RANGE AWD 4DR SEDAN",
+     "page": 1
+    },
+    "vin": {
+     "value": "5YJ3E1EB3RF812664",
+     "quote": "VIN 5YJ3E1EB3RF812664",
+     "page": 1
+    },
+    "purchase_price": {
+     "value": 61990,
+     "quote": "bought for $61,990",
+     "page": 1
+    },
+    "annual_km": {
+     "value": 13000,
+     "quote": "about 13,000 km a year",
+     "page": 1
+    },
+    "commute_km": {
+     "value": 16,
+     "quote": "16 km",
+     "page": 1
+    },
+    "lienholder": {
+     "value": "TD Auto Finance",
+     "quote": "financed through TD Auto Finance",
+     "page": 1
+    }
+   }
+  ],
+  "drivers": [
+   {
+    "driver": 1,
+    "name": {
+     "value": "Aaliyah Brooks",
+     "quote": "Drivers: Aaliyah Brooks, 31",
+     "page": 1
+    },
+    "age": {
+     "value": 31,
+     "quote": "Aaliyah Brooks, 31, single",
+     "page": 1
+    },
+    "marital_status": {
+     "value": "single",
+     "quote": "31, single",
+     "page": 1
+    },
+    "years_licensed": {
+     "value": 13,
+     "quote": "licensed 13 years",
+     "page": 1
+    },
+    "principal": {
+     "value": "1",
+     "quote": "principal driver of the car",
+     "page": 1
+    },
+    "secondary": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "occasional": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "excluded": {
+     "value": null,
+     "quote": null,
+     "page": null
+    },
+    "conv_serious": {
+     "value": 0,
+     "quote": "no convictions",
+     "page": 1
+    },
+    "conv_major": {
+     "value": 0,
+     "quote": "no convictions",
+     "page": 1
+    },
+    "conv_minor": {
+     "value": 0,
+     "quote": "no convictions",
+     "page": 1
+    }
+   }
+  ],
+  "coverages": [
+   {
+    "auto": 1,
+    "line": "bodily_injury",
+    "selected": true,
+    "limit": 2000000,
+    "deductible": null,
+    "premium": 655,
+    "quote": "you're covered up to $2,000,000. Bodily injury costs $655",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "property_damage",
+    "selected": true,
+    "limit": 2000000,
+    "deductible": null,
+    "premium": 158,
+    "quote": "you're covered up to $2,000,000. Bodily injury costs $655 and property damage $158",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "ab_standard",
+    "selected": true,
+    "limit": null,
+    "deductible": null,
+    "premium": 377,
+    "quote": "standard benefits as stated in Section 4 of the policy, $377",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "income_replacement",
+    "selected": true,
+    "limit": 800,
+    "deductible": null,
+    "premium": 72,
+    "quote": "income replacement up to $800 a week ($72)",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "non_earner",
+    "selected": true,
+    "limit": null,
+    "deductible": null,
+    "premium": 6,
+    "quote": "non-earner ($6)",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "death",
+    "selected": true,
+    "limit": 25000,
+    "deductible": null,
+    "premium": 8,
+    "quote": "death benefit of $25,000 ($8)",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "funeral",
+    "selected": true,
+    "limit": 6000,
+    "deductible": null,
+    "premium": 9,
+    "quote": "funeral benefit of $6,000 ($9)",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "uninsured_automobile",
+    "selected": true,
+    "limit": null,
+    "deductible": null,
+    "premium": 22,
+    "quote": "Uninsured automobile: $22",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "dcpd",
+    "selected": true,
+    "limit": null,
+    "deductible": 0,
+    "premium": 225,
+    "quote": "Direct compensation (DCPD): no deductible, $225",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "comprehensive",
+    "selected": true,
+    "limit": null,
+    "deductible": 500,
+    "premium": 271,
+    "quote": "Comprehensive: $500 deductible, $271",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "line": "collision",
+    "selected": true,
+    "limit": null,
+    "deductible": 1000,
+    "premium": 966,
+    "quote": "Collision or Upset: $1,000 deductible, $966",
+    "page": 1
+   }
+  ],
+  "endorsements": [
+   {
+    "auto": 1,
+    "form": "OPCF 43",
+    "title": "Removing Depreciation Deduction",
+    "limit": null,
+    "premium": 112,
+    "quote": "OPCF 43 Removing Depreciation Deduction ($112)",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "form": "OPCF 23A",
+    "title": "Lienholder Protection",
+    "limit": null,
+    "premium": 0,
+    "quote": "OPCF 23A Lienholder Protection (no charge)",
+    "page": 1
+   },
+   {
+    "auto": 1,
+    "form": "OPCF 44R",
+    "title": "Family Protection Coverage",
+    "limit": null,
+    "premium": 27,
+    "quote": "OPCF 44R Family Protection Coverage ($27)",
+    "page": 1
+   }
+  ],
+  "claims": [],
+  "premiums": {
+   "autos": [
+    {
+     "auto": 1,
+     "total": {
+      "value": 2908,
+      "quote": "total premium is $2,908 for the car",
+      "page": 1
+     }
+    }
+   ],
+   "total_policy_premium": {
+    "value": 2908,
+    "quote": "$2,908 for the policy",
+    "page": 1
+   }
+  },
+  "remarks": {
+   "value": null,
+   "quote": null,
+   "page": null
+  }
+ },
+ "findings": [
+  {
+   "check": "grounded",
+   "severity": "error",
+   "path": "drivers[0].principal",
+   "message": "The quote is on the page but doesn't hold this value."
+  },
+  {
+   "check": "grounded",
+   "severity": "error",
+   "path": "drivers[0].conv_serious",
+   "message": "The quote is on the page but doesn't hold this value."
+  },
+  {
+   "check": "grounded",
+   "severity": "error",
+   "path": "drivers[0].conv_major",
+   "message": "The quote is on the page but doesn't hold this value."
+  },
+  {
+   "check": "grounded",
+   "severity": "error",
+   "path": "drivers[0].conv_minor",
+   "message": "The quote is on the page but doesn't hold this value."
+  }
+ ],
+ "states": {
+  "drivers[0].principal": "conflict",
+  "drivers[0].conv_serious": "conflict",
+  "drivers[0].conv_major": "conflict",
+  "drivers[0].conv_minor": "conflict"
+ },
+ "status": "conflict",
+ "where": {
+  "policy.insurer": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0779,
+     "y": 0.0591,
+     "w": 0.3025,
+     "h": 0.0202
+    }
+   ],
+   "quote": "Larkfield Insurance Company"
+  },
+  "policy.policy_number": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0779,
+     "y": 0.1112,
+     "w": 0.1418,
+     "h": 0.0159
+    }
+   ],
+   "quote": "Policy LIC-0095560"
+  },
+  "policy.effective_date": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.2541,
+     "y": 0.1112,
+     "w": 0.2699,
+     "h": 0.0159
+    }
+   ],
+   "quote": "from 12:01 a.m. on December 1, 2026"
+  },
+  "policy.expiry_date": {
+   "page": 1,
+   "boxes": [],
+   "quote": "to 12:01 a.m. on December 1, 2027"
+  },
+  "policy.date_prepared": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.0779,
+     "y": 0.1283,
+     "w": 0.2315,
+     "h": 0.0159
+    }
+   ],
+   "quote": "prepared on November 16, 2026"
+  },
+  "policy.broker": {
+   "page": 1,
+   "boxes": [],
+   "quote": "your broker, Kingsmere Insurance Brokers"
+  },
+  "named_insured.name": {
+   "page": 1,
+   "boxes": [],
+   "quote": "Named insured: Aaliyah Brooks"
+  },
+  "named_insured.address": {
+   "page": 1,
+   "boxes": [],
+   "quote": "77 Wren Hollow Drive, Ottawa ON K2J 0V5"
+  },
+  "autos[0].model_year": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.1459,
+     "y": 0.1801,
+     "w": 0.1688,
+     "h": 0.0159
+    }
+   ],
+   "quote": "a 2024 Tesla MODEL 3"
+  },
+  "autos[0].make": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.1459,
+     "y": 0.1801,
+     "w": 0.1688,
+     "h": 0.0159
+    }
+   ],
+   "quote": "a 2024 Tesla MODEL 3"
+  },
+  "autos[0].model_body": {
+   "page": 1,
+   "boxes": [],
+   "quote": "MODEL 3 LONG RANGE AWD 4DR SEDAN"
+  },
+  "autos[0].vin": {
+   "page": 1,
+   "boxes": [],
+   "quote": "VIN 5YJ3E1EB3RF812664"
+  },
+  "autos[0].purchase_price": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.7596,
+     "y": 0.1801,
+     "w": 0.1366,
+     "h": 0.0159
+    }
+   ],
+   "quote": "bought for $61,990"
+  },
+  "autos[0].annual_km": {
+   "page": 1,
+   "boxes": [],
+   "quote": "about 13,000 km a year"
+  },
+  "autos[0].commute_km": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.8678,
+     "y": 0.1971,
+     "w": 0.0477,
+     "h": 0.0159
+    }
+   ],
+   "quote": "16 km"
+  },
+  "autos[0].lienholder": {
+   "page": 1,
+   "boxes": [],
+   "quote": "financed through TD Auto Finance"
+  },
+  "drivers[0].name": {
+   "page": 1,
+   "boxes": [],
+   "quote": "Drivers: Aaliyah Brooks, 31"
+  },
+  "drivers[0].age": {
+   "page": 1,
+   "boxes": [],
+   "quote": "Aaliyah Brooks, 31, single"
+  },
+  "drivers[0].marital_status": {
+   "page": 1,
+   "boxes": [],
+   "quote": "31, single"
+  },
+  "drivers[0].years_licensed": {
+   "page": 1,
+   "boxes": [],
+   "quote": "licensed 13 years"
+  },
+  "drivers[0].principal": {
+   "page": 1,
+   "boxes": [],
+   "quote": "principal driver of the car"
+  },
+  "drivers[0].conv_serious": {
+   "page": 1,
+   "boxes": [],
+   "quote": "no convictions"
+  },
+  "drivers[0].conv_major": {
+   "page": 1,
+   "boxes": [],
+   "quote": "no convictions"
+  },
+  "drivers[0].conv_minor": {
+   "page": 1,
+   "boxes": [],
+   "quote": "no convictions"
+  },
+  "premiums.autos[0].total": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.1154,
+     "y": 0.4376,
+     "w": 0.243,
+     "h": 0.0159
+    }
+   ],
+   "quote": "total premium is $2,908 for the car"
+  },
+  "premiums.total_policy_premium": {
+   "page": 1,
+   "boxes": [],
+   "quote": "$2,908 for the policy"
+  },
+  "coverages[auto=1,line=bodily_injury]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.1389,
+     "y": 0.24,
+     "w": 0.4029,
+     "h": 0.0159
+    }
+   ],
+   "quote": "you're covered up to $2,000,000. Bodily injury costs $655"
+  },
+  "coverages[auto=1,line=property_damage]": {
+   "page": 1,
+   "boxes": [],
+   "quote": "you're covered up to $2,000,000. Bodily injury costs $655 and property damage $158"
+  },
+  "coverages[auto=1,line=ab_standard]": {
+   "page": 1,
+   "boxes": [],
+   "quote": "standard benefits as stated in Section 4 of the policy, $377"
+  },
+  "coverages[auto=1,line=income_replacement]": {
+   "page": 1,
+   "boxes": [],
+   "quote": "income replacement up to $800 a week ($72)"
+  },
+  "coverages[auto=1,line=non_earner]": {
+   "page": 1,
+   "boxes": [],
+   "quote": "non-earner ($6)"
+  },
+  "coverages[auto=1,line=death]": {
+   "page": 1,
+   "boxes": [
+    {
+     "x": 0.4642,
+     "y": 0.283,
+     "w": 0.2064,
+     "h": 0.0159
+    }
+   ],
+   "quote": "death benefit of $25,000 ($8)"
+  },
+  "coverages[auto=1,line=funeral]": {
+   "page": 1,
+   "boxes": [],
+   "quote": "funeral benefit of $6,000 ($9)"
+  },
+  "coverages[auto=1,line=uninsured_automobile]": {
+   "page": 1,
+   "boxes": [],
+   "quote": "Uninsured automobile: $22"
+  },
+  "coverages[auto=1,line=dcpd]": {
+   "page": 1,
+   "boxes": [],
+   "quote": "Direct compensation (DCPD): no deductible, $225"
+  },
+  "coverages[auto=1,line=comprehensive]": {
+   "page": 1,
+   "boxes": [],
+   "quote": "Comprehensive: $500 deductible, $271"
+  },
+  "coverages[auto=1,line=collision]": {
+   "page": 1,
+   "boxes": [],
+   "quote": "Collision or Upset: $1,000 deductible, $966"
+  },
+  "endorsements[auto=1,form=OPCF 43]": {
+   "page": 1,
+   "boxes": [],
+   "quote": "OPCF 43 Removing Depreciation Deduction ($112)"
+  },
+  "endorsements[auto=1,form=OPCF 23A]": {
+   "page": 1,
+   "boxes": [],
+   "quote": "OPCF 23A Lienholder Protection (no charge)"
+  },
+  "endorsements[auto=1,form=OPCF 44R]": {
+   "page": 1,
+   "boxes": [],
+   "quote": "OPCF 44R Family Protection Coverage ($27)"
+  }
+ }
+}

@@ -1,0 +1,1442 @@
+[
+ {
+  "element": "1",
+  "change": "No change",
+  "description": "Certificate of automobile insurance (Ontario)",
+  "type": "Static text"
+ },
+ {
+  "element": "2",
+  "change": "No change",
+  "description": "Insurer",
+  "type": "Free form"
+ },
+ {
+  "element": "3",
+  "change": "No change",
+  "description": "",
+  "type": "Static text"
+ },
+ {
+  "element": "4",
+  "change": "No change",
+  "description": "Policy number",
+  "type": "Static text"
+ },
+ {
+  "element": "4.1",
+  "change": "Renumbered",
+  "description": "Policy number",
+  "type": "Free form"
+ },
+ {
+  "element": "5",
+  "change": "No change",
+  "description": "Policy effective date (year/month/day)",
+  "type": "Static text"
+ },
+ {
+  "element": "5.1",
+  "change": "Renumbered",
+  "description": "Policy effective date (year/month/day)",
+  "type": "Free form"
+ },
+ {
+  "element": "6",
+  "change": "No change",
+  "description": "Policy expiry date (year/month/day)",
+  "type": "Static text"
+ },
+ {
+  "element": "6.1",
+  "change": "Renumbered",
+  "description": "12:01 a.m.",
+  "type": "Static text"
+ },
+ {
+  "element": "6.2",
+  "change": "Renumbered",
+  "description": "Policy expiry date (year/month/day)",
+  "type": "Free form"
+ },
+ {
+  "element": "7",
+  "change": "No change",
+  "description": "",
+  "type": "Static text"
+ },
+ {
+  "element": "8",
+  "change": "No change",
+  "description": "Date prepared",
+  "type": "Free form"
+ },
+ {
+  "element": "9",
+  "change": "Renumbered",
+  "description": "Broker/agent",
+  "type": "Static text"
+ },
+ {
+  "element": "9.1",
+  "change": "Renumbered",
+  "description": "Broker/agent address including postal code",
+  "type": "Free form"
+ },
+ {
+  "element": "9.2",
+  "change": "Renumbered",
+  "description": "Broker/agent phone number",
+  "type": "Free form"
+ },
+ {
+  "element": "10",
+  "change": "Renumbered",
+  "description": "Named insured and primary address",
+  "type": "Free form"
+ },
+ {
+  "element": "10.1",
+  "change": "Renumbered",
+  "description": "Named insured and primary address including postal code",
+  "type": "Free form"
+ },
+ {
+  "element": "11",
+  "change": "Renumbered",
+  "description": "Lessor (if applicable)",
+  "type": "Static text"
+ },
+ {
+  "element": "11.1",
+  "change": "Renumbered",
+  "description": "Lessor (if applicable) address including postal code",
+  "type": "Free form"
+ },
+ {
+  "element": "12",
+  "change": "No change",
+  "description": "Described automobiles",
+  "type": "Static text"
+ },
+ {
+  "element": "13",
+  "change": "No change",
+  "description": "Automobile number",
+  "type": "Free form"
+ },
+ {
+  "element": "14",
+  "change": "No change",
+  "description": "Model year and make",
+  "type": "Free form"
+ },
+ {
+  "element": "14.1",
+  "change": "Renumbered",
+  "description": "Model year and make",
+  "type": "Free form"
+ },
+ {
+  "element": "15",
+  "change": "No change",
+  "description": "Model and body type",
+  "type": "Free form"
+ },
+ {
+  "element": "15.1",
+  "change": "Renumbered",
+  "description": "Model and body type",
+  "type": "Free form"
+ },
+ {
+  "element": "16",
+  "change": "No change",
+  "description": "Serial No./V.I.N.",
+  "type": "Free form"
+ },
+ {
+  "element": "16.1",
+  "change": "Renumbered",
+  "description": "Serial No./V.I.N.",
+  "type": "Free form"
+ },
+ {
+  "element": "17",
+  "change": "No change",
+  "description": "Cylinders/C.C.",
+  "type": "Free form"
+ },
+ {
+  "element": "17.1",
+  "change": "Renumbered",
+  "description": "Cylinders/C.C.",
+  "type": "Free form"
+ },
+ {
+  "element": "18",
+  "change": "No change",
+  "description": "Purchase price / list price new",
+  "type": "Free form"
+ },
+ {
+  "element": "18.1",
+  "change": "Renumbered",
+  "description": "Purchase price / list price new",
+  "type": "Free form"
+ },
+ {
+  "element": "19",
+  "change": "No change",
+  "description": "Insurance coverages",
+  "type": "Static text"
+ },
+ {
+  "element": "19.1",
+  "change": "Renumbered",
+  "description": "Limit",
+  "type": "Static text"
+ },
+ {
+  "element": "19.2",
+  "change": "Renumbered",
+  "description": "Premium",
+  "type": "Static text"
+ },
+ {
+  "element": "19.2",
+  "change": "Renumbered",
+  "description": "Premium for occasional driver",
+  "type": "Static text"
+ },
+ {
+  "element": "20",
+  "change": "No change",
+  "description": "Automobile number",
+  "type": "Free form"
+ },
+ {
+  "element": "21",
+  "change": "No change",
+  "description": "Liability",
+  "type": "Static text"
+ },
+ {
+  "element": "22",
+  "change": "No change",
+  "description": "Liability limit",
+  "type": "Free form"
+ },
+ {
+  "element": "23",
+  "change": "No change",
+  "description": "Bodily injury",
+  "type": "Static text"
+ },
+ {
+  "element": "23.1",
+  "change": "Renumbered",
+  "description": "Bodily injury limit",
+  "type": "Free form"
+ },
+ {
+  "element": "24",
+  "change": "No change",
+  "description": "Bodily injury premium",
+  "type": "Free form"
+ },
+ {
+  "element": "25",
+  "change": "No change",
+  "description": "Bodily injury premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "26",
+  "change": "No change",
+  "description": "Property damage",
+  "type": "Static text"
+ },
+ {
+  "element": "26.1",
+  "change": "Renumbered",
+  "description": "Property damage limit",
+  "type": "Free form"
+ },
+ {
+  "element": "27",
+  "change": "No change",
+  "description": "Property damage premium",
+  "type": "Free form"
+ },
+ {
+  "element": "28",
+  "change": "No change",
+  "description": "Property damage premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "29",
+  "change": "No change",
+  "description": "Accident benefits (standard benefits)",
+  "type": "Static text"
+ },
+ {
+  "element": "30",
+  "change": "Renumbered",
+  "description": "As stated in section 4 of the policy",
+  "type": "Static text"
+ },
+ {
+  "element": "31",
+  "change": "No change",
+  "description": "Accident benefits (standard benefits) - Premium",
+  "type": "Free form"
+ },
+ {
+  "element": "32",
+  "change": "No change",
+  "description": "Accident benefits (standard benefits) - Premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "33",
+  "change": "Amended",
+  "description": "Optional and increased accident benefits",
+  "type": "Static text"
+ },
+ {
+  "element": "33.1",
+  "change": "New",
+  "description": "Supplementary medical, rehabilitation and attendant care",
+  "type": "Static text"
+ },
+ {
+  "element": "33.2",
+  "change": "New",
+  "description": "Optional and increased accident benefits - Selection identifiers (checkboxes) to adequately identifying purchased and",
+  "type": null
+ },
+ {
+  "element": "34",
+  "change": "Amended",
+  "description": "Income replacement",
+  "type": "Static text"
+ },
+ {
+  "element": "35",
+  "change": "Renumbered",
+  "description": "(Up to $ per week)",
+  "type": "Static text"
+ },
+ {
+  "element": "35.1",
+  "change": "Renumbered",
+  "description": "Income replacement - Limit",
+  "type": "Free form"
+ },
+ {
+  "element": "36",
+  "change": "No change",
+  "description": "Income replacement - Premium",
+  "type": "Free form"
+ },
+ {
+  "element": "37",
+  "change": "No change",
+  "description": "Income replacement - Premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "37.1",
+  "change": "New",
+  "description": "Non-earner",
+  "type": "Static text"
+ },
+ {
+  "element": "37.2",
+  "change": "New",
+  "description": "Non-earner - Limit",
+  "type": "Free form"
+ },
+ {
+  "element": "37.3",
+  "change": "New",
+  "description": "Non-earner - Premium",
+  "type": "Free form"
+ },
+ {
+  "element": "37.4",
+  "change": "New",
+  "description": "Non-earner - Premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "38",
+  "change": "No change",
+  "description": "Medical, rehabilitation and attendant care ($130,000/$1,000,000)",
+  "type": "Static text"
+ },
+ {
+  "element": "39",
+  "change": "No change",
+  "description": "Medical, rehabilitation and attendant care ($130,000/$1,000,000) - Limit",
+  "type": "Free form"
+ },
+ {
+  "element": "40",
+  "change": "No change",
+  "description": "Medical, rehabilitation and attendant care ($130,000/$1,000,000) - Premium",
+  "type": "Free form"
+ },
+ {
+  "element": "41",
+  "change": "No change",
+  "description": "",
+  "type": "Free form"
+ },
+ {
+  "element": "42",
+  "change": "No change",
+  "description": "",
+  "type": "Static text"
+ },
+ {
+  "element": "43",
+  "change": "Amended",
+  "description": "",
+  "type": "Free form"
+ },
+ {
+  "element": "44",
+  "change": "No change",
+  "description": "",
+  "type": "Free form"
+ },
+ {
+  "element": "45",
+  "change": "No change",
+  "description": "or optional medical, rehabilitation and attendant care benefit) premium for",
+  "type": "Free form"
+ },
+ {
+  "element": "46.1",
+  "change": "Amended",
+  "description": "Caregiver",
+  "type": "Static text"
+ },
+ {
+  "element": "46.2",
+  "change": "New",
+  "description": "(Basis of impairment)",
+  "type": "Static text"
+ },
+ {
+  "element": "47.1",
+  "change": "Amended",
+  "description": "Caregiver - Limit",
+  "type": "Free form"
+ },
+ {
+  "element": "47.2",
+  "change": "Renumbered",
+  "description": "Caregiver - Limit (basis of impairment) selection",
+  "type": "Free form"
+ },
+ {
+  "element": "48.1",
+  "change": "Amended",
+  "description": "Caregiver premium",
+  "type": "Free form"
+ },
+ {
+  "element": "49",
+  "change": "Amended",
+  "description": "Caregiver premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "49.1",
+  "change": "New",
+  "description": "Lost educational expenses",
+  "type": "Static text"
+ },
+ {
+  "element": "49.2",
+  "change": "New",
+  "description": "Lost educational expenses - Limit",
+  "type": "Free form"
+ },
+ {
+  "element": "49.3",
+  "change": "New",
+  "description": "Lost educational expenses - Premium",
+  "type": "Free form"
+ },
+ {
+  "element": "49.4",
+  "change": "New",
+  "description": "Lost educational expenses - Premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "49.5",
+  "change": "New",
+  "description": "Expenses of visitors",
+  "type": "Static text"
+ },
+ {
+  "element": "49.6",
+  "change": "New",
+  "description": "Expenses of visitors - Limit",
+  "type": "Free form"
+ },
+ {
+  "element": "49.7",
+  "change": "New",
+  "description": "Expenses of visitors - Premium",
+  "type": "Free form"
+ },
+ {
+  "element": "49.8",
+  "change": "New",
+  "description": "Expenses of visitors - Premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "46.3",
+  "change": "New",
+  "description": "Housekeeping and home maintenance",
+  "type": "Static text"
+ },
+ {
+  "element": "46.4",
+  "change": "New",
+  "description": "(Basis of impairment)",
+  "type": "Static text"
+ },
+ {
+  "element": "47.3",
+  "change": "New",
+  "description": "Housekeeping and home maintenance - Limit",
+  "type": "Free form"
+ },
+ {
+  "element": "47.4",
+  "change": "New",
+  "description": "Housekeeping and home maintenance - Limit (basis of impairment) selection",
+  "type": "Free form"
+ },
+ {
+  "element": "48.2",
+  "change": "New",
+  "description": "Housekeeping and home maintenance - Premium",
+  "type": "Free form"
+ },
+ {
+  "element": "48.3",
+  "change": "New",
+  "description": "Housekeeping and home maintenance - Premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "48.4",
+  "change": "New",
+  "description": "Damage to personal items",
+  "type": "Static text"
+ },
+ {
+  "element": "48.5",
+  "change": "New",
+  "description": "Damage to personal items - Limit",
+  "type": "Free form"
+ },
+ {
+  "element": "48.6",
+  "change": "New",
+  "description": "Damage to personal items - Premium",
+  "type": "Free form"
+ },
+ {
+  "element": "48.7",
+  "change": "New",
+  "description": "Damage to personal items - Premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "50",
+  "change": "Amended",
+  "description": "Death",
+  "type": "Static text"
+ },
+ {
+  "element": "51",
+  "change": "Amended",
+  "description": "Death - Limit",
+  "type": "Free form"
+ },
+ {
+  "element": "52",
+  "change": "Amended",
+  "description": "Death - Premium",
+  "type": "Free form"
+ },
+ {
+  "element": "53",
+  "change": "Amended",
+  "description": "Death - Premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "50.1",
+  "change": "New",
+  "description": "Funeral",
+  "type": "Static text"
+ },
+ {
+  "element": "51.1",
+  "change": "New",
+  "description": "Funeral - Limit",
+  "type": "Free form"
+ },
+ {
+  "element": "52.1",
+  "change": "New",
+  "description": "Funeral - Premium",
+  "type": "Free form"
+ },
+ {
+  "element": "53.1",
+  "change": "New",
+  "description": "Funeral - Premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "54",
+  "change": "No change",
+  "description": "Dependant care",
+  "type": "Static text"
+ },
+ {
+  "element": "55",
+  "change": "Amended",
+  "description": "Dependant care - Limit",
+  "type": "Free form"
+ },
+ {
+  "element": "56",
+  "change": "No change",
+  "description": "Dependant care - Premium",
+  "type": "Free form"
+ },
+ {
+  "element": "57",
+  "change": "No change",
+  "description": "Dependant care - Premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "58",
+  "change": "No change",
+  "description": "Indexation benefit (consumer price index)",
+  "type": "Static text"
+ },
+ {
+  "element": "59",
+  "change": "No change",
+  "description": "Indexation benefit - Limit",
+  "type": "Free form"
+ },
+ {
+  "element": "60",
+  "change": "No change",
+  "description": "Indexation benefit - Premium",
+  "type": "Free form"
+ },
+ {
+  "element": "61",
+  "change": "No change",
+  "description": "Indexation benefit - Premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "62",
+  "change": "No change",
+  "description": "Uninsured automobile",
+  "type": "Static text"
+ },
+ {
+  "element": "63",
+  "change": "No change",
+  "description": "As stated in section 5 of policy",
+  "type": "Static text"
+ },
+ {
+  "element": "64",
+  "change": "No change",
+  "description": "Uninsured automobile - Premium",
+  "type": "Free form"
+ },
+ {
+  "element": "65",
+  "change": "No change",
+  "description": "Uninsured automobile - Premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "66",
+  "change": "No change",
+  "description": "Direct compensation - Property damage*",
+  "type": "Static text"
+ },
+ {
+  "element": "67",
+  "change": "No change",
+  "description": "",
+  "type": "Static text"
+ },
+ {
+  "element": "68",
+  "change": "No change",
+  "description": "Direct compensation - Property damage - Deductible",
+  "type": "Free form"
+ },
+ {
+  "element": "69",
+  "change": "No change",
+  "description": "Direct compensation - Property damage - Premium",
+  "type": "Free form"
+ },
+ {
+  "element": "70",
+  "change": "No change",
+  "description": "Direct compensation - Property damage - Premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "71",
+  "change": "No change",
+  "description": "Loss or damage**",
+  "type": "Static text"
+ },
+ {
+  "element": "72",
+  "change": "No change",
+  "description": "**This policy contains a partial payment of loss clause.",
+  "type": "Static text"
+ },
+ {
+  "element": "73",
+  "change": "No change",
+  "description": "A deductible applies for each claim except as stated in your policy.",
+  "type": "Static text"
+ },
+ {
+  "element": "74",
+  "change": "No change",
+  "description": "Specified perils (excluding collision or upset)",
+  "type": "Static text"
+ },
+ {
+  "element": "75",
+  "change": "No change",
+  "description": "Specified perils (excluding collision or upset) - Deductible",
+  "type": "Free form"
+ },
+ {
+  "element": "76",
+  "change": "No change",
+  "description": "Specified perils (excluding collision or upset) - Premium",
+  "type": "Free form"
+ },
+ {
+  "element": "77",
+  "change": "No change",
+  "description": "Specified perils (excluding collision or upset) - Premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "78",
+  "change": "No change",
+  "description": "Comprehensive (excluding collision or upset)",
+  "type": "Static text"
+ },
+ {
+  "element": "79",
+  "change": "No change",
+  "description": "Comprehensive (excluding collision or upset) - Deductible",
+  "type": "Free form"
+ },
+ {
+  "element": "80",
+  "change": "No change",
+  "description": "Comprehensive (excluding collision or upset) - Premium",
+  "type": "Free form"
+ },
+ {
+  "element": "81",
+  "change": "No change",
+  "description": "Comprehensive (excluding collision or upset) - Premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "82",
+  "change": "No change",
+  "description": "Collision or upset",
+  "type": "Static text"
+ },
+ {
+  "element": "83",
+  "change": "No change",
+  "description": "Collision or upset - Deductible",
+  "type": "Free form"
+ },
+ {
+  "element": "84",
+  "change": "No change",
+  "description": "Collision or upset - Premium",
+  "type": "Free form"
+ },
+ {
+  "element": "85",
+  "change": "No change",
+  "description": "Collision or upset - Premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "86",
+  "change": "No change",
+  "description": "All perils",
+  "type": "Static text"
+ },
+ {
+  "element": "87",
+  "change": "No change",
+  "description": "All perils - Deductible",
+  "type": "Free form"
+ },
+ {
+  "element": "88",
+  "change": "No change",
+  "description": "All perils - Premium",
+  "type": "Free form"
+ },
+ {
+  "element": "89",
+  "change": "No change",
+  "description": "All perils - Premium for occasional driver",
+  "type": "Free form"
+ },
+ {
+  "element": "90",
+  "change": "Amended",
+  "description": "Policy change forms (name, no., including limit if applicable)",
+  "type": "Static text"
+ },
+ {
+  "element": "91",
+  "change": "No change",
+  "description": "Name and number of policy change forms, including limit if applicable",
+  "type": "Free form"
+ },
+ {
+  "element": "92",
+  "change": "No change",
+  "description": "Policy change premium",
+  "type": "Free form"
+ },
+ {
+  "element": "93",
+  "change": "No change",
+  "description": "Premium subtotals",
+  "type": "Free form"
+ },
+ {
+  "element": "94",
+  "change": "No change",
+  "description": "Occasional driver subtotals",
+  "type": "Static text"
+ },
+ {
+  "element": "94.1",
+  "change": "Renumbered",
+  "description": "Occasional driver subtotals",
+  "type": "Free form"
+ },
+ {
+  "element": "95",
+  "change": "Amended",
+  "description": "",
+  "type": "Static text"
+ },
+ {
+  "element": "96",
+  "change": "Amended",
+  "description": "",
+  "type": "Free form"
+ },
+ {
+  "element": "97",
+  "change": "Amended",
+  "description": "",
+  "type": "Static text"
+ },
+ {
+  "element": "98",
+  "change": "Amended",
+  "description": "",
+  "type": "Free form"
+ },
+ {
+  "element": "99",
+  "change": "No change",
+  "description": "Tax",
+  "type": "Static text"
+ },
+ {
+  "element": "99.1",
+  "change": "Renumbered",
+  "description": "Tax",
+  "type": "Free form"
+ },
+ {
+  "element": "100",
+  "change": "No change",
+  "description": "Total policy cost",
+  "type": "Static text"
+ },
+ {
+  "element": "100.1",
+  "change": "Renumbered",
+  "description": "Total policy cost",
+  "type": "Free form"
+ },
+ {
+  "element": "101",
+  "change": "No change",
+  "description": "Minimum non-refundable premium",
+  "type": "Static text"
+ },
+ {
+  "element": "101.1",
+  "change": "Renumbered",
+  "description": "Minimum non-refundable premium",
+  "type": "Free form"
+ },
+ {
+  "element": "102",
+  "change": "No change",
+  "description": "Rating information",
+  "type": "Static text"
+ },
+ {
+  "element": "103",
+  "change": "No change",
+  "description": "Driver number",
+  "type": "Free form"
+ },
+ {
+  "element": "104",
+  "change": "No change",
+  "description": "Driver name",
+  "type": "Free form"
+ },
+ {
+  "element": "105",
+  "change": "No change",
+  "description": "Age",
+  "type": "Free form"
+ },
+ {
+  "element": "106",
+  "change": "No change",
+  "description": "Marital status",
+  "type": "Free form"
+ },
+ {
+  "element": "107",
+  "change": "No change",
+  "description": "Years licensed",
+  "type": "Free form"
+ },
+ {
+  "element": "108",
+  "change": "No change",
+  "description": "Driver's training",
+  "type": "Free form"
+ },
+ {
+  "element": "109",
+  "change": "Amended",
+  "description": "Assignment to automobile",
+  "type": "Static text"
+ },
+ {
+  "element": "109.1",
+  "change": "Renumbered",
+  "description": "Principal",
+  "type": "Free form"
+ },
+ {
+  "element": "109.2",
+  "change": "Renumbered",
+  "description": "Secondary",
+  "type": "Free form"
+ },
+ {
+  "element": "109.3",
+  "change": "Renumbered",
+  "description": "Occasional",
+  "type": "Free form"
+ },
+ {
+  "element": "109.4",
+  "change": "Renumbered",
+  "description": "Excluded",
+  "type": "Free form"
+ },
+ {
+  "element": "110",
+  "change": "Amended",
+  "description": "Convictions",
+  "type": "Static text"
+ },
+ {
+  "element": "110.1",
+  "change": "Renumbered",
+  "description": "Serious",
+  "type": "Free form"
+ },
+ {
+  "element": "110.2",
+  "change": "Renumbered",
+  "description": "Major",
+  "type": "Free form"
+ },
+ {
+  "element": "110.3",
+  "change": "Renumbered",
+  "description": "Minor",
+  "type": "Free form"
+ },
+ {
+  "element": "111",
+  "change": "No change",
+  "description": "Automobile number",
+  "type": "Free form"
+ },
+ {
+  "element": "112",
+  "change": "Amended",
+  "description": "Chargeable claims",
+  "type": "Static text"
+ },
+ {
+  "element": "112.1",
+  "change": "Renumbered",
+  "description": "Date (yyyy/mm/dd)",
+  "type": "Free form"
+ },
+ {
+  "element": "112.2",
+  "change": "Renumbered",
+  "description": "BI",
+  "type": "Free form"
+ },
+ {
+  "element": "112.3",
+  "change": "Renumbered",
+  "description": "PD",
+  "type": "Free form"
+ },
+ {
+  "element": "112.4",
+  "change": "Renumbered",
+  "description": "AB",
+  "type": "Free form"
+ },
+ {
+  "element": "112.5",
+  "change": "Renumbered",
+  "description": "COLL/AP",
+  "type": "Free form"
+ },
+ {
+  "element": "113",
+  "change": "Amended",
+  "description": "Surcharges",
+  "type": "Static text"
+ },
+ {
+  "element": "113.1",
+  "change": "Renumbered",
+  "description": "%",
+  "type": "Free form"
+ },
+ {
+  "element": "113.2",
+  "change": "Renumbered",
+  "description": "Description",
+  "type": "Free form"
+ },
+ {
+  "element": "114",
+  "change": "Amended",
+  "description": "Discounts",
+  "type": "Static text"
+ },
+ {
+  "element": "114.1",
+  "change": "Renumbered",
+  "description": "%",
+  "type": "Free form"
+ },
+ {
+  "element": "114.2",
+  "change": "Renumbered",
+  "description": "Description",
+  "type": "Free form"
+ },
+ {
+  "element": "115",
+  "change": "Amended",
+  "description": "Kilometres driven",
+  "type": "Static text"
+ },
+ {
+  "element": "115.1",
+  "change": "Renumbered",
+  "description": "Annually",
+  "type": "Free form"
+ },
+ {
+  "element": "115.2",
+  "change": "Renumbered",
+  "description": "To work (one way)",
+  "type": "Free form"
+ },
+ {
+  "element": "116",
+  "change": "Amended",
+  "description": "Gross vehicle weight rating (commercial vehicles only)",
+  "type": "Static text"
+ },
+ {
+  "element": "116.1",
+  "change": "Renumbered",
+  "description": "Gross vehicle weight rating (commercial vehicles only)",
+  "type": "Free form"
+ },
+ {
+  "element": "117",
+  "change": "Amended",
+  "description": "Class description",
+  "type": "Static text"
+ },
+ {
+  "element": "117.1",
+  "change": "Renumbered",
+  "description": "Class",
+  "type": "Free form"
+ },
+ {
+  "element": "117.2",
+  "change": "Renumbered",
+  "description": "Description",
+  "type": "Free form"
+ },
+ {
+  "element": "118",
+  "change": "Amended",
+  "description": "Driving record",
+  "type": "Static text"
+ },
+ {
+  "element": "118.1",
+  "change": "Renumbered",
+  "description": "BI",
+  "type": "Free form"
+ },
+ {
+  "element": "118.2",
+  "change": "Renumbered",
+  "description": "PD",
+  "type": "Free form"
+ },
+ {
+  "element": "118.3",
+  "change": "Renumbered",
+  "description": "AB",
+  "type": "Free form"
+ },
+ {
+  "element": "118.4",
+  "change": "Renumbered",
+  "description": "DCPD",
+  "type": "Free form"
+ },
+ {
+  "element": "118.5",
+  "change": "Renumbered",
+  "description": "COLL/AP",
+  "type": "Free form"
+ },
+ {
+  "element": "119",
+  "change": "No change",
+  "description": "Vehicle code",
+  "type": "Static text"
+ },
+ {
+  "element": "119.1",
+  "change": "Renumbered",
+  "description": "Vehicle code",
+  "type": "Free form"
+ },
+ {
+  "element": "120",
+  "change": "No change",
+  "description": "Rate group",
+  "type": "Static text"
+ },
+ {
+  "element": "121",
+  "change": "Renumbered",
+  "description": "AB",
+  "type": "Free form"
+ },
+ {
+  "element": "121.1",
+  "change": "Renumbered",
+  "description": "DCPD",
+  "type": "Free form"
+ },
+ {
+  "element": "121.2",
+  "change": "Renumbered",
+  "description": "COLL/AP",
+  "type": "Free form"
+ },
+ {
+  "element": "121.3",
+  "change": "Renumbered",
+  "description": "COMP/SP",
+  "type": "Free form"
+ },
+ {
+  "element": "122",
+  "change": "Amended",
+  "description": "Rating territory",
+  "type": "Static text"
+ },
+ {
+  "element": "122.2",
+  "change": "Renumbered",
+  "description": "Terr. code",
+  "type": "Free form"
+ },
+ {
+  "element": "122.1",
+  "change": "Renumbered",
+  "description": "Description",
+  "type": "Static text"
+ },
+ {
+  "element": "123",
+  "change": "Amended",
+  "description": "Lienholder",
+  "type": "Static text"
+ },
+ {
+  "element": "123.1",
+  "change": "Renumbered",
+  "description": "(To whom loss may be jointly payable)",
+  "type": "Static text"
+ },
+ {
+  "element": "124",
+  "change": "No change",
+  "description": "Lienholder (if applicable) name and address",
+  "type": "Free form"
+ },
+ {
+  "element": "125",
+  "change": "No change",
+  "description": "Method of payment",
+  "type": "Static text"
+ },
+ {
+  "element": "126",
+  "change": "No change",
+  "description": "Type of payment plan",
+  "type": "Static text"
+ },
+ {
+  "element": "126.1",
+  "change": "Renumbered",
+  "description": "Type of payment plan",
+  "type": "Free form"
+ },
+ {
+  "element": "127",
+  "change": "No change",
+  "description": "Total policy premium",
+  "type": "Static text"
+ },
+ {
+  "element": "127.1",
+  "change": "Renumbered",
+  "description": "Total policy premium",
+  "type": "Free form"
+ },
+ {
+  "element": "128",
+  "change": "No change",
+  "description": "Tax",
+  "type": "Static text"
+ },
+ {
+  "element": "128.1",
+  "change": "Renumbered",
+  "description": "Tax",
+  "type": "Free form"
+ },
+ {
+  "element": "129",
+  "change": "No change",
+  "description": "Interest",
+  "type": "Static text"
+ },
+ {
+  "element": "129.1",
+  "change": "Renumbered",
+  "description": "Interest",
+  "type": "Free form"
+ },
+ {
+  "element": "130",
+  "change": "No change",
+  "description": "Total payable",
+  "type": "Static text"
+ },
+ {
+  "element": "130.1",
+  "change": "Renumbered",
+  "description": "Total payable",
+  "type": "Free form"
+ },
+ {
+  "element": "131",
+  "change": "No change",
+  "description": "Amount paid with application",
+  "type": "Static text"
+ },
+ {
+  "element": "131.1",
+  "change": "Renumbered",
+  "description": "Amount paid with application",
+  "type": "Free form"
+ },
+ {
+  "element": "132",
+  "change": "No change",
+  "description": "Amount still due",
+  "type": "Static text"
+ },
+ {
+  "element": "132.1",
+  "change": "Renumbered",
+  "description": "Amount still due",
+  "type": "Free form"
+ },
+ {
+  "element": "133",
+  "change": "No change",
+  "description": "Number of remaining instalments",
+  "type": "Static text"
+ },
+ {
+  "element": "133.1",
+  "change": "Renumbered",
+  "description": "Number of remaining instalments",
+  "type": "Free form"
+ },
+ {
+  "element": "134",
+  "change": "No change",
+  "description": "Amount of each instalment",
+  "type": "Static text"
+ },
+ {
+  "element": "134.1",
+  "change": "Renumbered",
+  "description": "Amount of each instalment",
+  "type": "Free form"
+ },
+ {
+  "element": "135",
+  "change": "No change",
+  "description": "Instalment due date",
+  "type": "Static text"
+ },
+ {
+  "element": "135.1",
+  "change": "Renumbered",
+  "description": "Instalment due date",
+  "type": "Free form"
+ },
+ {
+  "element": "136",
+  "change": "No change",
+  "description": "Remarks",
+  "type": "Static text"
+ },
+ {
+  "element": "137",
+  "change": "No change",
+  "description": "",
+  "type": "Static text"
+ },
+ {
+  "element": "138",
+  "change": "No change",
+  "description": "Your insurer will provide you with a copy of the policy if you request it.",
+  "type": "Static text"
+ },
+ {
+  "element": "139",
+  "change": "No change",
+  "description": "",
+  "type": "Static text"
+ },
+ {
+  "element": "140",
+  "change": "No change",
+  "description": "Authorized signature of insurer:",
+  "type": "Static text"
+ },
+ {
+  "element": "140.1",
+  "change": "Renumbered",
+  "description": "Authorized signature of insurer:",
+  "type": "Free form"
+ },
+ {
+  "element": "141",
+  "change": "No change",
+  "description": "",
+  "type": "Static text"
+ },
+ {
+  "element": "142",
+  "change": "Amended",
+  "description": "This is a brief explanation of the insurance outlined in this certificate.",
+  "type": null
+ },
+ {
+  "element": "142.1",
+  "change": "Amended",
+  "description": "",
+  "type": null
+ }
+]
