@@ -6,6 +6,8 @@ Live: https://policyme-demo.vercel.app
 
 The first screen plays a recorded Claude read of a certificate into that list, row by row, with each value boxed on the page, and the checks catch the planted problem as it goes (C04's VIN check digit). Since July 1, 2026, every accident benefit except medical, rehabilitation and attendant care is optional on a new policy, and a policy from before that date renews with the benefits it has, so the demo also lists which benefits a like-for-like quote must ask about.
 
+The first screen is a made-up driver's driveway: Gail in Sudbury pays $2,255 a year for her F-150 (certificate C04). Each line a cheaper quote could leave out (crash damage, theft and hail, extra medical care, underinsured-driver cover) is a choice; leaving one out takes its premium off the price, changes the headline ("A quote $873 cheaper can just be $873 less cover.") and changes the picture. The prices are C04's own premiums from the answer key ([src/lib/cover.ts](src/lib/cover.ts)), and a test checks they add up to her total.
+
 A visitor can bring their own certificate: a PDF dropped on the page is read in the browser by pdf.js and a position reader for FSRA's 2026 layout ([src/lib/reader.ts](src/lib/reader.ts)), and the same rule checks run on it. No model runs on a visitor's PDF and nothing is uploaded.
 
 Built by Abdallah Safi, [github.com/PohTeyToe](https://github.com/PohTeyToe) · [LinkedIn](https://www.linkedin.com/in/abdallah-safi). Code: https://github.com/PohTeyToe/policyme-demo. It is a job-application demo for PolicyMe's AI-Driven Full Stack role. PolicyMe didn't ask for it and isn't involved.

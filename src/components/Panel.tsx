@@ -199,11 +199,20 @@ function QuoteTab() {
   useEffect(() => {
     if (play.key !== key) dispatch(actions.playStart({ key, animate: motionOk() }));
   }, [dispatch, key, play.key]);
+  // The read plays while the tool is on screen, so a visitor who scrolls down from the first screen sees it from the start.
+  const [inView, setInView] = useState(typeof IntersectionObserver === "undefined");
   useEffect(() => {
-    if (!play.playing) return;
+    const el = document.querySelector(".work");
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!play.playing || !inView) return;
     const t = window.setInterval(() => dispatch(actions.playTick(rows.length)), STEP_MS);
     return () => window.clearInterval(t);
-  }, [dispatch, play.playing, rows.length]);
+  }, [dispatch, play.playing, rows.length, inView]);
   // On a wide screen the panel scrolls on its own; keep the row being read in view inside it, never moving the page.
   useEffect(() => {
     if (play.step < 0 || play.step >= DONE) return;

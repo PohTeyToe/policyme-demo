@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { CaseList } from "./components/CaseList";
+import { Hero } from "./components/Hero";
 import { How } from "./components/How";
 import { NavLink } from "./components/NavLink";
 import { PageView } from "./components/PageView";
@@ -81,8 +82,9 @@ export default function App() {
 
       {view === "workbench" && (
         <main>
-          <section className="hero" aria-labelledby="hero-title">
-            <h1 id="hero-title">A switching driver's certificate pre-fills {ON_CERT} of PolicyMe's {ASKS} quote items.</h1>
+          <Hero />
+          <section className="hero" aria-labelledby="bench-title">
+            <h2 id="bench-title">A switching driver's certificate pre-fills {ON_CERT} of PolicyMe's {ASKS} quote items.</h2>
             <div className="hero-side">
               <p className="hero-try">Watch a recorded Claude read fill PolicyMe's list. Then fix the VIN, switch certificates, or bring your own PDF.</p>
               <p className="hero-src fine">Source: the "{POLICYME.heading}" list on <a href={POLICYME.source} target="_blank"

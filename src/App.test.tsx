@@ -267,10 +267,25 @@ describe("navigation", () => {
 });
 
 describe("the first screen", () => {
+  it("each line a cheaper quote leaves out changes the headline, the price and the picture, at her certificate's prices", async () => {
+    open("");
+    const h1 = await screen.findByRole("heading", { level: 1 });
+    expect(h1.textContent).toBe("A quote $873 cheaper can just be $873 less cover.");
+    expect(document.querySelector(".scene")!.getAttribute("class")).toBe("scene is-storm is-crash");
+    fireEvent.click(screen.getByRole("button", { name: /Theft, hail and fire/ }));
+    expect(h1.textContent).toBe("A quote $642 cheaper can just be $642 less cover.");
+    expect(document.querySelector(".scene")!.getAttribute("class")).toBe("scene is-crash");
+    fireEvent.click(screen.getByRole("button", { name: /Extra medical and care/ }));
+    expect(h1.textContent).toBe("A quote $699 cheaper can just be $699 less cover.");
+    expect(screen.getByText("$1,556")).toBeTruthy();
+    for (const n of [/in a crash she causes/, /Extra medical and care/]) fireEvent.click(screen.getByRole("button", { name: n }));
+    expect(h1.textContent).toBe("Same cover, so a cheaper quote is a real saving.");
+    expect(document.querySelector(".scene")!.getAttribute("class")).toBe("scene");
+  });
   it("opens on C04 with PolicyMe's six items, and the headline count comes from them", async () => {
     open("");
     expect(await screen.findByRole("heading", { level: 1 })).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("A switching driver's certificate pre-fills 5 of PolicyMe's 6 quote items.");
+    expect(screen.getByRole("heading", { level: 2, name: /pre-fills/ }).textContent).toBe("A switching driver's certificate pre-fills 5 of PolicyMe's 6 quote items.");
     await row("Auto 1: VIN");
     expect(window.location.hash).toBe("#/C04");
     expect(screen.getByRole("tab", { name: "PolicyMe's quote list" }).getAttribute("aria-selected")).toBe("true");

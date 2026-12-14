@@ -1,7 +1,7 @@
-/* Switch Intake. A broker's workbench on warm paper: ink text, pine for what's settled,
-   amber for what to confirm, brick for what conflicts. Restrained: one accent, used for state. */
+/* Switch Intake. Dressed like PolicyMe's own customer pages: warm cream, deep olive for buttons and what's
+   settled, rust for links and accents, a soft serif for headlines. Amber for what to confirm, brick for conflicts. */
 :root {
-  --paper: oklch(97.4% 0.008 85);
+  --paper: oklch(98.2% 0.007 90);
   --paper-2: oklch(94.8% 0.011 85);
   --paper-3: oklch(91.5% 0.013 85);
   --sheet: oklch(99% 0.004 85);
@@ -10,9 +10,10 @@
   --ink: oklch(24% 0.012 70);
   --ink-2: oklch(42% 0.012 70);
   --ink-3: oklch(53% 0.012 70);
-  --pine: oklch(40% 0.06 165);
-  --pine-ink: oklch(33% 0.055 165);
-  --pine-wash: oklch(93.5% 0.03 165);
+  --pine: oklch(40% 0.07 125);
+  --pine-ink: oklch(33% 0.065 125);
+  --pine-wash: oklch(94% 0.04 120);
+  --rust: oklch(52% 0.14 45);
   --amber: oklch(50% 0.11 70);
   --amber-wash: oklch(94% 0.05 85);
   --brick: oklch(49% 0.15 30);
@@ -23,6 +24,7 @@
   --r: 6px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
   color-scheme: light;
 }
@@ -35,7 +37,7 @@ body {
 }
 h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
 p { margin: 0; }
-a { color: var(--pine-ink); text-underline-offset: 2px; }
+a { color: var(--rust); text-underline-offset: 2px; }
 button { font: inherit; color: inherit; }
 code { font: 0.86em var(--mono); background: var(--paper-2); padding: 0.05em 0.3em; border-radius: 3px; overflow-wrap: anywhere; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
@@ -440,6 +442,72 @@ code { font: 0.86em var(--mono); background: var(--paper-2); padding: 0.05em 0.3
 .proof-list strong { font-size: 22px; color: var(--ink); letter-spacing: -0.01em; }
 .proof-foot { margin-top: 14px; max-width: 110ch; }
 
+/* First screen: her driveway and the price of what a cheaper quote leaves out. */
+.hero2 { max-width: 1440px; margin: 0 auto; padding: 34px 24px 26px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 34px; align-items: center; }
+.hero2 h1 { font: 700 clamp(32px, 3.6vw, 52px)/1.06 var(--serif); letter-spacing: -0.02em; color: var(--ink); }
+.hero2 h1 em { font-style: normal; color: var(--rust); background: linear-gradient(transparent 70%, oklch(88% 0.08 60 / 0.7) 70%); }
+.hero2-lede { margin-top: 14px; font-size: 17px; color: var(--ink-2); }
+.drops { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.drop-opt { display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 12px; border-radius: 14px; cursor: pointer;
+  border: 1.5px solid var(--pine); background: var(--pine-wash); color: var(--pine-ink); transition: background .2s, border-color .2s, color .2s; }
+.drop-opt .ic { width: 24px; height: 24px; flex: none; }
+.drop-opt.is-off { border-color: var(--brick); background: var(--sheet); color: var(--brick); }
+.drop-opt.is-off .drop-t { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.drop-opt:hover { border-color: var(--ink-2); }
+.drop-opt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.drop-name { flex: 1; font-weight: 600; font-size: 14px; line-height: 1.25; }
+.drop-name small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-3); text-decoration: none; }
+.drop-price { font-weight: 700; font-size: 15px; text-align: right; }
+.drop-price small { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.prices { margin-top: 16px; display: flex; align-items: center; gap: 18px; }
+.prices div { display: flex; flex-direction: column; }
+.prices span { font-size: 13px; color: var(--ink-3); }
+.prices strong { font: 700 30px/1.1 var(--serif); }
+.prices strong.is-less { color: var(--rust); }
+.prices .arrow { font-size: 22px; color: var(--ink-3); }
+.hero2-src { margin-top: 12px; max-width: 60ch; }
+.hero2-go { margin-top: 14px; border-radius: 999px; padding: 10px 20px; font-size: 15px; }
+.hero2-art { position: relative; border-radius: 22px; overflow: hidden; box-shadow: 0 14px 40px oklch(40% 0.03 80 / 0.18); }
+.scene { display: block; width: 100%; height: auto; }
+.scene .sky { fill: #cfe7f3; transition: fill .6s; }
+.scene .sun { fill: #f6c453; transition: opacity .6s; }
+.scene .storm { opacity: 0; transition: opacity .6s; }
+.scene.is-storm .sky { fill: #aeb8c2; }
+.scene.is-storm .sun { opacity: 0.15; }
+.scene.is-storm .storm { opacity: 1; }
+.scene .hail circle { fill: #fff; opacity: 0; }
+.scene.is-storm .hail circle { animation: hail 0.9s linear infinite; }
+@keyframes hail { from { transform: translateY(-30px); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(110px); opacity: 0.2; } }
+.scene .dents { opacity: 0; transition: opacity .4s .3s; }
+.scene.is-storm .dents { opacity: 1; }
+.scene .crumple { opacity: 0; transition: opacity .3s; }
+.scene.is-crash .crumple { opacity: 1; }
+.scene .mailbox { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .5s var(--ease); }
+.scene.is-crash .mailbox { transform: rotate(58deg) translate(6px, 8px); }
+.scene .truck { transition: transform .4s var(--ease); }
+.scene.is-crash .truck { transform: translateX(-6px); }
+.sign { transition: transform .5s var(--ease); }
+.sign.is-down { transform: rotate(-80deg); }
+.sign-board { fill: var(--sheet); stroke: oklch(55% 0.07 125); stroke-width: 2.5; transition: fill .3s, stroke .3s; }
+.sign-ic { color: oklch(40% 0.07 125); }
+.sign.is-down .sign-board { fill: #e9e4dc; stroke: #9c8f80; }
+.sign.is-down .sign-ic { color: #9c8f80; }
+.youpay { position: absolute; padding: 5px 10px; border-radius: 999px; background: var(--brick); color: #fff; font-size: 13px; font-weight: 700;
+  box-shadow: 0 4px 12px oklch(30% 0.05 30 / 0.25); animation: pop .35s var(--ease); }
+.youpay-hail { left: 44%; top: 6%; }
+.youpay-crash { right: 3%; top: 54%; }
+@keyframes pop { from { transform: scale(.7); opacity: 0; } }
+.hero h2 { font: 700 clamp(22px, 2.2vw, 30px)/1.12 var(--serif); letter-spacing: -0.015em; }
+@media (max-width: 900px) {
+  .hero2 { grid-template-columns: minmax(0, 1fr); padding: 18px 14px 16px; gap: 16px; }
+  .hero2-art { order: -1; border-radius: 16px; }
+  .hero2 h1 { font-size: 30px; }
+  .drops { grid-template-columns: 1fr; }
+  .prices strong { font-size: 24px; }
+  .youpay { font-size: 11.5px; padding: 3px 8px; }
+}
 @media (prefers-reduced-motion: reduce) {
+  .scene.is-storm .hail circle { animation: none; opacity: 0.9; }
   *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }
