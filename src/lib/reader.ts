@@ -1,15 +1,18 @@
 // The in-browser reader for a visitor's own certificate. No model: it reads the PDF's text layer by
-// position, following FSRA's 2026 certificate layout (AF-077E), and keeps the box each value came from.
-// A value it can't place for certain stays blank; it never guesses. Tested on the nine made-up PDFs
-// (reader.test.ts) against the answer key. Claude read those nine in the recorded runs; this reader is
-// only for a PDF the visitor brings, where no model runs.
-import type { Auto, Box, CertRecord, CoverageRow, Driver, EndorsementRow, Field, Where } from "./types";
+// position, following FSRA's certificate layout (AF-077E), and keeps the box each value came from.
+// It fails closed, like the pipeline's cell reader (pipeline/source.py): a cell it can't read for certain
+// (wording it doesn't know, an amount with cents, a value printed twice, a value outside every column)
+// is refused with the reason and shows as "Could not verify", never as a value. Tested on the nine
+// made-up PDFs against the answer key, and on broken copies of them (reader.test.ts).
+import type { Auto, Box, CertRecord, CoverageRow, Driver, Field, Where } from "./types";
 
 export interface Item { page: number; x: number; y: number; w: number; h: number; str: string }
 export interface PageSize { page: number; width: number; height: number }
-export interface ReadResult { record: CertRecord; where: Record<string, Where>; found: number; layout: "fsra" | "unknown" }
+export interface Refused { path: string; page: number; reason: string }
+export interface ReadResult { record: CertRecord; where: Record<string, Where>; found: number; layout: "fsra" | "unknown"; refused: Refused[] }
 
 interface Row { page: number; y: number; items: Item[] }
+interface Col { x: number; key: string }
 
 const LINES: [RegExp, string][] = [
   [/^Bodily Injury/i, "bodily_injury"],
@@ -28,7 +31,7 @@ const LINES: [RegExp, string][] = [
   [/^Funeral/i, "funeral"],
   [/^Dependant Care/i, "dependant_care"],
   [/^Indexation/i, "indexation"],
-  [/^Uninsured Automobile(?!,)/i, "uninsured_automobile"],
+  [/^Uninsured Automobile$/i, "uninsured_automobile"],
   [/^Direct Compensation/i, "dcpd"],
   [/^Specified Perils/i, "specified_perils"],
   [/^Comprehensive/i, "comprehensive"],
@@ -36,23 +39,39 @@ const LINES: [RegExp, string][] = [
   [/^All Perils/i, "all_perils"],
 ];
 const PHYSICAL = new Set(["dcpd", "specified_perils", "comprehensive", "collision", "all_perils"]);
-const DRIVER_COLS = ["no", "name", "age", "marital_status", "years_licensed", "principal", "secondary", "occasional", "excluded",
-  "conv_serious", "conv_major", "conv_minor"] as const;
-const DRIVER_HEAD: Record<string, (typeof DRIVER_COLS)[number]> = {
+const DRIVER_HEAD: Record<string, string> = {
   "No.": "no", "Driver Name": "name", Age: "age", "Marital Status": "marital_status", "Years Lic.": "years_licensed",
   Principal: "principal", Secondary: "secondary", Occasional: "occasional", Excluded: "excluded",
   Serious: "conv_serious", Major: "conv_major", Minor: "conv_minor",
 };
 
-const money = (s: string): number | null => {
-  const m = s.match(/^\$?([\d,]+)(?:\.00)?$/);
-  return m ? Number(m[1].replace(/,/g, "")) : null;
-};
-const dollars = (s: string): number[] => [...s.matchAll(/\$([\d,]+)(?:\.\d\d)?/g)].map((m) => Number(m[1].replace(/,/g, "")));
+// Amounts: whole dollars only. $176.00 reads as 176; $500.50 is refused, never rounded.
+const A = String.raw`\$[\d,]+(?:\.\d\d)?`;
+type Amount = { v: number } | { bad: string };
+function amount(s: string | undefined): Amount | null {
+  if (s === undefined) return null;
+  const m = s.trim().match(/^\$([\d,]+)(?:\.(\d\d))?$/);
+  if (!m || !/^\d{1,3}(,\d{3})*$|^\d+$/.test(m[1])) return { bad: `"${s}" is not an amount it can read` };
+  if (m[2] && m[2] !== "00") return { bad: `${s} has cents; the draft holds whole dollars` };
+  return { v: Number(m[1].replace(/,/g, "")) };
+}
+// The cell wordings the FSRA layout uses. Anything else is refused.
+type Cell = { state: "bought" | "not" | "available"; limit?: string; deductible?: string; premium?: string };
+const CELLS: [RegExp, (m: RegExpMatchArray) => Cell][] = [
+  [/^\[ \]$/, () => ({ state: "available" })],
+  [/^Not purchased\b.*$/i, () => ({ state: "not" })],
+  [new RegExp(`^\\[X\\]$`), () => ({ state: "bought" })],
+  [new RegExp(`^\\[X\\]\\s*(${A})$`), (m) => ({ state: "bought", premium: m[1] })],
+  [new RegExp(`^\\[X\\]\\s*(?:up to\\s*)?(${A})(?:\\s*per week)?\\s+(${A})$`, "i"), (m) => ({ state: "bought", limit: m[1], premium: m[2] })],
+  [new RegExp(`^As stated in Section \\d+ of Policy\\s+(${A})$`, "i"), (m) => ({ state: "bought", premium: m[1] })],
+  [new RegExp(`^Deductible\\s+(${A})\\s+Premium\\s+(${A})$`, "i"), (m) => ({ state: "bought", deductible: m[1], premium: m[2] })],
+  [new RegExp(`^(${A})$`), (m) => ({ state: "bought", premium: m[1] })],
+];
 const ymd = (s: string): string | null => {
-  const m = s.match(/\b(\d{4})\/(\d{2})\/(\d{2})\b/);
+  const m = s.trim().match(/^(\d{4})\/(\d{2})\/(\d{2})(?:\s+12:01 a\.m\.)?$/);
   return m ? `${m[1]}-${m[2]}-${m[3]}` : null;
 };
+const text = (it: Item) => it.str.trim();
 
 function rowsOf(items: Item[]): Row[] {
   const rows: Row[] = [];
@@ -65,36 +84,67 @@ function rowsOf(items: Item[]): Row[] {
   for (const r of rows) r.items.sort((a, b) => a.x - b.x);
   return rows.sort((a, b) => a.page - b.page || b.y - a.y);
 }
+// Several items read as one cell: their words in order, their box from first to last.
+function merge(items: Item[]): Item {
+  const x = Math.min(...items.map((i) => i.x));
+  const r = Math.max(...items.map((i) => i.x + i.w));
+  return { page: items[0].page, x, y: items[0].y, w: r - x, h: Math.max(...items.map((i) => i.h)), str: items.map(text).join(" ") };
+}
+// Split a row into cells by column starts. A cell runs from its column's start (less a few points of
+// slack) to the next column's start. Items left of every column come back under "".
+function split(items: Item[], cols: Col[], slack = 3): Map<string, Item> {
+  const sorted = [...cols].sort((a, b) => a.x - b.x);
+  const groups = new Map<string, Item[]>();
+  for (const it of items) {
+    let key = "";
+    for (const c of sorted) if (it.x >= c.x - slack) key = c.key;
+    groups.set(key, [...(groups.get(key) ?? []), it]);
+  }
+  return new Map([...groups].map(([k, v]) => [k, merge(v)]));
+}
 
 export function readCertificate(items: Item[], sizes: PageSize[]): ReadResult {
   const rows = rowsOf(items);
   const where: Record<string, Where> = {};
+  const refused: Refused[] = [];
   const size = (p: number) => sizes.find((s) => s.page === p) ?? { page: p, width: 612, height: 792 };
   const boxOf = (it: Item): Box => {
     const s = size(it.page);
     return { x: it.x / s.width, y: 1 - (it.y + it.h) / s.height, w: it.w / s.width, h: (it.h * 1.25) / s.height };
   };
-  let found = 0;
-  const field = <T,>(path: string, value: T | null, it: Item | null): Field<T | null> => {
-    if (value === null || value === undefined || value === "" || !it) return { value: null, quote: null, page: null } as Field<T | null>;
-    where[path] = { page: it.page, boxes: [boxOf(it)], quote: it.str };
-    found++;
-    return { value, quote: it.str, page: it.page };
-  };
   const blank = <T,>(): Field<T | null> => ({ value: null, quote: null, page: null });
-  const text = (it: Item) => it.str.trim();
+  const refuse = (path: string, reason: string, page: number) => {
+    if (!refused.some((r) => r.path === path)) refused.push({ path, page, reason });
+    delete where[path];
+  };
+  // Every value goes through here. A path set twice is refused, and the first value is taken back.
+  const taken = new Set<string>();
+  const put = (obj: object, key: string, path: string, value: unknown, it: Item) => {
+    const o = obj as Record<string, unknown>;
+    if (value === null || value === undefined || value === "") return;
+    if (taken.has(path)) { o[key] = blank(); refuse(path, "it is printed twice and the reader won't pick one", it.page); return; }
+    taken.add(path);
+    if (refused.some((r) => r.path === path)) return;
+    o[key] = { value, quote: it.str, page: it.page };
+    where[path] = { page: it.page, boxes: [boxOf(it)], quote: it.str };
+  };
+  const putAmount = (obj: object, key: string, path: string, it: Item | undefined) => {
+    if (!it) return;
+    const a = amount(text(it));
+    if (a && "bad" in a) refuse(path, a.bad, it.page);
+    else if (a) put(obj, key, path, a.v, it);
+  };
 
-  // A value under a label: the next row down whose item starts at the label's x.
+  // Labelled fields at the top: the cell under each label, bounded by the next label in its row.
   const under = (label: RegExp): Item | null => {
-    for (let i = 0; i < rows.length; i++) {
-      const head = rows[i].items.find((it) => label.test(text(it)));
+    for (let i = 0; i < rows.length - 1; i++) {
+      const heads = rows[i].items;
+      const head = heads.find((it) => label.test(text(it)));
       if (!head) continue;
-      for (let j = i + 1; j < rows.length && j <= i + 2; j++) {
-        if (rows[j].page !== rows[i].page || rows[i].y - rows[j].y > 24) break;
-        const it = rows[j].items.find((x) => Math.abs(x.x - head.x) <= 3);
-        if (it) return it;
-      }
-      return null;
+      const next = rows[i + 1];
+      if (next.page !== rows[i].page || rows[i].y - next.y > 24) return null;
+      const cells = split(next.items, heads.map((h, k) => ({ x: h.x, key: String(k) })));
+      return cells.get(String(heads.indexOf(head))) ?? null;
     }
     return null;
   };
@@ -108,238 +158,255 @@ export function readCertificate(items: Item[], sizes: PageSize[]): ReadResult {
     premiums: { autos: [], total_policy_premium: blank() },
     remarks: null,
   };
+  if (layout === "unknown") return { record: rec, where, found: 0, layout, refused };
 
-  if (layout === "fsra") {
-    const t = rows[titleRow];
-    const above = rows[titleRow - 1];
-    const ins = above && above.page === t.page && above.y - t.y < 30 ? above.items.find((it) => !/^MADE-UP/i.test(text(it))) : undefined;
-    rec.policy.insurer = field("policy.insurer", ins ? text(ins) : null, ins ?? null);
-    const pn = under(/^Policy Number$/i);
-    rec.policy.policy_number = field("policy.policy_number", pn ? text(pn) : null, pn);
-    const eff = under(/^Policy Effective Date/i);
-    rec.policy.effective_date = field("policy.effective_date", eff ? ymd(text(eff)) : null, eff);
-    const exp = under(/^Policy Expiry Date/i);
-    rec.policy.expiry_date = field("policy.expiry_date", exp ? ymd(text(exp)) : null, exp);
-    const dp = under(/^Date Prepared$/i);
-    rec.policy.date_prepared = field("policy.date_prepared", dp ? ymd(text(dp)) : null, dp);
-    const br = under(/^Broker\/Agent$/i);
-    rec.policy.broker = field("policy.broker", br ? text(br) : null, br);
-    const ni = under(/^Named Insured and Primary Address$/i);
-    if (ni) {
-      const [name, ...rest] = text(ni).split(",");
-      rec.named_insured.name = field("named_insured.name", name.trim() || null, ni);
-      rec.named_insured.address = field("named_insured.address", rest.join(",").trim() || null, ni);
+  const t = rows[titleRow];
+  const above = rows[titleRow - 1];
+  const ins = above && above.page === t.page && above.y - t.y < 30 ? above.items.filter((it) => !/^MADE-UP/i.test(text(it))) : [];
+  if (ins.length) put(rec.policy, "insurer", "policy.insurer", merge(ins).str, merge(ins));
+  const top: [RegExp, keyof CertRecord["policy"], boolean][] = [
+    [/^Policy Number$/i, "policy_number", false], [/^Policy Effective Date/i, "effective_date", true],
+    [/^Policy Expiry Date/i, "expiry_date", true], [/^Date Prepared$/i, "date_prepared", true], [/^Broker\/Agent$/i, "broker", false],
+  ];
+  for (const [re, key, isDate] of top) {
+    const it = under(re);
+    if (!it) continue;
+    const v = isDate ? ymd(text(it)) : text(it);
+    if (isDate && !v) refuse(`policy.${key}`, `"${text(it)}" is not a date it can read`, it.page);
+    else put(rec.policy, key, `policy.${key}`, v, it);
+  }
+  const ni = under(/^Named Insured and Primary Address$/i);
+  if (ni) {
+    const [name, ...rest] = text(ni).split(",");
+    put(rec.named_insured, "name", "named_insured.name", name.trim(), ni);
+    put(rec.named_insured, "address", "named_insured.address", rest.join(",").trim(), ni);
+  }
+
+  // Automobile columns: each header names its automobile ("Automobile 2", "Auto 2:"), so a value goes
+  // to the automobile its header prints, never to a position in a list. A page with no header of its
+  // own keeps the last one (coverages run onto page 2).
+  let cols: Col[] = [];
+  let section = "";
+  const liability: Record<string, number | null> = {};
+  const seenRows = new Set<string>();
+  let tableCols: Col[] = [];
+  const remarks: Item[] = [];
+  const autoIdx = (n: number): number => {
+    let i = rec.autos.findIndex((a) => a.auto === n);
+    if (i < 0) {
+      rec.autos.push({ auto: n, model_year: blank(), make: blank(), model_body: blank(), vin: blank(), purchase_price: blank(),
+        annual_km: blank(), commute_km: blank(), lienholder: blank() } as Auto);
+      rec.autos.sort((a, b) => a.auto - b.auto);
+      i = rec.autos.findIndex((a) => a.auto === n);
     }
-
-    // Auto columns start where the "Automobile N" or "Auto N:" headers start; a page without its own
-    // header keeps the last one seen (coverages run onto page 2).
-    let cols: number[] = [];
-    let section = "";
-    let lastLimit: Record<number, { v: number; it: Item }> = {};
-    const kmRows: Item[][] = [];
-    const driverHead: { key: (typeof DRIVER_COLS)[number]; x: number }[] = [];
-    const formHead: Record<string, number> = {};
-    const remarks: Item[] = [];
-    const autoOf = (it: Item) => {
-      let n = 0;
-      cols.forEach((x, i) => { if (it.x >= x - 2) n = i + 1; });
-      return n;
-    };
-    const ensureAuto = (n: number): Auto => {
-      let a = rec.autos.find((x) => x.auto === n);
-      if (!a) {
-        a = { auto: n, model_year: blank(), make: blank(), model_body: blank(), vin: blank(), purchase_price: blank(), annual_km: blank(),
-          commute_km: blank(), lienholder: blank() } as Auto;
-        rec.autos.push(a);
-        rec.autos.sort((x, y) => x.auto - y.auto);
+    return i;
+  };
+  // A row's cells by automobile number, and its label (the items left of every column).
+  const autoCells = (row: Row): { label: string; cells: [number, Item][] } => {
+    const parts = split(row.items, cols);
+    const left = parts.get("");
+    let label = left ? text(left) : "";
+    const cells: [number, Item][] = [...parts].filter(([k]) => k).map(([k, v]) => [Number(k), v]);
+    // A long label can swallow the first column's value ("Direct Compensation - Property Damage Deductible $0 Premium $233").
+    // The spill belongs to Automobile 1, and only if that column's header was read.
+    const spill = label.match(/^(.*?)\s+((?:Deductible|Premium|Not purchased|As stated|\[|\$).*)$/);
+    if (spill && left && cols.length && !/^Optional &|^Uninsured Automobile,|^Supplementary|^Liability\b(?! Limit)/i.test(label)) {
+      label = spill[1];
+      if (cols.some((c) => c.key === "1") && !cells.some(([n]) => n === 1)) cells.unshift([1, { ...left, str: spill[2] }]);
+    }
+    return { label, cells };
+  };
+  const coverageRow = (row: Row, i: number) => {
+    const { label, cells } = autoCells(row);
+    if (/^Liability Limit/i.test(label)) {
+      for (const [n, it] of cells) {
+        const a = amount(text(it));
+        const key = `limit:${n}`;
+        if (seenRows.has(key) || !a || "bad" in a) { liability[n] = null; refuse(`coverages[auto=${n},line=bodily_injury].limit`, a && "bad" in a ? a.bad : "the liability limit is printed twice", it.page); }
+        else liability[n] = a.v;
+        seenRows.add(key);
       }
-      return a;
-    };
-    const ai = (n: number) => rec.autos.findIndex((a) => a.auto === n);
-
-    for (const row of rows.slice(titleRow + 1)) {
-      const first = row.items[0];
-      const head = text(first);
-      if (/^MADE-UP|^Made-up sample/i.test(head)) continue;
-      const colHeads = row.items.filter((it) => /^(Automobile|Auto) \d\b/.test(text(it)));
-      if (colHeads.length && colHeads.length === row.items.length - (row.items[0] === colHeads[0] ? 0 : 1)) {
-        cols = colHeads.map((it) => it.x);
+      return;
+    }
+    const line = LINES.find(([re]) => re.test(label))?.[1];
+    if (!line) return;
+    // The label can carry the bought limit on its second line: "Attendant Care ($130,000/$1,000,000)",
+    // the same reading as pipeline/source.py.
+    const nextRow = rows[i + 1];
+    const labelMore = nextRow && nextRow.page === row.page && row.y - nextRow.y < 12 && split(nextRow.items, cols).size === 1
+      ? text(merge(nextRow.items)) : "";
+    const inLabel = `${label} ${labelMore}`.match(/\((\$[\d,]+)\/\$[\d,]+\)/);
+    for (const [n, it] of cells) {
+      const base = `coverages[auto=${n},line=${line}]`;
+      const c = text(it);
+      const hit = CELLS.map(([re, build]) => { const m = c.match(re); return m ? build(m) : null; }).find(Boolean);
+      if (!hit) { refuse(base, `the cell reads "${c}", wording the reader doesn't know`, it.page); continue; }
+      if (hit.state === "available" || (hit.state === "not" && line !== "dcpd")) continue;
+      if (seenRows.has(base)) {
+        rec.coverages = rec.coverages.filter((r) => !(r.auto === n && r.line === line));
+        refuse(base, "this coverage is printed twice and the reader won't pick one", it.page);
         continue;
       }
-      if (/^Described Automobiles$/i.test(head)) { section = "autos"; continue; }
-      if (/^Insurance Coverages$/i.test(head)) { section = "coverages"; continue; }
-      if (/^Policy Change Forms/i.test(head)) { section = "forms"; continue; }
-      if (/^Rating Information$/i.test(head)) { section = "drivers"; continue; }
-      if (/^Chargeable Claims/i.test(head)) { section = "claims"; continue; }
-      if (/^Auto$/i.test(head) && row.items.some((it) => /^Kilometres Driven/i.test(text(it)))) { section = "km"; continue; }
-      if (/^Remarks$/i.test(head)) { section = "remarks"; continue; }
-      if (/^This Certificate is proof|^You only have a particular coverage/i.test(head)) { section = "end"; continue; }
-
-      if (section === "autos") {
-        const vals = row.items.slice(1);
-        for (const it of vals) {
-          const n = autoOf(it);
-          if (!n) continue;
-          const a = ensureAuto(n);
-          const i = ai(n);
-          const s = text(it);
-          if (/^Model Year and Make/i.test(head)) {
-            const m = s.match(/^(\d{4})\s+(.+)$/);
-            if (m) { a.model_year = field(`autos[${i}].model_year`, Number(m[1]), it); a.make = field(`autos[${i}].make`, m[2], it); }
-          } else if (/^Model and Body Type/i.test(head)) a.model_body = field(`autos[${i}].model_body`, s, it);
-          else if (/^Serial No/i.test(head)) a.vin = field(`autos[${i}].vin`, s.replace(/\s+/g, "").toUpperCase(), it);
-          else if (/^Purchase Price/i.test(head)) a.purchase_price = field(`autos[${i}].purchase_price`, money(s), it);
-        }
-      } else if (section === "coverages") {
-        // The left label can swallow the first column's value ("Direct Compensation - Property Damage Deductible $0 Premium $233").
-        let label = head;
-        const cells: Item[] = row.items.slice(1);
-        const merged = head.match(/^(.*?)\s+((?:Deductible|Premium|Not purchased|As stated|\[|\$).*)$/);
-        if (merged && cols.length && !/^Optional &|^Uninsured Automobile,|^Supplementary/i.test(head)) {
-          label = merged[1];
-          cells.unshift({ ...first, x: cols[0], str: merged[2] });
-        }
-        if (/^Liability Limit/i.test(label)) {
-          for (const it of cells) { const v = money(text(it)); const n = autoOf(it); if (v !== null && n) lastLimit[n] = { v, it }; }
-          continue;
-        }
-        const line = LINES.find(([re]) => re.test(label))?.[1];
-        if (!line) continue;
-        for (const it of cells) {
-          const n = autoOf(it);
-          if (!n) continue;
-          const s = text(it);
-          if (/^\[\s\]$/.test(s)) continue;
-          const base = `coverages[auto=${n},line=${line}]`;
-          if (/Not purchased|declined|opted out/i.test(s)) {
-            if (line === "dcpd") rec.coverages.push({ auto: n, line, selected: false, limit: null, deductible: null, premium: null, quote: s, page: it.page });
-            if (line === "dcpd") { where[base] = { page: it.page, boxes: [boxOf(it)], quote: s }; found++; }
-            continue;
-          }
-          const ded = s.match(/Deductible\s+\$([\d,]+)/i);
-          const prem = s.match(/Premium\s+\$([\d,]+)/i);
-          const all = dollars(s);
-          let limit: number | null = null;
-          let deductible = ded ? Number(ded[1].replace(/,/g, "")) : null;
-          let premium = prem ? Number(prem[1].replace(/,/g, "")) : null;
-          if (!ded && !prem) {
-            if (/^\[X\]/i.test(s) || /As stated/i.test(s) || all.length) {
-              premium = all.length ? all[all.length - 1] : null;
-              if (all.length > 1) limit = all[0];
-            }
-          }
-          if (line === "bodily_injury" || line === "property_damage") limit = lastLimit[n]?.v ?? null;
-          if (line === "increased_mrac" && /^\[X\]/i.test(s) && limit === null) limit = 130000;
-          if (!PHYSICAL.has(line)) deductible = null;
-          const row: CoverageRow = { auto: n, line, selected: true, limit, deductible, premium, quote: s, page: it.page };
-          rec.coverages.push(row);
-          where[base] = { page: it.page, boxes: [boxOf(it)], quote: s };
-          found++;
-        }
-      } else if (section === "forms") {
-        if (/^Auto$/i.test(head) && row.items.some((it) => /^Form$/i.test(text(it)))) {
-          for (const it of row.items) formHead[text(it).toLowerCase()] = it.x;
-          continue;
-        }
-        if (/^Premium$/i.test(head) || /^None$/i.test(head)) continue;
-        if (/^Total Premium for each/i.test(head)) {
-          for (const it of row.items.slice(1)) {
-            const n = autoOf(it); const v = money(text(it));
-            if (n && v !== null) {
-              const i = rec.premiums.autos.length;
-              rec.premiums.autos.push({ auto: n, total: field(`premiums.autos[${i}].total`, v, it) });
-            }
-          }
-          continue;
-        }
-        if (/^Total Policy Premium/i.test(head)) {
-          const it = row.items[1];
-          rec.premiums.total_policy_premium = field("premiums.total_policy_premium", it ? money(text(it)) : null, it ?? null);
-          continue;
-        }
-        const col = (name: string) => row.items.find((it) => formHead[name] !== undefined && Math.abs(it.x - formHead[name]) <= 3);
-        const auto = Number(text(first));
-        const form = col("form");
-        if (!Number.isInteger(auto) || !form) continue;
-        const lim = col("limit");
-        const pr = col("premium");
-        const e: EndorsementRow = { auto, form: text(form), title: col("name") ? text(col("name")!) : "", limit: lim ? money(text(lim)) : null,
-          premium: pr ? money(text(pr)) : null, quote: row.items.map(text).join(" "), page: row.page };
-        rec.endorsements.push(e);
-        where[`endorsements[auto=${auto},form=${e.form}]`] = { page: row.page, boxes: row.items.map(boxOf), quote: e.quote };
-        found++;
-      } else if (section === "drivers") {
-        if (/^No\.$/i.test(head)) {
-          driverHead.length = 0;
-          // A header item can hold two labels ("Years Lic. Principal"); each label starts where its characters do.
-          for (const it of row.items) {
-            const s = text(it);
-            for (const [label, key] of Object.entries(DRIVER_HEAD)) {
-              const at = s.indexOf(label);
-              if (at >= 0 && (at === 0 || s[at - 1] === " ")) driverHead.push({ key, x: it.x + (it.w * at) / s.length });
-            }
-          }
-          continue;
-        }
-        if (!driverHead.length || !/^\d+$/.test(head)) continue;
-        // Cells start where their column's label starts. Each value goes to the nearest column start, and a
-        // value more than a few points from every start is left out, so an empty column stays empty.
-        const cells: Partial<Record<(typeof DRIVER_COLS)[number], Item>> = {};
-        for (const it of row.items) {
-          const near = driverHead.reduce((b, h) => (Math.abs(h.x - it.x) < Math.abs(b.x - it.x) ? h : b));
-          if (Math.abs(near.x - it.x) <= 6 && !cells[near.key]) cells[near.key] = it;
-        }
-        const i = rec.drivers.length;
-        const p = (k: string) => `drivers[${i}].${k}`;
-        const num = (k: (typeof DRIVER_COLS)[number]) => { const it = cells[k]; return it && /^\d+$/.test(text(it)) ? Number(text(it)) : null; };
-        const str = (k: (typeof DRIVER_COLS)[number]) => (cells[k] ? text(cells[k]!) : "");
-        const roleField = (k: "principal" | "secondary" | "occasional" | "excluded"): Field =>
-          cells[k] ? field(p(k), str(k), cells[k]!) as Field : { value: "", quote: null, page: row.page };
-        const convField = (k: "conv_serious" | "conv_major" | "conv_minor") =>
-          cells[k] ? field(p(k), num(k), cells[k]!) : blank<number>();
-        const d: Driver = {
-          driver: Number(head),
-          name: cells.name ? field(p("name"), str("name"), cells.name) as Field : blank(),
-          age: cells.age ? field(p("age"), num("age"), cells.age) : blank(),
-          marital_status: cells.marital_status ? field(p("marital_status"), str("marital_status"), cells.marital_status) as Field : blank(),
-          years_licensed: cells.years_licensed ? field(p("years_licensed"), num("years_licensed"), cells.years_licensed) : blank(),
-          principal: roleField("principal"), secondary: roleField("secondary"), occasional: roleField("occasional"), excluded: roleField("excluded"),
-          conv_serious: convField("conv_serious"), conv_major: convField("conv_major"), conv_minor: convField("conv_minor"),
-        };
-        rec.drivers.push(d);
-      } else if (section === "claims") {
-        if (/^None$/i.test(head)) continue;
-        const date = row.items.find((it) => ymd(text(it)));
-        const auto = Number(head);
-        if (!date || !Number.isInteger(auto)) continue;
-        const cov = row.items.filter((it) => it !== first && it !== date).map(text).join(" ");
-        const d = ymd(text(date))!;
-        rec.claims.push({ auto, date: d, coverages: cov, quote: row.items.map(text).join(" "), page: row.page });
-        where[`claims[auto=${auto},date=${d}]`] = { page: row.page, boxes: row.items.map(boxOf), quote: row.items.map(text).join(" ") };
-        found++;
-      } else if (section === "km") {
-        if (/^\d+$/.test(head)) kmRows.push(row.items);
-      } else if (section === "remarks") {
-        if (!/^None$/i.test(head)) remarks.push(...row.items);
+      seenRows.add(base);
+      const row: CoverageRow = { auto: n, line, selected: hit.state === "bought", limit: null, deductible: null, premium: null, quote: c, page: it.page };
+      let bad: string | null = null;
+      for (const k of ["limit", "deductible", "premium"] as const) {
+        const a = amount(hit[k]);
+        if (a && "bad" in a) bad = a.bad;
+        else if (a) row[k] = a.v;
       }
+      if (bad) { refuse(base, bad, it.page); continue; }
+      if (hit.state === "bought" && (line === "bodily_injury" || line === "property_damage")) row.limit = liability[n] ?? null;
+      if (hit.state === "bought" && row.limit === null && inLabel && line === "increased_mrac") row.limit = Number(inLabel[1].slice(1).replace(/,/g, ""));
+      if (!PHYSICAL.has(line)) row.deductible = null;
+      rec.coverages.push(row);
+      where[base] = { page: it.page, boxes: [boxOf(it)], quote: c };
     }
-    for (const r of kmRows) {
-      const n = Number(text(r[0]));
-      const i = ai(n);
-      if (i < 0) continue;
-      const a = rec.autos[i];
-      const km = r.filter((it) => /^[\d,]+ km$/.test(text(it)));
-      if (km[0]) a.annual_km = field(`autos[${i}].annual_km`, Number(text(km[0]).replace(/[^\d]/g, "")), km[0]);
-      if (km[1]) a.commute_km = field(`autos[${i}].commute_km`, Number(text(km[1]).replace(/[^\d]/g, "")), km[1]);
-      const lien = r.slice(1).filter((it) => !km.includes(it)).map(text).join(" ");
-      if (lien && !/^None$/i.test(lien)) a.lienholder = field(`autos[${i}].lienholder`, lien, r[r.length - 1]);
+  };
+
+  for (let i = titleRow + 1; i < rows.length; i++) {
+    const row = rows[i];
+    const all = row.items.map(text).join(" ");
+    if (/^MADE-UP|^Made-up sample/i.test(all)) continue;
+    const heads = row.items.map((it) => [it, text(it).match(/^(?:Automobile|Auto)\s+(\d+)\b/)] as const).filter(([, m]) => m);
+    if (heads.length && heads.length >= row.items.length - 1) {
+      cols = heads.map(([it, m]) => ({ x: it.x, key: m![1] }));
+      continue;
     }
-    if (remarks.length) {
-      const s = remarks.map(text).join(" ");
-      rec.remarks = { value: s, quote: s, page: remarks[0].page };
-      where.remarks = { page: remarks[0].page, boxes: remarks.map(boxOf), quote: s };
-      found++;
+    if (/^Described Automobiles$/i.test(all)) { section = "autos"; continue; }
+    if (/^Insurance Coverages$/i.test(all)) { section = "coverages"; continue; }
+    if (/^Policy Change Forms/i.test(all)) { section = "forms"; tableCols = []; continue; }
+    if (/^Rating Information$/i.test(all)) { section = "drivers"; tableCols = []; continue; }
+    if (/^Chargeable Claims/i.test(all)) { section = "claims"; tableCols = row.items.map((it, k) => ({ x: it.x, key: ["auto", "date", "coverages"][k] ?? `x${k}` })); continue; }
+    if (/^Auto Kilometres Driven/i.test(all)) { section = "km"; tableCols = row.items.map((it, k) => ({ x: it.x, key: ["auto", "annual", "commute", "lien"][k] ?? `x${k}` })); continue; }
+    if (/^Remarks$/i.test(all)) { section = "remarks"; continue; }
+    if (/^This Certificate is proof|^You only have a particular coverage/i.test(all)) { section = "end"; continue; }
+
+    if (section === "autos") {
+      const { label, cells } = autoCells(row);
+      for (const [n, it] of cells) {
+        const a = rec.autos[autoIdx(n)];
+        const p = `autos[${autoIdx(n)}]`;
+        const s = text(it);
+        if (/^Model Year and Make/i.test(label)) {
+          const m = s.match(/^(\d{4})\s+(.+)$/);
+          if (!m) { refuse(`${p}.model_year`, `"${s}" is not a year and make`, it.page); continue; }
+          put(a, "model_year", `${p}.model_year`, Number(m[1]), it);
+          put(a, "make", `${p}.make`, m[2], it);
+        } else if (/^Model and Body Type/i.test(label)) put(a, "model_body", `${p}.model_body`, s, it);
+        else if (/^Serial No/i.test(label)) put(a, "vin", `${p}.vin`, s.replace(/\s+/g, "").toUpperCase(), it);
+        else if (/^Purchase Price/i.test(label)) putAmount(a, "purchase_price", `${p}.purchase_price`, it);
+      }
+    } else if (section === "coverages") {
+      coverageRow(row, i);
+    } else if (section === "forms") {
+      if (/^Auto Form Name/i.test(all)) { tableCols = row.items.map((it) => ({ x: it.x, key: text(it).toLowerCase() })); continue; }
+      if (/^Total Premium for each/i.test(all)) {
+        for (const [n, it] of autoCells(row).cells) {
+          const p = `premiums.autos[${rec.premiums.autos.length}].total`;
+          const tot = { auto: n, total: blank<number>() };
+          if (rec.premiums.autos.some((x) => x.auto === n)) { refuse(`premiums.autos[auto=${n}]`, "the total is printed twice", it.page); continue; }
+          rec.premiums.autos.push(tot);
+          putAmount(tot, "total", p, it);
+        }
+        continue;
+      }
+      if (/^Total Policy Premium/i.test(all)) {
+        const rest = row.items.filter((it) => !/^Total Policy Premium/i.test(text(it)));
+        if (rest.length) putAmount(rec.premiums, "total_policy_premium", "premiums.total_policy_premium", merge(rest));
+        continue;
+      }
+      if (!tableCols.length || /^Premium\b/i.test(all) || /^None$/i.test(all)) continue;
+      const c = split(row.items, tableCols);
+      const auto = Number(c.get("auto") ? text(c.get("auto")!) : NaN);
+      const form = c.get("form");
+      if (!Number.isInteger(auto) || !form) continue;
+      const path = `endorsements[auto=${auto},form=${text(form)}]`;
+      if (rec.endorsements.some((e) => e.auto === auto && e.form === text(form))) {
+        rec.endorsements = rec.endorsements.filter((e) => !(e.auto === auto && e.form === text(form)));
+        refuse(path, "this form is printed twice", row.page);
+        continue;
+      }
+      const lim = c.get("limit") ? amount(text(c.get("limit")!)) : null;
+      const pr = c.get("premium") ? amount(text(c.get("premium")!)) : null;
+      const bad = [lim, pr].find((x) => x && "bad" in x) as { bad: string } | undefined;
+      if (bad) { refuse(path, bad.bad, row.page); continue; }
+      const quote = row.items.map(text).join(" ");
+      rec.endorsements.push({ auto, form: text(form), title: c.get("name") ? text(c.get("name")!) : "",
+        limit: lim ? (lim as { v: number }).v : null, premium: pr ? (pr as { v: number }).v : null, quote, page: row.page });
+      where[path] = { page: row.page, boxes: row.items.map(boxOf), quote };
+    } else if (section === "drivers") {
+      if (/^No\.\s/.test(all)) {
+        // A header item can hold two labels ("Years Lic. Principal"); each label starts where its characters do.
+        tableCols = [];
+        for (const it of row.items) {
+          const s = text(it);
+          for (const [label, key] of Object.entries(DRIVER_HEAD)) {
+            const at = s.indexOf(label);
+            if (at >= 0 && (at === 0 || s[at - 1] === " ")) tableCols.push({ x: it.x + (it.w * at) / s.length, key });
+          }
+        }
+        continue;
+      }
+      if (!tableCols.length) continue;
+      // Header starts are estimated from character widths, so these cells get more slack.
+      const c = split(row.items, tableCols, 8);
+      const no = c.get("no");
+      if (!no || !/^\d+$/.test(text(no))) continue;
+      const n = Number(text(no));
+      if (rec.drivers.some((d) => d.driver === n)) {
+        rec.drivers = rec.drivers.filter((d) => d.driver !== n);
+        refuse(`drivers[driver=${n}]`, "this driver is printed twice", row.page);
+        continue;
+      }
+      const i2 = rec.drivers.length;
+      const d = { driver: n, name: blank(), age: blank(), marital_status: blank(), years_licensed: blank(),
+        principal: { value: "", quote: null, page: row.page }, secondary: { value: "", quote: null, page: row.page },
+        occasional: { value: "", quote: null, page: row.page }, excluded: { value: "", quote: null, page: row.page },
+        conv_serious: blank(), conv_major: blank(), conv_minor: blank() } as unknown as Driver;
+      for (const [key, it] of c) {
+        if (!key || key === "no") continue;
+        const s = text(it);
+        const p = `drivers[${i2}].${key}`;
+        const numeric = ["age", "years_licensed", "conv_serious", "conv_major", "conv_minor"].includes(key);
+        if (numeric && !/^\d+$/.test(s)) { refuse(p, `"${s}" is not a number`, it.page); continue; }
+        if (["principal", "secondary", "occasional", "excluded"].includes(key) && !/^\d+(,\s*\d+)*$/.test(s)) { refuse(p, `"${s}" is not an automobile number`, it.page); continue; }
+        put(d, key, p, numeric ? Number(s) : s, it);
+      }
+      rec.drivers.push(d);
+    } else if (section === "claims") {
+      if (/^None$/i.test(all)) continue;
+      const c = split(row.items, tableCols);
+      const auto = c.get("auto") ? Number(text(c.get("auto")!)) : NaN;
+      const date = c.get("date") ? ymd(text(c.get("date")!)) : null;
+      const cov = c.get("coverages") ? text(c.get("coverages")!) : "";
+      const quote = row.items.map(text).join(" ");
+      if (!Number.isInteger(auto) || !date || !cov) { refuse(`claims[row=${rec.claims.length + 1}]`, `the claim row reads "${quote}"`, row.page); continue; }
+      rec.claims.push({ auto, date, coverages: cov, quote, page: row.page });
+      where[`claims[auto=${auto},date=${date}]`] = { page: row.page, boxes: row.items.map(boxOf), quote };
+    } else if (section === "km") {
+      const c = split(row.items, tableCols);
+      const n = c.get("auto") ? Number(text(c.get("auto")!)) : NaN;
+      if (!Number.isInteger(n)) continue;
+      const k = autoIdx(n);
+      const a = rec.autos[k];
+      for (const [key, field] of [["annual", "annual_km"], ["commute", "commute_km"]] as const) {
+        const it = c.get(key);
+        if (!it) continue;
+        const m = text(it).match(/^([\d,]+) km$/);
+        if (m) put(a, field, `autos[${k}].${field}`, Number(m[1].replace(/,/g, "")), it);
+        else refuse(`autos[${k}].${field}`, `"${text(it)}" is not a distance`, it.page);
+      }
+      const lien = c.get("lien");
+      if (lien && !/^None$/i.test(text(lien))) put(a, "lienholder", `autos[${k}].lienholder`, text(lien), lien);
+    } else if (section === "remarks") {
+      if (!/^None$/i.test(all)) remarks.push(...row.items);
     }
   }
-  return { record: rec, where, found, layout };
+  if (remarks.length) {
+    const s = remarks.map(text).join(" ");
+    rec.remarks = { value: s, quote: s, page: remarks[0].page };
+    where.remarks = { page: remarks[0].page, boxes: remarks.map(boxOf), quote: s };
+  }
+  return { record: rec, where, found: Object.keys(where).length, layout, refused };
 }

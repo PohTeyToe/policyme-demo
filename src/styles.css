@@ -117,7 +117,8 @@ code { font: 0.86em var(--mono); background: var(--paper-2); padding: 0.05em 0.3
   display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
   padding: 1px 6px; border-radius: 3px; background: var(--paper-3); color: var(--ink-2); margin-right: 4px;
 }
-.pv-tools { display: flex; gap: 10px; align-items: center; }
+.pv-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; min-width: 0; }
+.pv-tools .seg { flex-wrap: wrap; }
 .text-link { font-size: 13.5px; white-space: nowrap; }
 .pv-sheet {
   position: relative; border: 1px solid var(--line-strong); border-radius: 3px; overflow: hidden; background: var(--sheet);
@@ -346,7 +347,7 @@ code { font: 0.86em var(--mono); background: var(--paper-2); padding: 0.05em 0.3
 /* Phone */
 @media (max-width: 760px) {
   body { font-size: 15px; }
-  .topbar { padding: 8px 14px; gap: 6px; }
+  .topbar { padding: 8px 14px; gap: 6px; position: static; }
   .panel, .frow-pick { scroll-margin-top: 90px; }
   .nav { width: 100%; }
   .nav-link { flex: 1; padding: 7px 6px; font-size: 14px; }
@@ -397,6 +398,10 @@ code { font: 0.86em var(--mono); background: var(--paper-2); padding: 0.05em 0.3
 .btn-fix { padding: 3px 9px; font-size: 12.5px; margin-left: 4px; }
 
 /* PolicyMe's list */
+.tally { display: flex; gap: 12px; align-items: center; padding: 10px 12px; margin-bottom: 12px; border-radius: var(--r);
+  background: var(--pine-wash); }
+.tally strong { font-size: 26px; font-weight: 800; color: var(--pine-ink); white-space: nowrap; letter-spacing: -0.02em; }
+.tally span { font-size: 13px; color: var(--ink-2); }
 .quote-src { font-size: 13px; color: var(--ink-2); margin-bottom: 10px; }
 .quote-src a { font-weight: 600; }
 .qgroup { margin-bottom: 18px; }
@@ -408,6 +413,7 @@ code { font: 0.86em var(--mono); background: var(--paper-2); padding: 0.05em 0.3
 .qgroup.is-extra h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); }
 .qcovers { margin: 0 0 6px 30px; }
 .chip-on { color: var(--pine-ink); background: var(--pine-wash); }
+.chip-part { color: var(--amber); background: var(--amber-wash); }
 .chip-off { color: var(--brick); background: var(--brick-wash); }
 .chip-unverified { color: var(--ink-2); background: var(--paper-2); }
 .lic-wrap { margin: 4px 0 8px 30px; }

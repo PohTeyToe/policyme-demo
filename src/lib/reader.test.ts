@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { pdfItems } from "./pdftext";
-import { readCertificate } from "./reader";
+import { readCertificate, type Item } from "./reader";
 import { getValue } from "./paths";
 
 const key = JSON.parse(readFileSync("data/answer_key.json", "utf-8"));
@@ -95,5 +95,91 @@ describe("reader on the nine made-up PDFs", () => {
       expect(w, path).toBeTruthy();
       for (const b of w.boxes) for (const v of [b.x, b.y, b.w, b.h]) { expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThanOrEqual(1); }
     }
+  });
+});
+
+// Broken copies of the made-up PDFs: the reader must refuse what it can't read for certain, never guess.
+describe("reader on broken copies: it refuses rather than guesses", () => {
+  async function itemsOf(id: string) {
+    const data = new Uint8Array(readFileSync(`public/certs/${id}.pdf`));
+    const doc = await getDocument({ data, verbosity: 0 }).promise;
+    return pdfItems(doc as never);
+  }
+  const at = (items: Item[], re: RegExp) => {
+    const i = items.findIndex((it) => re.test(it.str.trim()));
+    expect(i, String(re)).toBeGreaterThanOrEqual(0);
+    return i;
+  };
+  const comp = (r: ReturnType<typeof readCertificate>) => r.record.coverages.filter((c) => c.auto === 1 && c.line === "comprehensive");
+
+  it("an amount with cents is refused, not rounded", async () => {
+    const { items, sizes } = await itemsOf("C01");
+    const i = at(items, /^Deductible \$500 Premium \$176$/);
+    items[i] = { ...items[i], str: "Deductible $500.50 Premium $176" };
+    const r = readCertificate(items, sizes);
+    expect(comp(r)).toEqual([]);
+    expect(r.refused.find((x) => x.path === "coverages[auto=1,line=comprehensive]")?.reason).toMatch(/cents/);
+  });
+
+  it("a cell split into several text pieces reads as one cell", async () => {
+    const { items, sizes } = await itemsOf("C01");
+    const i = at(items, /^Deductible \$500 Premium \$176$/);
+    const it = items[i];
+    const parts = ["Deductible", "$500", "Premium", "$176"].map((str, k) => ({ ...it, x: it.x + k * 30, w: 28, str }));
+    items.splice(i, 1, ...parts);
+    const r = readCertificate(items, sizes);
+    expect(comp(r).map((c) => [c.deductible, c.premium])).toEqual([[500, 176]]);
+  });
+
+  it("cell wording it doesn't know is refused", async () => {
+    const { items, sizes } = await itemsOf("C01");
+    const i = at(items, /^Deductible \$500 Premium \$176$/);
+    items[i] = { ...items[i], str: "Deductible $500 Premium $176 (waived)" };
+    const r = readCertificate(items, sizes);
+    expect(comp(r)).toEqual([]);
+    expect(r.refused.map((x) => x.path)).toContain("coverages[auto=1,line=comprehensive]");
+  });
+
+  it("a blank annual distance stays blank; the commute stays in its own column", async () => {
+    const { items, sizes } = await itemsOf("C01");
+    items.splice(at(items, /^14,000 km$/), 1);
+    const a = readCertificate(items, sizes).record.autos[0];
+    expect([a.annual_km.value, a.commute_km.value]).toEqual([null, 18]);
+  });
+
+  it("a value printed twice is refused, not overwritten", async () => {
+    const { items, sizes } = await itemsOf("C01");
+    const vin = items[at(items, /^Serial No\.\/V\.I\.N\.$/)];
+    const val = items.find((it) => it.page === vin.page && Math.abs(it.y - vin.y) < 1.6 && it !== vin)!;
+    items.push({ ...vin, y: vin.y - 7 }, { ...val, y: val.y - 7, str: "1HGCM82633A004352" });
+    const r = readCertificate(items, sizes);
+    expect(r.record.autos[0].vin.value).toBeNull();
+    expect(r.refused.map((x) => x.path)).toContain("autos[0].vin");
+  });
+
+  it("values go to the automobile their header names; with Automobile 1's header gone, Automobile 2 stays 2", async () => {
+    const { items, sizes } = await itemsOf("C02");
+    const kept = items.filter((it) => !/^(Automobile 1|Auto 1:.*)$/.test(it.str.trim()));
+    const r = readCertificate(kept, sizes);
+    // Auto 1 is still named by the kilometres table, so it exists, with nothing from the columns.
+    expect(r.record.autos.map((a) => [a.auto, a.make.value, a.vin.value])).toEqual([[1, null, null], [2, "Mazda", "3MZBN1U75JM219443"]]);
+    expect(r.record.coverages.every((c) => c.auto === 2)).toBe(true);
+  });
+
+  it("the bought attendant care limit comes from the label, as the pipeline reads it", async () => {
+    const { items, sizes } = await itemsOf("C04");
+    const i = at(items, /^Attendant Care \(\$130,000\/\$1,000,000\)$/);
+    expect(readCertificate(items, sizes).record.coverages.find((c) => c.line === "increased_mrac")?.limit).toBe(130000);
+    items[i] = { ...items[i], str: "Attendant Care ($65,000/$1,000,000)" };
+    expect(readCertificate(items, sizes).record.coverages.find((c) => c.line === "increased_mrac")?.limit).toBe(65000);
+  });
+
+  it("a PDF longer than six pages is refused, not cut short", async () => {
+    const page = { getViewport: () => ({ width: 612, height: 792 }), getTextContent: async () => ({ items: [] }) };
+    await expect(pdfItems({ numPages: 7, getPage: async () => page })).rejects.toThrow(/7 pages/);
+  });
+
+  it("the nine made-up PDFs read with nothing refused", async () => {
+    for (const id of CASES) expect((await read(id)).refused, id).toEqual([]);
   });
 });

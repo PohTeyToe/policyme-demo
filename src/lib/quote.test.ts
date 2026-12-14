@@ -32,10 +32,11 @@ describe("PolicyMe's quote list", () => {
   it("ties each item the certificate carries to FSRA data elements that exist, and the headline counts them", () => {
     const ids = new Set((elements as { element: string }[]).map((e) => e.element));
     for (const a of POLICYME.asks) {
-      expect(a.on_certificate).toBe(a.elements.length > 0);
+      expect(a.on_certificate === "none").toBe(a.elements.length === 0);
       for (const e of a.elements) expect(ids.has(e), `${a.id} element ${e}`).toBe(true);
     }
     expect([ON_CERT, ASKS]).toEqual([5, 6]);
+    expect(POLICYME.asks.map((a) => a.on_certificate)).toEqual(["part", "none", "full", "part", "part", "full"]);
   });
 
   it("puts every finding on a row, on every certificate and run", () => {

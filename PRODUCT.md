@@ -5,7 +5,7 @@ driver's certificate fill PolicyMe's own quote list, sees a planted problem get 
 value or drop their own PDF and watch the checks run again.
 
 The finding on top: PolicyMe's car-quote page lists six things a quote needs. The certificate the customer
-already holds carries five of them. Only licence numbers are missing.
+already holds starts five of them, two in full and three in part. Only licence numbers are never on it.
 
 Wow moments, in order:
 1. On load, a recorded Claude read plays row by row into PolicyMe's six items, each value boxed on the page, and C04's VIN check digit fails as it plays.

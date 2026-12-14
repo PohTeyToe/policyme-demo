@@ -5,12 +5,15 @@ import { askList, isPreReform, money, oafSections, rowPaths, sameCoverageSpec, t
 import { getValue, kindOf, parseInput } from "../lib/paths";
 import type { FieldState, Finding, Where } from "../lib/types";
 import { whereFor } from "../lib/where";
-import { POLICYME } from "../lib/quote";
+import { CHIP, IN_FULL, POLICYME } from "../lib/quote";
 import { OWN } from "../route";
 import { actions, DONE, navigate, selectChecked, selectPlayRows, selectQuote, type Tab } from "../store";
 import { STATUS_LABEL } from "./CaseList";
 
 const STATE_LABEL: Record<FieldState, string> = { filled: "Filled", confirm: "Confirm", conflict: "Conflict", edited: "Broker edit" };
+// A value the in-browser reader took from the visitor's PDF has no second check, so it never says "Filled".
+const stateLabel = (state: FieldState, own: boolean) => (own && state === "filled" ? "Unverified" : STATE_LABEL[state]);
+const stateCls = (state: FieldState, own: boolean) => (own && state === "filled" ? "unverified" : state);
 const CHECK_LABEL: Record<string, string> = {
   grounded: "Not what the page says", inferred: "Only part of the page's value", missing: "Missing from the read",
   not_printed: "Not on the certificate", unverified: "Could not verify", table_column: "Wrong column", vin_check_digit: "VIN check digit",
@@ -98,9 +101,8 @@ function FieldRow({ row, order }: { row: Row; order?: number }) {
     if (!editing && returnFocus.current) { returnFocus.current = false; editBtn.current?.focus(); }
   }, [editing]);
 
-  // A value the in-browser reader took from the visitor's PDF has no second check, so it says so.
-  const label = own && state === "filled" ? "Unverified" : STATE_LABEL[state];
-  const chipCls = own && state === "filled" ? "unverified" : state;
+  const label = stateLabel(state, own);
+  const chipCls = stateCls(state, own);
   if (pending)
     return (
       <li className="frow is-pending" aria-hidden="true">
@@ -211,17 +213,28 @@ function QuoteTab() {
     const top = el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
     box.scrollTo({ top: Math.max(0, top - box.clientHeight * 0.4), behavior: motionOk() ? "smooth" : "auto" });
   }, [play.step]);
+  // An item counts as filled once the read has passed its last row.
+  let seen = 0;
+  const filled = groups.filter((g) => {
+    seen += g.rows.length;
+    return g.ask && g.ask.on_certificate !== "none" && g.rows.length > 0 && play.step >= seen - 1;
+  }).length;
   let order = 0;
   let n = 0;
   return (
     <div className="tabbody quote">
+      <div className="tally" aria-live="off">
+        <strong>{filled} of {POLICYME.asks.length}</strong>
+        <span>of PolicyMe's quote items started from the certificate, {IN_FULL} of them in full. The customer is asked for licence
+          numbers, the gaps each item names, and whatever the checks flag.</span>
+      </div>
       <p className="quote-src">PolicyMe's list, word for word: <a href={POLICYME.source} target="_blank" rel="noreferrer">{POLICYME.heading}</a>{" "}
         <span className="fine">(policyme.com, read {POLICYME.read})</span></p>
       {groups.map((g) => (
-        <section key={g.id} className={`qgroup${g.ask ? "" : " is-extra"}${g.ask && !g.ask.on_certificate ? " is-off" : ""}`}
+        <section key={g.id} className={`qgroup${g.ask ? "" : " is-extra"}${g.ask?.on_certificate === "none" ? " is-off" : ""}`}
           aria-labelledby={`q-${g.id}`}>
           <h3 id={`q-${g.id}`}>{g.ask && <span className="qnum">{++n}</span>}<span>{g.title}</span>
-            {g.ask && <span className={`chip ${g.ask.on_certificate ? "chip-on" : "chip-off"}`}>{g.ask.on_certificate ? "On the certificate" : "Not on it"}</span>}</h3>
+            {g.ask && <span className={`chip chip-${g.ask.on_certificate === "none" ? "off" : g.ask.on_certificate === "part" ? "part" : "on"}`}>{CHIP[g.ask.on_certificate]}</span>}</h3>
           {g.ask && <p className="qcovers fine">{g.ask.covers}</p>}
           {g.note && <p className="sec-note">{g.note}</p>}
           {g.id === "licence" && checked.record.drivers.map((d, i) => (
@@ -243,7 +256,7 @@ function OafTab() {
   const run = useAppSelector((s) => s.app.run);
   return (
     <div className="tabbody">
-      {oafSections(checked.record, checked.findings, checked.asOf).map((s) => (
+      {oafSections(checked.record, checked.findings, checked.asOf, checked.data.id === OWN).map((s) => (
         <section key={s.id} className="oaf-sec" aria-labelledby={`sec-${s.id}`}>
           <h3 id={`sec-${s.id}`}>{s.title}</h3>
           {s.note && <p className="sec-note">{s.note}</p>}
@@ -259,6 +272,7 @@ function SpecTab() {
   const checked = useAppSelector(selectChecked)!;
   const dispatch = useAppDispatch();
   const spec = sameCoverageSpec(checked.record);
+  const own = checked.data.id === OWN;
   const pick = (p?: string) => p && dispatch(actions.select(p));
   return (
     <div className="tabbody">
@@ -288,7 +302,7 @@ function SpecTab() {
                 <tr key={i} onClick={() => pick(l.path)} className={l.path ? "is-link" : ""}>
                   <th scope="row">{l.path ? <button className="spec-pick" onClick={() => pick(l.path)}>{l.label}</button> : l.label}</th>
                   <td>{l.detail}</td>
-                  <td className="st">{l.path && <span className={`chip chip-${stateOf(l.path, checked.findings)}`}>{STATE_LABEL[stateOf(l.path, checked.findings)]}</span>}</td>
+                  <td className="st">{l.path && <span className={`chip chip-${stateCls(stateOf(l.path, checked.findings), own)}`}>{stateLabel(stateOf(l.path, checked.findings), own)}</span>}</td>
                 </tr>
               ))}
             </tbody>
@@ -448,8 +462,8 @@ export function Panel() {
             <span className="now">{rows[play.step] ? <>{rows[play.step].label}: <b>{rows[play.step].display || "blank"}</b></> : "the certificate"}</span></p>
         ) : (
           <p className={`status status-${checked.status}`} aria-live="polite">
-            <strong>{STATUS_LABEL[checked.status]}</strong>
-            <span>{errs} value{errs === 1 ? "" : "s"} in conflict, {warns} to confirm</span>
+            <strong>{own && checked.status === "clean" ? "No rule broken" : STATUS_LABEL[checked.status]}</strong>
+            <span>{errs} value{errs === 1 ? "" : "s"} in conflict, {warns} to confirm{own ? ", none checked against a second read" : ""}</span>
           </p>
         )}
         <div className="panel-tools">

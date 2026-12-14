@@ -3,15 +3,15 @@
 import { OWN } from "../route";
 import { pdfItems, type PdfDoc } from "./pdftext";
 import { readCertificate } from "./reader";
-import type { CaseData, CertRecord, CoverageRow, Field } from "./types";
+import type { CaseData, CertRecord, CoverageRow, Field, Finding } from "./types";
 
 export const MAX_BYTES = 10 * 1024 * 1024;
 
 const ownCase = (record: CertRecord, where: CaseData["runs"][number]["where"], pages: CaseData["pages"], pdf: string,
-  reader: NonNullable<CaseData["reader"]>): CaseData => ({
+  reader: NonNullable<CaseData["reader"]>, grounding: Finding[] = []): CaseData => ({
   id: OWN, title: reader.file, planted: "", layout: reader.layout === "fsra" ? "fsra2026" : "prose", pdf, pages, table: {}, reader,
   runs: [{ run: 1, model: "none", pipeline: "in-browser reader", started: new Date().toISOString(), attempts: [], record,
-    replay_note: null, grounding: [], where, score: { fields: 0, right: 0, wrong: [] } }],
+    replay_note: null, grounding, where, score: { fields: 0, right: 0, wrong: [] } }],
 });
 
 export async function readPdf(file: Blob, name: string): Promise<CaseData> {
@@ -27,7 +27,9 @@ export async function readPdf(file: Blob, name: string): Promise<CaseData> {
   } catch {
     throw new Error("That file didn't open as a PDF.");
   }
-  const { items, sizes } = await pdfItems(doc as unknown as PdfDoc);
+  let got;
+  try { got = await pdfItems(doc as unknown as PdfDoc); } catch (e) { await task.destroy(); throw e; }
+  const { items, sizes } = got;
   const read = readCertificate(items, sizes);
   const pages: CaseData["pages"] = [];
   for (const s of sizes) {
@@ -40,12 +42,20 @@ export async function readPdf(file: Blob, name: string): Promise<CaseData> {
     pages.push({ page: s.page, width: s.width, height: s.height, image: canvas.toDataURL("image/png") });
   }
   await task.destroy();
-  const pdf = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-  return ownCase(read.record, read.where, pages, pdf, { file: name, found: read.found, layout: read.layout, text: items.length > 0 });
+  // One visitor PDF at a time: the last one's link is released when the next is read.
+  if (lastPdf) URL.revokeObjectURL(lastPdf);
+  const pdf = (lastPdf = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" })));
+  // Nothing placed: keep the pages on screen and give the visitor the blank form to type into.
+  const record = read.found ? read.record : blankRecord();
+  // A cell the reader refused shows as "Could not verify", the pipeline's own wording for it.
+  const grounding: Finding[] = read.refused.map((r) => ({ check: "unverified", severity: "warn", path: r.path,
+    message: `Could not verify against the certificate (page ${r.page}): ${r.reason}.` }));
+  return ownCase(record, read.where, pages, pdf, { file: name, found: read.found, layout: read.layout, text: items.length > 0 }, grounding);
 }
+let lastPdf = "";
 
-// No PDF: one car, one driver and the usual lines, all blank, for the visitor to type into.
-export function blankCase(): CaseData {
+// One car, one driver and the usual lines, all blank, for the visitor to type into.
+function blankRecord(): CertRecord {
   const f = (): Field<null> => ({ value: null, quote: null, page: null });
   const line = (l: string): CoverageRow => ({ auto: 1, line: l, selected: true, limit: null, deductible: null, premium: null, quote: "", page: 1 });
   const record: CertRecord = {
@@ -60,5 +70,8 @@ export function blankCase(): CaseData {
     premiums: { autos: [{ auto: 1, total: f() }], total_policy_premium: f() },
     remarks: null,
   };
-  return ownCase(record, {}, [], "", { file: "Typed by you", found: 0, layout: "typed", text: false });
+  return record;
 }
+
+// No PDF: the blank form.
+export const blankCase = (): CaseData => ownCase(blankRecord(), {}, [], "", { file: "Typed by you", found: 0, layout: "typed", text: false });

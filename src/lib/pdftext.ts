@@ -9,9 +9,12 @@ export interface PdfDoc { numPages: number; getPage(n: number): Promise<PdfPage>
 export const MAX_PAGES = 6;
 
 export async function pdfItems(doc: PdfDoc): Promise<{ items: Item[]; sizes: PageSize[] }> {
+  // A certificate is two or three pages. A longer file is refused, not cut short: claims or forms on a
+  // later page would go missing while the read looked complete.
+  if (doc.numPages > MAX_PAGES) throw new Error(`That PDF has ${doc.numPages} pages. A certificate has two or three, so the reader stops at ${MAX_PAGES} rather than read part of it.`);
   const items: Item[] = [];
   const sizes: PageSize[] = [];
-  for (let n = 1; n <= Math.min(doc.numPages, MAX_PAGES); n++) {
+  for (let n = 1; n <= doc.numPages; n++) {
     const page = await doc.getPage(n);
     const vp = page.getViewport({ scale: 1 });
     sizes.push({ page: n, width: vp.width, height: vp.height });

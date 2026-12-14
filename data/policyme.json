@@ -7,42 +7,42 @@
     {
       "id": "people",
       "text": "Name, address, and personal information for all drivers on your car insurance policy",
-      "on_certificate": true,
-      "covers": "Named insured and address; each driver's name, age, marital status and years licensed. No birth date.",
+      "on_certificate": "part",
+      "covers": "In part: the named insured and address, and each driver's name, age, marital status and years licensed. No birth date.",
       "elements": ["10.1", "104", "105", "106", "107"]
     },
     {
       "id": "licence",
       "text": "License number for all drivers on your policy",
-      "on_certificate": false,
+      "on_certificate": "none",
       "covers": "Not on a certificate. The broker asks, and the AGCO rule checks it against the birth date.",
       "elements": []
     },
     {
       "id": "vehicle",
       "text": "Vehicle identification number (or make, model, year, and body style)",
-      "on_certificate": true,
+      "on_certificate": "full",
       "covers": "VIN, model year and make, model and body type, for every car.",
       "elements": ["14.1", "15.1", "16.1"]
     },
     {
       "id": "history",
       "text": "Insurance history (including any past claims)",
-      "on_certificate": true,
-      "covers": "The current insurer, policy number and dates, and chargeable claims. Not earlier insurers.",
+      "on_certificate": "part",
+      "covers": "In part: the current insurer, policy number and dates, and chargeable claims. Not earlier insurers or claims that weren't chargeable.",
       "elements": ["2", "4.1", "5.1", "6.2", "112"]
     },
     {
       "id": "driving",
       "text": "Driving history",
-      "on_certificate": true,
-      "covers": "Conviction counts by class (serious, major, minor). Not the dates or details.",
+      "on_certificate": "part",
+      "covers": "In part: conviction counts by class (serious, major, minor). Not the dates, details or at-fault accidents.",
       "elements": ["110"]
     },
     {
       "id": "coverage",
       "text": "Selected coverage options",
-      "on_certificate": true,
+      "on_certificate": "full",
       "covers": "Every coverage line with its limit, deductible and premium, plus the policy change forms.",
       "elements": ["19", "22", "29", "33", "66", "71"]
     }

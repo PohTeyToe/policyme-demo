@@ -59,7 +59,8 @@ function effectiveDate(exp: unknown, asOf: string): Row {
 }
 
 // findings: a driver role with a finding gets a row even when it's blank, so no conflict is left without one.
-export function oafSections(rec: CertRecord, findings: Finding[] = [], asOf: string = AS_OF): Section[] {
+// own: the visitor's PDF or typed values, where an empty list means nothing was read, not that the certificate shows none.
+export function oafSections(rec: CertRecord, findings: Finding[] = [], asOf: string = AS_OF, own = false): Section[] {
   const p = rec.policy;
   const s: Section[] = [];
   s.push({
@@ -124,7 +125,7 @@ export function oafSections(rec: CertRecord, findings: Finding[] = [], asOf: str
     rows: rec.claims.length
       ? rec.claims.map((c) => ({ label: `Auto ${c.auto}: ${ymd(c.date)}`, path: `claims[auto=${c.auto},date=${c.date}].coverages`, display: c.coverages,
         edits: one("Coverage", `claims[auto=${c.auto},date=${c.date}].coverages`) }))
-      : [{ label: "Chargeable claims", display: "None on the certificate" }],
+      : [{ label: "Chargeable claims", display: own ? "None read or typed" : "None on the certificate" }],
   });
   s.push({
     id: "s6", title: "6. Convictions",

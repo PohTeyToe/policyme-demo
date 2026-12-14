@@ -42,8 +42,8 @@ export function CaseList() {
           </button>
         </li>
       </ol>
-      <p className="cases-note fine">Made-up certificates on FSRA's real 2026 layout. Claude's reads were recorded on 2026-12-13; the checks
-        run live here.</p>
+      <p className="cases-note fine">Made-up certificates on FSRA's real layout (C09 is an insurer's letter). Claude's reads were recorded
+        on 2026-12-13; the checks run live here.</p>
     </nav>
   );
 }

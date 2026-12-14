@@ -270,14 +270,16 @@ describe("the first screen", () => {
   it("opens on C04 with PolicyMe's six items, and the headline count comes from them", async () => {
     open("");
     expect(await screen.findByRole("heading", { level: 1 })).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("A switching driver's certificate holds 5 of PolicyMe's 6 quote inputs.");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("A switching driver's certificate pre-fills 5 of PolicyMe's 6 quote items.");
     await row("Auto 1: VIN");
     expect(window.location.hash).toBe("#/C04");
     expect(screen.getByRole("tab", { name: "PolicyMe's quote list" }).getAttribute("aria-selected")).toBe("true");
     for (const t of ["License number for all drivers on your policy", "Driving history", "Selected coverage options"])
       expect(screen.getByText(t)).toBeTruthy();
-    expect(screen.getAllByText("On the certificate")).toHaveLength(5);
+    expect(screen.getAllByText("On the certificate")).toHaveLength(2);
+    expect(screen.getAllByText("Partly on it")).toHaveLength(3);
     expect(screen.getAllByText("Not on it")).toHaveLength(1);
+    expect(document.querySelector(".tally strong")!.textContent).toBe("5 of 6");
   });
 
   it("plays the read row by row, catches C04's VIN as it goes, and pauses", async () => {
@@ -287,6 +289,7 @@ describe("the first screen", () => {
     await screen.findByText("Auto 1: VIN");
     expect(status()).toMatch(/Reading \d+ of \d+/);
     expect(document.querySelectorAll(".frow.is-pending").length).toBeGreaterThan(10);
+    expect(document.querySelector(".tally strong")!.textContent).toBe("0 of 6");
     // Pause holds it still.
     fireEvent.click(screen.getByRole("button", { name: "Pause the read" }));
     const held = document.querySelectorAll(".frow.is-pending").length;
@@ -297,6 +300,7 @@ describe("the first screen", () => {
     expect(document.querySelectorAll(".frow.is-pending").length).toBe(0);
     expect(within(await row("Auto 1: VIN")).getByText("Conflict")).toBeTruthy();
     expect(status()).toMatch(/Conflict/);
+    expect(document.querySelector(".tally strong")!.textContent).toBe("5 of 6");
     expect(screen.getByRole("button", { name: "Replay the read" })).toBeTruthy();
   });
 
@@ -327,6 +331,16 @@ describe("the first screen", () => {
 });
 
 describe("a visitor's own values", () => {
+  it("never show as Filled or as a clean read, in any tab, and an empty claims list says nothing was read (Codex 2, 9)", async () => {
+    open("#/YOURS");
+    fireEvent.click(await screen.findByRole("button", { name: "type the values" }));
+    await row("Auto 1: VIN");
+    expect(screen.queryByText("Filled")).toBeNull();
+    expect(document.querySelector(".panel-head .status strong")!.textContent).not.toBe("Clean read");
+    expect(screen.getAllByText("None read or typed").length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole("tab", { name: "Same coverage" }));
+    expect(screen.queryByText("Filled")).toBeNull();
+  });
   it("are checked as of today, not the day the recorded runs were made", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true, now: new Date(2027, 2, 20, 12) });
     open("#/YOURS");

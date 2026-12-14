@@ -167,5 +167,5 @@ export const selectListStatus = createSelector([sApp, selectForms], (a, forms): 
 });
 
 // PolicyMe's six items filled from the checked certificate, and the rows in the order the read plays them.
-export const selectQuote = createSelector([selectChecked], (c) => (c ? quoteGroups(c.record, c.findings, c.asOf) : null));
+export const selectQuote = createSelector([selectChecked], (c) => (c ? quoteGroups(c.record, c.findings, c.asOf, c.data.id === OWN) : null));
 export const selectPlayRows = createSelector([selectQuote], (g) => (g ? playOrder(g) : []));

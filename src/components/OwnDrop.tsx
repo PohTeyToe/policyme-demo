@@ -1,4 +1,4 @@
-import { useState, type DragEvent } from "react";
+import { useRef, useState, type DragEvent } from "react";
 import { useAppDispatch } from "../hooks";
 import { blankCase, readPdf } from "../lib/ownpdf";
 import { OWN } from "../route";
@@ -8,26 +8,28 @@ import { actions, navigate } from "../store";
 export function OwnDrop() {
   const dispatch = useAppDispatch();
   const [busy, setBusy] = useState(false);
+  const working = useRef(false); // state lags a render; two drops in one tick must not both start
   const [over, setOver] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const open = (data: Parameters<typeof actions.addOwn>[0]) => {
     dispatch(actions.addOwn(data));
     dispatch(navigate({ caseId: OWN, tab: "quote" }, { scroll: ".work" }));
   };
-  const read = async (file: Blob, name: string) => {
-    setBusy(true); setMsg(null);
-    try { open(await readPdf(file, name)); } catch (e) { setMsg(e instanceof Error ? e.message : "Couldn't read that file."); }
-    setBusy(false);
+  const once = async (job: () => Promise<void>) => {
+    if (working.current) return;
+    working.current = true; setBusy(true); setMsg(null);
+    try { await job(); } finally { working.current = false; setBusy(false); }
   };
-  const sample = async (id: string) => {
-    setBusy(true); setMsg(null);
+  const read = (file: Blob, name: string) => once(async () => {
+    try { open(await readPdf(file, name)); } catch (e) { setMsg(e instanceof Error ? e.message : "Couldn't read that file."); }
+  });
+  const sample = (id: string) => once(async () => {
     try {
       const r = await fetch(`/certs/${id}.pdf`);
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       open(await readPdf(await r.blob(), `${id}.pdf (made up), through the same reader`));
     } catch (e) { setMsg(`Couldn't load the sample: ${e instanceof Error ? e.message : e}`); }
-    setBusy(false);
-  };
+  });
   const onDrop = (e: DragEvent) => {
     e.preventDefault(); setOver(false);
     const f = e.dataTransfer.files[0];

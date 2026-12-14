@@ -82,7 +82,7 @@ export default function App() {
       {view === "workbench" && (
         <main>
           <section className="hero" aria-labelledby="hero-title">
-            <h1 id="hero-title">A switching driver's certificate holds {ON_CERT} of PolicyMe's {ASKS} quote inputs.</h1>
+            <h1 id="hero-title">A switching driver's certificate pre-fills {ON_CERT} of PolicyMe's {ASKS} quote items.</h1>
             <div className="hero-side">
               <p className="hero-try">Watch a recorded Claude read fill PolicyMe's list. Then fix the VIN, switch certificates, or bring your own PDF.</p>
               <p className="hero-src fine">Source: the "{POLICYME.heading}" list on <a href={POLICYME.source} target="_blank"
