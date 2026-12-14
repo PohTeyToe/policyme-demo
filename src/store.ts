@@ -1,4 +1,5 @@
 import { configureStore, createAsyncThunk, createSelector, createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { Scenario } from "./lib/rates";
 import { DEFAULT_CASE, routeHash, type Route, type Tab, type View } from "./route";
 import { ruleChecks, tableCheck } from "./lib/checks";
 import { setValue } from "./lib/paths";
@@ -9,6 +10,9 @@ export type { Tab, View };
 export interface Scroll { target: "top" | string; seq: number }
 
 interface State {
+  scenario: Scenario["field"];
+  // Visitor choices in the mock exercise never change the model output, the score or a premium.
+  answers: Partial<Record<Scenario["field"], { answer: string; fault: string }>>;
   view: View;
   index: IndexData | null;
   cases: Record<string, CaseData>;
@@ -23,7 +27,8 @@ interface State {
 }
 
 const initial: State = {
-  view: "workbench", index: null, cases: {}, errors: {}, caseId: DEFAULT_CASE, run: 1, tab: "oaf",
+  scenario: "claim", answers: {},
+  view: "home", index: null, cases: {}, errors: {}, caseId: DEFAULT_CASE, run: 1, tab: "oaf",
   selected: null, edits: {}, licence: {}, scroll: null,
 };
 
@@ -45,6 +50,8 @@ const slice = createSlice({
   name: "app",
   initialState: initial,
   reducers: {
+    scenario: (s, a: PayloadAction<Scenario["field"]>) => { s.scenario = a.payload; },
+    answer: (s, a: PayloadAction<{ answer: string; fault: string }>) => { s.answers[s.scenario] = a.payload; },
     applyRoute: (s, a: PayloadAction<Route & { select?: string | null; scroll?: "top" | string }>) => {
       const r = a.payload;
       if (r.caseId !== s.caseId || r.run !== s.run) s.selected = null;

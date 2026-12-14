@@ -35,3 +35,28 @@ def test_certificate_count_is_the_cases_on_disk():
     on_disk = sorted(p.stem for p in (ROOT / "data" / "cases").glob("C*.json"))
     assert [c["id"] for c in load("public/data/index.json")["cases"]] == on_disk
     assert sorted(load("data/answer_key.json")) == on_disk
+
+
+def test_all_exported_reads_boxes_scores_and_counts_match_replay(monkeypatch):
+    """Recreate the export in memory, including the exact rows shown on the landing page."""
+    import export_site
+
+    written = set()
+
+    def compare(path, value, indent=None):
+        name = path.relative_to(ROOT).as_posix()
+        written.add(name)
+        assert json.loads(json.dumps(value)) == load(name), name
+
+    monkeypatch.setattr(export_site, "dump", compare)
+    export_site.main()
+    assert "public/data/index.json" in written
+    assert "data/check_vectors.json" in written
+    assert {f"public/data/{key}.json" for key in load("data/answer_key.json")} <= written
+
+
+def test_every_run_log_uses_the_original_key():
+    import hashlib
+
+    key = json.dumps(load("data/answer_key.json"), sort_keys=True).encode()
+    assert {entry["answer_key_sha256"] for entry in load("data/run_log.json")} == {hashlib.sha256(key).hexdigest()}

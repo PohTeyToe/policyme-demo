@@ -218,10 +218,12 @@ def cov_cell(label: str, raw: str, page: int) -> dict:
             out = {"state": got["state"], "page": page}
             for k in ("limit", "deductible", "premium"):
                 out[k] = cell(amount, got[k], page) if k in got else ok(None, page)
-            # "($130,000/$1,000,000)": the bought limit is printed on the label, not in the cell.
-            in_label = re.search(rf"\(({AMOUNT})/{AMOUNT}\)", flat(label))
-            if in_label and out["state"] == "purchased" and out["limit"].get("v") is None and "bad" not in out["limit"]:
-                out["limit"] = cell(amount, in_label.group(1), page)
+            # A check mark buys the coverage. A menu of limits in the label doesn't select one.
+            if out["state"] == "purchased" and "limit" not in got:
+                options = re.findall(AMOUNT, flat(label))
+                if len(options) > 1:
+                    out["limit"] = bad("the label lists " + " and ".join(options) +
+                                       " but the checked cell gives no limit. Confirm it with the insurer", page)
             return out
     return bad(f'the cell reads "{c}", wording the reader doesn\'t know', page)
 

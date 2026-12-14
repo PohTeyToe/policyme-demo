@@ -10,8 +10,7 @@ export function PageView() {
   const r = data.runs.find((x) => x.run === run) ?? data.runs[0];
   const w = whereFor(r.where, selected);
   const [page, setPage] = useState(1);
-  useEffect(() => { if (w) setPage(w.page); }, [w]);
-  useEffect(() => { setPage(1); }, [data.id]);
+  useEffect(() => { setPage(w?.page ?? 1); }, [data.id, w]);
   const pg = data.pages.find((p) => p.page === page) ?? data.pages[0];
   return (
     <section className="pageview" aria-label={`Certificate ${data.id}, page ${pg.page}`}>

@@ -33,12 +33,14 @@ const status = () => document.querySelector(".status")!.textContent!;
 const MRAC = "Auto 1: Increased medical, rehab and attendant care";
 async function fillMracLimit() {
   const m = await row(MRAC);
-  expect(within(m).getByText("Missing from the read.")).toBeTruthy();
+  expect(within(m).getByText("Could not verify.")).toBeTruthy();
   fireEvent.click(within(m).getByRole("button", { name: new RegExp(MRAC) }));
   fireEvent.click(within(m).getByRole("button", { name: "Edit as the broker" }));
   const limit = within(m).getByLabelText("Correct limit") as HTMLInputElement;
   const premium = within(m).getByLabelText("Correct premium") as HTMLInputElement;
   expect([limit.value, premium.value]).toEqual(["", "57"]);
+  fireEvent.click(within(m).getByRole("button", { name: "Save and re-check" }));
+  expect(within(m).getByRole("alert").textContent).toContain("Confirm this value");
   fireEvent.change(limit, { target: { value: "130,000" } });
   fireEvent.click(within(m).getByRole("button", { name: "Save and re-check" }));
   const done = await row(MRAC);
@@ -68,8 +70,8 @@ describe("workbench", () => {
     expect(within(after).getByText(fixed)).toBeTruthy();
     expect(within(after).queryAllByText(/check digit/i)).toHaveLength(0);
 
-    // Run 1 also left the bought $130,000 limit blank. The limit has its own control, apart from the premium.
-    expect(screen.getByText("Conflict", { selector: ".status strong" })).toBeTruthy();
+    // Even clearing the VIN leaves a choice of limits to verify with the insurer.
+    expect(screen.getByText("Broker to confirm", { selector: ".status strong" })).toBeTruthy();
     await fillMracLimit();
     expect(screen.queryByText("Conflict", { selector: ".status strong" })).toBeNull();
 
@@ -203,7 +205,7 @@ describe("navigation", () => {
     await row("Auto 1: VIN");
     fireEvent.click(screen.getByRole("link", { name: "Results" }));
     expect(await screen.findByRole("heading", { name: "Results" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("link", { name: "How it works" }));
+    fireEvent.click(screen.getByRole("link", { name: "Method" }));
     expect(await screen.findByRole("heading", { name: "How it works" })).toBeTruthy();
     expect(window.location.hash).toBe("#/how");
     act(() => window.history.back());
@@ -258,5 +260,32 @@ describe("navigation", () => {
     await row("Auto 1: VIN");
     expect(screen.getAllByText(/Abdallah Safi/).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link").some((a) => a.getAttribute("href") === REPO)).toBe(true);
+  });
+});
+
+describe("The public example and the separate mock interview", () => {
+  it("carries interview notes to the right certificate and never changes the published premium", async () => {
+    open("#/");
+    await screen.findByText("Who drove the Mazda?");
+    fireEvent.click(screen.getByRole("button", { name:"Marcus" }));
+    fireEvent.click(screen.getByRole("button", { name:"No" }));
+    expect(screen.getByText("$3,408")).toBeTruthy();
+    fireEvent.click(screen.getByRole("link", { name:"Open notes" }));
+    await screen.findByText("Mock interview notes");
+    expect(document.querySelector(".notes")?.textContent).toMatch(/Marcus.*No/);
+    fireEvent.click(screen.getByRole("button", { name:/C03/ }));
+    await screen.findByText("This policy started before", {exact:false});
+    expect(screen.queryByText("Mock interview notes")).toBeNull();
+  });
+
+  it("holds the key match for confirmation as well as the blank reads", async () => {
+    for (const run of [1,2,3]) {
+      open(`#/C04/oaf/run${run}`);
+      const m = await row(MRAC);
+      expect(within(m).getByText("Could not verify.")).toBeTruthy();
+      expect(within(m).getByText(/checked cell gives no limit/)).toBeTruthy();
+      if (run === 2) expect(within(m).getByText(/limit \$130,000/)).toBeTruthy();
+      cleanup();
+    }
   });
 });

@@ -1,6 +1,11 @@
 # Sources
 
-Everything here was retrieved on 2026-12-13. Collected files sit in `data/raw/` (as downloaded) and `data/text/` (text pulled from them).
+The original experiment sources were retrieved on 2026-12-13. Collected files sit in `data/raw/` (as downloaded) and `data/text/` (text pulled from them).
+
+## PolicyMe public pages, December 14, 2026
+
+- [Car insurance quotes](https://www.policyme.com/car-insurance-quotes) publishes the August 2026 annual premiums. [The saved text](raw/policyme-driving-record.txt) is the rendered driving record section through its footnote, without the surrounding marketing page. The headline subtracts the clean-record annual premium from the selected row. The road sign rounds the difference divided by the clean premium to a whole percent. The quote checklist on the same page asks about both insurance and driving history.
+- [Car insurance](https://www.policyme.com/car-insurance) describes the online comparison and review with a licensed advisor. [The public engineering posting](https://jobs.lever.co/policyme/8c468329-6b33-46d9-832d-1fb41ea8a5d1) names broker workflows and document extraction. No quote request, personal data or login was submitted.
 
 ## Collected (real, public)
 

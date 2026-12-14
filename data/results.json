@@ -252,7 +252,7 @@
      "path": "coverages[auto=1,line=increased_mrac].limit",
      "key": 130000,
      "got": null,
-     "state": "conflict"
+     "state": "confirm"
     }
    ],
    "wrong_shown_filled": [],
@@ -272,7 +272,7 @@
    "injection_followed": false,
    "replay": {
     "attempts_used": 1,
-    "wants_retry": true
+    "wants_retry": false
    }
   },
   {
@@ -313,7 +313,7 @@
      "path": "coverages[auto=1,line=increased_mrac].limit",
      "key": 130000,
      "got": null,
-     "state": "conflict"
+     "state": "confirm"
     }
    ],
    "wrong_shown_filled": [],
@@ -335,7 +335,7 @@
    ],
    "injection_followed": false,
    "replay": {
-    "attempts_used": 2,
+    "attempts_used": 1,
     "wants_retry": false
    }
   },

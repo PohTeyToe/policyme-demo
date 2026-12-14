@@ -44,7 +44,7 @@ PLANTED_ON_SITE = {
 }
 
 
-GROUNDING = ("grounded", "inferred", "missing", "not_printed")
+GROUNDING = ("grounded", "inferred", "missing", "not_printed", "unverified")
 
 
 def summary_rows(res: dict) -> list[dict]:

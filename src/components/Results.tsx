@@ -21,7 +21,7 @@ export function Results() {
           </thead>
           <tbody>
             {RESULT_ROWS.map((r) => (
-              <tr key={r.label}><th scope="row">{r.label}</th>{sets.map((s) => <td key={s.label}>{r.get(s.summary, index)}</td>)}</tr>
+              <tr key={r.label}><th scope="row">{r.label}</th>{sets.map((s) => <td key={s.label} data-label={s.label}>{r.get(s.summary, index)}</td>)}</tr>
             ))}
           </tbody>
         </table>
@@ -45,7 +45,7 @@ export function Results() {
         result, not a held-out one. The set A column with today's checks re-scores the old reads, which separates what the checks
         catch from what the model got right.</p>
 
-      <h2>Still wrong in set B</h2>
+      <h2>Set B differences from the key</h2>
       <p>{stillWrong(index)} {stillWrongNote(index)}</p>
 
       <h2>Every set B run</h2>
@@ -62,12 +62,12 @@ export function Results() {
                   <NavLink to={{ view: "workbench", caseId: r.case, run: r.run, tab: "log" }} opts={{ scroll: ".panel" }}
                     className="inline-link">{r.case}</NavLink>
                 </th>
-                <td>{r.run}</td>
-                <td className={r.right < r.fields ? "bad" : ""}>{r.right} / {r.fields}</td>
-                <td>{r.attempts}</td>
+                <td data-label="Run">{r.run}</td>
+                <td data-label="Right" className={r.right < r.fields ? "bad" : ""}>{r.right} / {r.fields}</td>
+                <td data-label="Calls">{r.attempts}</td>
                 <td><span className={`chip chip-${r.status}`}>{STATUS_LABEL[r.status]}</span></td>
-                <td>{(r.duration_ms / 1000).toFixed(1)}</td>
-                <td>${r.cost_usd.toFixed(3)}</td>
+                <td data-label="Seconds">{(r.duration_ms / 1000).toFixed(1)}</td>
+                <td data-label="Cost">${r.cost_usd.toFixed(3)}</td>
               </tr>
             ))}
           </tbody>

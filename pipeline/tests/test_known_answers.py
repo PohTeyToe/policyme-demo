@@ -226,3 +226,21 @@ def test_unknown_layout_falls_back_to_whole_token_quotes():
         r = copy.deepcopy(rec)
         cov(r, "comprehensive")["deductible"] = wrong
         assert "coverages[auto=1,line=comprehensive].deductible" in paths(all_checks(r, bare), "grounded"), wrong
+
+
+def test_checked_coverage_with_two_printed_alternatives_never_selects_one():
+    # Even a value matching the hidden key isn't grounded. Neither option nor the blank may pass.
+    for value in (130_000, 1_000_000, None):
+        out = graph_on("C04", lambda r: cov(r, "increased_mrac").update(limit=value))
+        f, = [item for item in out["findings"] if item["path"] == "coverages[auto=1,line=increased_mrac].limit"]
+        assert f["check"] == "unverified" and f["severity"] == "warn"
+        assert "$130,000" in f["message"] and "$1,000,000" in f["message"]
+
+
+def test_explicit_selection_wins_over_menu_order():
+    from source import cov_cell
+
+    for label in ("Limit ($100/$200)", "Limit ($200/$100)"):
+        assert "bad" in cov_cell(label, "[X] $57", 1)["limit"]
+        assert cov_cell(label, "[X] $200 $57", 1)["limit"]["v"] == 200
+        assert cov_cell(label, "[ ]", 1)["limit"]["v"] is None

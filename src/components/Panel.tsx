@@ -6,6 +6,7 @@ import { getValue, kindOf, parseInput } from "../lib/paths";
 import type { FieldState, Finding, Where } from "../lib/types";
 import { whereFor } from "../lib/where";
 import { actions, navigate, selectChecked, type Tab } from "../store";
+import { BrokerNotes } from "../drive/Review";
 import { STATUS_LABEL } from "./CaseList";
 
 const STATE_LABEL: Record<FieldState, string> = { filled: "Filled", confirm: "Confirm", conflict: "Conflict", edited: "Broker edit" };
@@ -19,7 +20,7 @@ const CHECK_LABEL: Record<string, string> = {
   excluded_without_28a: "No OPCF 28A", remarks_instructions: "Instructions in text",
 };
 
-function Crop({ where, page }: { where: Where; page: { width: number; height: number; image: string } }) {
+export function Crop({ where, page }: { where: Where; page: { width: number; height: number; image: string } }) {
   const b = where.boxes[0];
   if (!b) return null;
   const winW = Math.min(1, Math.max(0.34, b.w + 0.06));
@@ -79,8 +80,10 @@ function FieldRow({ row }: { row: Row }) {
     const values: Record<string, unknown> = {};
     for (const e of edits) {
       const parsed = parseInput(e.path, drafts[e.path] ?? "");
-      if (parsed.ok) values[e.path] = parsed.value;
-      else errs[e.path] = parsed.error;
+      if (!parsed.ok) errs[e.path] = parsed.error;
+      else if (parsed.value == null && fs.some(f => f.check === "unverified" && f.path === e.path))
+        errs[e.path] = "Confirm this value with the insurer before clearing the warning.";
+      else values[e.path] = parsed.value;
     }
     if (Object.keys(errs).length) { setErrors(errs); return; }
     dispatch(actions.edit({ caseId, values }));
@@ -104,7 +107,7 @@ function FieldRow({ row }: { row: Row }) {
       </div>
       {row.derived && <p className="frow-note">{row.derived}</p>}
       {fs.map((f, i) => (
-        <p key={i} className={`finding sev-${f.severity}`}><strong>{CHECK_LABEL[f.check] ?? f.check}.</strong> {f.message}</p>
+        <p key={i} className={`finding sev-${f.severity}`}><strong>{CHECK_LABEL[f.check] ?? f.check}.</strong> {f.message.replace(/^Could not verify against the certificate/, "Source")}</p>
       ))}
       {path === "autos[0].vin" && checked.data.permit_vin && state === "conflict" && (
         <p className="frow-note">In this demo the made-up ownership permit reads <code>{checked.data.permit_vin}</code>. Edit the VIN
@@ -258,8 +261,9 @@ function AskTab() {
   const items = askList(checked.record, checked.findings, checked.data.permit_vin);
   return (
     <div className="tabbody">
-      <p className="lede">What OAF 1 needs that no certificate holds, plus what the checks want settled. A broker gets these in one call
-        instead of three.</p>
+      <p className="lede">A broker can ask about missing OAF 1 details and flagged values together.</p>
+      <p className="src">Correction, December 14, 2026. The earlier “one call instead of three” was an example. The demo measures no calls saved.</p>
+      <BrokerNotes data={checked.data}/>
       <ol className="asks">
         {items.map((it) => (
           <li key={it.id} className={it.tone === "urgent" ? "urgent" : ""}>
@@ -354,7 +358,7 @@ export function Panel() {
         </p>
         <div className="panel-tools">
           <div className="seg" role="group" aria-label="Recorded run">
-            {[1, 2, 3].map((n) => (
+            {checked.data.runs.map(({run:n}) => (
               <button key={n} className={run === n ? "is-on" : ""} aria-pressed={run === n} onClick={() => dispatch(navigate({ run: n }))}>Run {n}</button>
             ))}
           </div>

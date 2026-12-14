@@ -1,0 +1,7 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "astra-moonshot": false
+    }
+  }
+}

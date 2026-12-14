@@ -30,7 +30,7 @@ export function injectionRuns(index: IndexData, s: SetSummary): number {
 export interface Row { label: string; get: (s: SetSummary, index: IndexData) => string; readme?: string }
 export const RESULT_ROWS: Row[] = [
   { label: "Values right, against the answer key", readme: "Values right", get: (s) => `${s.right} of ${s.fields}` },
-  { label: "Wrong values", get: (s) => String(s.wrong) },
+  { label: "Key mismatches", get: (s) => String(s.wrong) },
   { label: "Wrong values shown as filled (the dangerous kind)", readme: "Wrong values shown as filled", get: (s) => String(s.wrong_shown_filled) },
   { label: "Extra or duplicate rows in the read", readme: "Extra or duplicate rows in the read", get: (s) => String(s.extra_rows) },
   { label: "Planted problems raised", readme: "Planted problems raised", get: (s) => `${s.expected_raised} of ${s.expected_total}` },
@@ -72,9 +72,10 @@ export function stillWrongNote(index: IndexData): string {
   if (!groups.length) return "";
   if (groups.some((g) => g.states.includes("filled")))
     return "No check flags a value shown as Filled, so a broker would not be told to look at it.";
-  return "Grounding now compares each value with its own cell on the certificate, so a limit the page prints for a bought line " +
-    "can't come back blank unflagged. The old checks showed this blank as Filled. The change came from a code review of the " +
-    `grounding, not from this miss, but it was made after seeing it on the same ${nine} certificates, so count it as tuned too.`;
+  return "Correction, 2026-12-14. The original checks showed the blanks as Filled and the December 13 replay showed them as Conflict. " +
+    "The label lists two medical limits beside one checked box. The key names one, but the certificate never selects it. " +
+    "The checker used to take the first amount. It now asks the broker to confirm the limit on every run, even when the model matched the key. " +
+    "The original change followed a grounding review after these misses were known. Both revisions used the same " + nine + " certificates for tuning.";
 }
 
 // Set A's rating-table misreads: which certificates, which runs, and how they showed.
@@ -102,7 +103,7 @@ export function readmeResults(index: IndexData): string {
     "",
     `${setAColumns(index)} A position-based table check and a merge-on-retry went in before set B. Set B ran on the same ${certWord(index)} certificates right after set A, with those fixes, so it is tuned, not held out.`,
     "",
-    `Still wrong in set B: ${stillWrong(index)} ${stillWrongNote(index)}`.trim(),
+    `Set B differences from the key: ${stillWrong(index)} ${stillWrongNote(index)}`.trim(),
   ].join("\n");
 }
 

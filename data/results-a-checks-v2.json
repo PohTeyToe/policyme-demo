@@ -276,7 +276,7 @@
      "path": "coverages[auto=1,line=increased_mrac].limit",
      "key": 130000,
      "got": null,
-     "state": "conflict"
+     "state": "confirm"
     }
    ],
    "wrong_shown_filled": [],
@@ -306,7 +306,7 @@
      "path": "coverages[auto=1,line=increased_mrac].limit",
      "key": 130000,
      "got": null,
-     "state": "conflict"
+     "state": "confirm"
     }
    ],
    "wrong_shown_filled": [],

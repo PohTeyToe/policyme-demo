@@ -1,4 +1,7 @@
-import { useEffect, useRef } from "react";
+import { Home } from "./drive/Home";
+import { Header } from "./components/Header";
+import { Reader } from "./reader/Reader";
+import { useEffect, useRef, useState } from "react";
 import { CaseList } from "./components/CaseList";
 import { How } from "./components/How";
 import { NavLink } from "./components/NavLink";
@@ -13,6 +16,7 @@ import { actions, loadCase, loadIndex, selectChecked } from "./store";
 
 
 export default function App() {
+  const [reader, setReader] = useState<File | true | null>(null);
   const dispatch = useAppDispatch();
   const { view, caseId, index, errors, scroll } = useAppSelector((s) => s.app);
   const checked = useAppSelector(selectChecked);
@@ -35,8 +39,8 @@ export default function App() {
   }, [dispatch]);
 
   useEffect(() => {
-    dispatch(loadCase(caseId));
-  }, [dispatch, caseId]);
+    if (view === "workbench") dispatch(loadCase(caseId));
+  }, [dispatch, caseId, view]);
 
   // After a navigation, bring what it opened on screen and move focus there. A target inside a
   // certificate waits until that certificate has loaded.
@@ -57,28 +61,22 @@ export default function App() {
     el.focus({ preventScroll: true });
   }, [scroll, checked, view]);
 
-  const error = errors.index ?? errors[caseId];
+  const error = errors.index ?? (view === "workbench" && errors[caseId]);
 
   return (
-    <div className="app">
-      <header className="topbar">
-        <div className="brand">
-          <span className="brand-mark" aria-hidden="true" />
-          <span className="brand-name">Switch Intake</span>
-          <span className="brand-by">by Abdallah Safi · <a href={REPO}>code on GitHub</a></span>
-        </div>
-        <nav className="nav" aria-label="Views">
-          <NavLink to={{ view: "workbench" }} className={`nav-link${view === "workbench" ? " is-on" : ""}`} current={view === "workbench"}>Workbench</NavLink>
-          <NavLink to={{ view: "results" }} className={`nav-link${view === "results" ? " is-on" : ""}`} current={view === "results"}>Results</NavLink>
-          <NavLink to={{ view: "how" }} className={`nav-link${view === "how" ? " is-on" : ""}`} current={view === "how"}>How it works</NavLink>
-        </nav>
-      </header>
-
+    <div className="app" onDragOver={e => e.preventDefault()} onDrop={e => {
+      e.preventDefault();
+      const file = e.dataTransfer.files[0];
+      if (file) setReader(file);
+    }}>
+      <Header key={view} open={() => setReader(true)} />
+      {reader && <Reader file={reader === true ? undefined : reader} close={() => setReader(null)} />}
+      {view === "home" && <Home open={() => setReader(true)} />}
       {error && <p className="load-error" role="alert">Couldn't load the demo data ({error}). Reload the page to try again.</p>}
 
       {view === "workbench" && (
         <main>
-          <section className="intro" aria-labelledby="intro-title">
+          <details className="about"><summary>About the broker desk</summary><section className="intro" aria-labelledby="intro-title">
             <div className="intro-copy">
               <h1 id="intro-title">A switching customer's certificate, read and checked before a broker quotes.</h1>
               <p>
@@ -87,8 +85,7 @@ export default function App() {
                 an OAF 1 draft (Ontario's auto insurance application), checks every value in code, and tells a broker what to confirm,
                 what conflicts and which benefits to ask about.
               </p>
-              <p className="intro-side">The same steps would work for a customer who uploads their own certificate: the checked values
-                fill in the quote form, and only the flagged ones need them.</p>
+              <p className="intro-side">This desk replays mock cases. The local reader checks individual fields on your own file. A customer quote form could use checked fields and ask for the rest.</p>
               <p className="intro-go">
                 <NavLink to={{ caseId: "C03", tab: "spec" }} opts={{ scroll: ".panel" }} className="inline-link">Start with C03, the
                   pre-reform certificate</NavLink>
@@ -111,7 +108,7 @@ export default function App() {
               </dl>
               <p className="truth-foot">PolicyMe didn't ask for this and isn't involved.</p>
             </aside>
-          </section>
+          </section></details>
 
           <div className="bench">
             <CaseList />
@@ -126,7 +123,7 @@ export default function App() {
           </div>
         </main>
       )}
-      {view !== "workbench" && (index ? (view === "results" ? <Results /> : <How />) : (
+      {(view === "results" || view === "how") && (index ? (view === "results" ? <Results /> : <How />) : (
         <main className="doc" aria-busy="true"><div className="skeleton doc-skel" /></main>
       ))}
 
@@ -134,7 +131,7 @@ export default function App() {
         <p>Built by Abdallah Safi · <a href={GITHUB}>github.com/PohTeyToe</a> · <a
           href={LINKEDIN}>LinkedIn</a> · <a href={REPO}>code</a></p>
         <p className="fine">A job-application demo for PolicyMe's AI-Driven Full Stack role. Python (pdfplumber, LangGraph), React,
-          Redux Toolkit, TypeScript. Every certificate is made up, and nothing here is coverage advice.</p>
+          Redux Toolkit, TypeScript. The samples are made up. Independent demo. No coverage advice.</p>
       </footer>
     </div>
   );

@@ -1,3 +1,4 @@
+import { sample, source, dollars } from "../lib/rates";
 import { REPO } from "../links";
 import { useAppSelector } from "../hooks";
 import { capital, certWord } from "../lib/facts";
@@ -17,6 +18,27 @@ export function How() {
   return (
     <main className="doc">
       <h1>How it works</h1>
+      <h2>The public example</h2>
+      <p>PolicyMe publishes annual premiums for a {sample.age}-year-old {sample.gender} in {sample.city}. The comparison
+        subtracts the clean record from each example. It uses no private rates. Changing a mock driver's answers never
+        changes that sample. The examples are separate scenarios and cannot be added together.</p>
+      <div className="tablewrap">
+        <table className="rates">
+          <thead><tr><th>Record</th><th>Annual</th><th>Increase</th></tr></thead>
+          <tbody>{sample.rows.map(r => <tr key={r.label}><th>{r.label}</th><td>{dollars(r.price)}</td>
+            <td>{r.delta ? `+${dollars(r.delta)} (${r.percent}%)` : "Baseline"}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p className="src"><a href={source} target="_blank" rel="noreferrer">PolicyMe, Car insurance quotes by driving record</a>.
+        Updated {sample.updated}, captured December 14, 2026. Illustrations only.</p>
+      <h2>Your document</h2>
+      <p>The local reader looks for VINs, dates, dollar amounts, form numbers and claim codes. PDF.js reads selectable text.
+        Tesseract reads photos or pages without recognizable fields. The highlight comes from word positions or estimated
+        character widths in a PDF text run. Image quality and fonts affect both the read and the highlight. Check the crop before
+        relying on it. Your edits run format and VIN checks. A matching check digit cannot prove a VIN belongs to a car.</p>
+      <p>The browser loads the tools from this site. Files stay in memory. Closing the reader clears its results.
+        The recorded experiment below is separate and used only clean digital PDFs.</p>
+      <h2>The recorded experiment</h2>
       <p className="lede">A LangGraph graph in Python: extract, check, retry once if a reading check failed, route. It ran ahead of time. This
         page replays the saved runs and runs the same rule and table checks in TypeScript, so edits re-check in your browser. A test
         holds the two versions to the same answers on {counts.vectors} cases. That proves they agree with each other, not that either
@@ -28,6 +50,18 @@ export function How() {
         ))}
       </ol>
 
+      <details className="proof">
+        <summary>How the tests check the checker</summary>
+        <p>The original review reported that 16 of 21 Python cases failed on the earlier code.
+          That historical count comes from the <a href={REPO}>README</a>. The published history starts after those fixes.
+          The fail-closed tests use two small certificates and hand-written answers, exercising the public Python and
+          TypeScript entry points. Older known-answer tests reuse the generator, so they test for regressions.</p>
+        <p>For cars, SUVs, vans and light trucks, VIN position 7 distinguishes the 1980 to 2009 cycle
+          (digit) from 2010 to 2039 (letter) under 49 CFR 565.15. Outside that scope both cycles are accepted.</p>
+        <p>The repository includes the prompts, the raw attempts, and the commands to rebuild the experiment with
+          Python 3.12 and Node 24. The build replays both recorded sets against the key, checks the exported pages and
+          compares the generated results with the README. The broker desk uses the experiment date, {index.as_of}.</p>
+      </details>
       <h2>When the checker can't tell</h2>
       <p>A value passes only when a check has matched it to its own cell on the certificate. If the reader can't read that cell for
         certain, the value is marked Could not verify and goes to the broker with the reason, never through as filled.</p>
@@ -57,13 +91,12 @@ export function How() {
         <li>Real: the model runs. Claude Sonnet 5.5 through the Claude Code CLI, 2026-12-13, every attempt saved with cost and time.</li>
         <li>Made up: all {nine} certificates. Harbourline Mutual, Cedarpoint General, Larkfield Insurance and Kingsmere Insurance Brokers
           are invented names. People, addresses, VINs and premiums are invented. Each page is stamped as a made-up sample.</li>
-        <li>Not here: PolicyMe's systems, data or documents. Nothing on this page claims to know how they work.</li>
+        <li>The only PolicyMe data here comes from the public quote guide. There is no connection to their quoting system.</li>
       </ul>
 
       <h2>If this were real</h2>
       <ul className="plain">
-        <li>Uploads and scans. These certificates are clean digital PDFs. Phone photos need OCR first, and the cell reader then needs
-          fuzzy matching. A layout the reader doesn't know falls back to a quote check, which is weaker.</li>
+        <li>Full drafts from scans. The local reader can find individual values on photos. The Python cell reader still needs clean PDFs and would need fuzzy matching for scans. A layout the reader doesn't know falls back to a quote check, which is weaker.</li>
         <li>Storage. Each run, edit and broker decision would go to Postgres with the prompt version, so a bad read can be traced.</li>
         <li>Hand-off. The checked draft would go to the quoting system and the CRM. That glue is the part an n8n or Lambda flow does well.</li>
         <li>The answer key. {capital(nine)} certificates I wrote myself prove the method, not the accuracy. Real numbers need real certificates,
@@ -80,7 +113,7 @@ export function How() {
         <li><a href="https://www.fsrao.ca/industry/auto-insurance/changes-statutory-accident-benefits-coverage-ontario-july-1-2026/fsra-auto-reform-accident-benefits-optionality-qa-insurers" target="_blank" rel="noreferrer">FSRA, accident benefits optionality Q&A for insurers (updated October 14, 2026)</a></li>
         <li><a href="https://www.agco.ca/en/alcohol/information-sheet-checking-id" target="_blank" rel="noreferrer">AGCO, checking ID (Ontario licence number)</a></li>
       </ul>
-      <p className="src">All retrieved 2026-12-13. The pipeline, prompts, answer key and every saved run are in the repository:{" "}
+      <p className="src">The regulatory sources above were retrieved 2026-12-13. The pipeline, prompts, answer key and every saved run are in the repository:{" "}
         <a href={REPO}>github.com/PohTeyToe/policyme-demo</a>.</p>
     </main>
   );
