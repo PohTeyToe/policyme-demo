@@ -86,7 +86,7 @@ export function How() {
       <ul className="plain">
         <li>Real: the FSRA certificate layout (AF-077E, 2026) and its {counts.elements} data elements, OAF 1 (AF-068, 2026), the list of {counts.forms} OPCF and OEF
           forms (the endorsements that change an Ontario auto policy), FSRA's July 2026 accident benefit pages, AGCO's licence number rules, the ISO 3779 VIN check digit.</li>
-        <li>The model ran on 2026-12-13. Each saved attempt includes its cost and time.</li>
+        <li>Real: the recorded model runs, Claude Sonnet 5.5 through the Claude Code CLI on 2026-12-13. Each saved attempt includes its cost and time.</li>
         <li>Made up: all {nine} certificates. Harbourline Mutual, Cedarpoint General, Larkfield Insurance and Kingsmere Insurance Brokers
           are invented names. People, addresses, VINs and premiums are invented. Each page is stamped as a made-up sample.</li>
         <li>The only PolicyMe data here comes from the public quote guide. There is no connection to their quoting system.</li>
