@@ -204,7 +204,8 @@ function QuoteTab() {
   useEffect(() => {
     const el = document.querySelector(".work");
     if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.25 });
+    // Any part of it in the top two thirds of the window counts: on a phone the tool is taller than the screen.
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0, rootMargin: "0px 0px -33% 0px" });
     io.observe(el);
     return () => io.disconnect();
   }, []);
