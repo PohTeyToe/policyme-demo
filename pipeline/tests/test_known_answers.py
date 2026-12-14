@@ -1,8 +1,8 @@
 """Hand-written cases with answers worked out from the certificate by eye, not from the code.
 
 The parity vectors (data/check_vectors.json) only show that Python and TypeScript agree with each
-other. These show the checks are right. Each Codex reproduction from the round 1 review
-(demo_review_codex_r1.md, findings 2 to 5, 8 and 9) is here: every one passed the old checks
+other. These show the checks are right. Each reproduction from the round 1 review
+(findings 2 to 5, 8 and 9) is here: every one passed the old checks
 and must fail the new ones.
 
 Only public functions that existed before the redesign are used (run_case, grounding through
@@ -54,24 +54,24 @@ def graph_on(cid, mutate):
     return run_case(cid, pages, scripted([rec, rec]))
 
 
-# --- Codex finding 2: a number passed when its digits appeared inside another number ---
+# --- Finding 2: a number passed when its digits appeared inside another number ---
 
-def test_codex_2_deductible_500_read_as_0():
+def test_finding_2_deductible_500_read_as_0():
     # C01 prints "Deductible $500 Premium $176" for Comprehensive. A read of 0 with the same quote is wrong.
     out = graph_on("C01", lambda r: cov(r, "comprehensive").update(deductible=0))
     assert out["status"] != "clean"
     assert "coverages[auto=1,line=comprehensive].deductible" in paths(out["findings"])
 
 
-def test_codex_2_purchase_price_36900_read_as_36():
+def test_finding_2_purchase_price_36900_read_as_36():
     out = graph_on("C01", lambda r: r["autos"][0]["purchase_price"].update(value=36))
     assert out["status"] != "clean"
     assert "autos[0].purchase_price" in paths(out["findings"])
 
 
-# --- Codex finding 3: purchase state and coverage identity were never checked ---
+# --- Finding 3: purchase state and coverage identity were never checked ---
 
-def test_codex_3_dcpd_flipped_to_bought():
+def test_finding_3_dcpd_flipped_to_bought():
     # C05 prints "Not purchased. Written election not to recover under DCPD." A read that says bought hides
     # the planted DCPD and Collision conflict, so the read itself must be flagged.
     def flip(r):
@@ -81,7 +81,7 @@ def test_codex_3_dcpd_flipped_to_bought():
     assert any(p.startswith("coverages[auto=1,line=dcpd]") for p in paths(out["findings"], "grounded"))
 
 
-def test_codex_3_comprehensive_relabelled_specified_perils():
+def test_finding_3_comprehensive_relabelled_specified_perils():
     # C01 prints Specified Perils as "Not purchased" and Comprehensive as bought.
     out = graph_on("C01", lambda r: cov(r, "comprehensive").update(line="specified_perils"))
     assert out["status"] != "clean"
@@ -90,15 +90,15 @@ def test_codex_3_comprehensive_relabelled_specified_perils():
     assert "coverages[auto=1,line=comprehensive]" in found  # bought on the page, missing from the read
 
 
-# --- Codex finding 4: what the certificate has that the read lacks ---
+# --- Finding 4: what the certificate has that the read lacks ---
 
-def test_codex_4_drivers_2_and_3_removed():
+def test_finding_4_drivers_2_and_3_removed():
     out = graph_on("C07", lambda r: r.update(drivers=r["drivers"][:1]))
     assert out["status"] != "clean"
     assert {"drivers[driver=2]", "drivers[driver=3]"} <= paths(out["findings"])
 
 
-def test_codex_4_applicant_name_blank():
+def test_finding_4_applicant_name_blank():
     out = graph_on("C01", lambda r: r["named_insured"]["name"].update(value=None, quote=None, page=None))
     assert out["status"] != "clean"
     assert "named_insured.name" in paths(out["findings"])
@@ -131,9 +131,9 @@ def test_letter_layout_deductible_changed():
     assert "coverages[auto=1,line=collision].deductible" in paths(out["findings"])
 
 
-# --- Codex finding 5: a retry must replace only the failed cell ---
+# --- Finding 5: a retry must replace only the failed cell ---
 
-def test_codex_5_retry_does_not_erase_a_correct_cell():
+def test_finding_5_retry_does_not_erase_a_correct_cell():
     case, pages = load("C01")
     good = truth_record(case, pages)
     first = copy.deepcopy(good)
@@ -148,7 +148,7 @@ def test_codex_5_retry_does_not_erase_a_correct_cell():
     assert out["status"] == "clean"
 
 
-# --- Codex finding 8: the scorer must count rows the key doesn't have ---
+# --- Finding 8: the scorer must count rows the key doesn't have ---
 
 def score(cid, mutate):
     case, pages = load(cid)
@@ -158,7 +158,7 @@ def score(cid, mutate):
     return score_run(run, case)
 
 
-def test_codex_8_extra_driver_99_is_counted():
+def test_finding_8_extra_driver_99_is_counted():
     def add(r):
         d = copy.deepcopy(r["drivers"][0])
         d["driver"] = 99
@@ -180,7 +180,7 @@ def test_clean_key_scores_full_with_nothing_extra():
     assert s["right"] == s["fields"] and s["extra_rows"] == []
 
 
-# --- Codex finding 9: the VIN model year cycle (49 CFR 565.15, Table VII and its note) ---
+# --- Finding 9: the VIN model year cycle (49 CFR 565.15, Table VII and its note) ---
 
 def vin_year_findings(vin, year):
     case, _ = load("C01")
@@ -190,7 +190,7 @@ def vin_year_findings(vin, year):
     return [f for f in rule_checks(rec) if f["check"] == "vin_year"]
 
 
-def test_codex_9_2003_vin_is_not_flagged():
+def test_finding_9_2003_vin_is_not_flagged():
     # 1HGCM82633A004352: position 7 is the digit 3, so position 10 ("3") is 2003, not 2033.
     assert vin_year_findings("1HGCM82633A004352", 2003) == []
 

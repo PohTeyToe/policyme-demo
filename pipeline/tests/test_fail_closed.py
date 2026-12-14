@@ -1,10 +1,10 @@
-"""Known-answer tests for the round 2 Codex review (demo_review_codex_r2.md), findings 2 to 7.
+"""Known-answer tests for the round 2 review, findings 2 to 7.
 
 Every fixture here is written by hand: two small certificates typed out cell by cell below, not
 made by make_certificates.py, and records typed to match them. The expected answers were worked
 out by reading those cells, not by calling the helpers under test (source.py's parsers, quote_holds,
 vin_years). Only the public entry points are called: all_checks, rule_checks, run_case, score_run.
-Each Codex reproduction passed on commit 1c0c476 and fails here.
+Each reproduction passed on commit 1c0c476 and fails here.
 """
 import copy
 import sys
@@ -110,9 +110,9 @@ def test_k1_right_read_is_clean():
     assert all_checks(k1_record(), [page(k1_tables())]) == []
 
 
-# --- Codex 3: decimal amounts were cut to whole dollars and passed ---
+# --- Finding 3: decimal amounts were cut to whole dollars and passed ---
 
-def test_codex_3_deductible_with_cents_is_not_verified():
+def test_finding_3_deductible_with_cents_is_not_verified():
     # "Deductible $500.50 Premium $176.00": the deductible has cents, so a read of 500 can't be called right.
     tables = with_cell(k1_tables(), 4, 2, 1, "Deductible $500.50 Premium $176.00")
     out = all_checks(k1_record(), [page(tables)])
@@ -123,13 +123,13 @@ def test_codex_3_deductible_with_cents_is_not_verified():
     assert status(out) != "clean"
 
 
-def test_codex_3_graph_does_not_route_cents_as_clean():
+def test_finding_3_graph_does_not_route_cents_as_clean():
     tables = with_cell(k1_tables(), 4, 2, 1, "Deductible $500.50 Premium $176")
     out = run_case("K1", [page(tables)], scripted([k1_record()]))
     assert out["status"] != "clean"
 
 
-def test_codex_3_quote_fallback_does_not_find_500_in_500_50():
+def test_finding_3_quote_fallback_does_not_find_500_in_500_50():
     # A layout the reader doesn't know (no tables, not the letter): only the quote check runs.
     text = "Comprehensive Deductible $500.50 Premium $176"
     rec = k1_record()
@@ -140,9 +140,9 @@ def test_codex_3_quote_fallback_does_not_find_500_in_500_50():
     assert on(out, "coverages[auto=1,line=comprehensive].premium") == []
 
 
-# --- Codex 5: malformed tables crashed, repeated drivers were merged and passed ---
+# --- Finding 5: malformed tables crashed, repeated drivers were merged and passed ---
 
-def test_codex_5_empty_table_does_not_crash_and_needs_a_person():
+def test_finding_5_empty_table_does_not_crash_and_needs_a_person():
     out = all_checks(k1_record(), [page(k1_tables() + [[]])])
     assert [x["check"] for x in on(out, "certificate")] == ["unverified"]
     out = all_checks(k1_record(), [page(k1_tables() + [[[]]])])
@@ -151,7 +151,7 @@ def test_codex_5_empty_table_does_not_crash_and_needs_a_person():
 
 
 def test_empty_premium_row_does_not_crash_and_needs_a_person():
-    # Codex round 3: a row with no cells inside the premium table raised IndexError.
+    # Review round 3: a row with no cells inside the premium table raised IndexError.
     tables = k1_tables()
     tables[6].append([])
     out = all_checks(k1_record(), [page(tables)])
@@ -162,7 +162,7 @@ def test_empty_premium_row_does_not_crash_and_needs_a_person():
     assert status(out) == "confirm"
 
 
-def test_codex_5_short_policy_row_does_not_crash():
+def test_finding_5_short_policy_row_does_not_crash():
     tables = k1_tables()
     tables[0][1] = ["KA-100", "2026/03/01"]  # the expiry cell is gone
     out = all_checks(k1_record(), [page(tables)])
@@ -170,7 +170,7 @@ def test_codex_5_short_policy_row_does_not_crash():
         assert [x["check"] for x in on(out, p)] == ["unverified"], p
 
 
-def test_codex_5_repeated_driver_row_is_not_merged():
+def test_finding_5_repeated_driver_row_is_not_merged():
     tables = k1_tables()
     tables[7].append(["1", "John Roe", "52", "Married", "30", "1", "", "", "", "0", "0", "0"])
     out = all_checks(k1_record(), [page(tables)])
@@ -179,7 +179,7 @@ def test_codex_5_repeated_driver_row_is_not_merged():
     assert status(out) != "clean"
 
 
-def test_codex_5_short_driver_row_needs_a_person():
+def test_finding_5_short_driver_row_needs_a_person():
     tables = k1_tables()
     tables[7][1] = ["1", "Jane Roe", "40", "Single", "20", "1"]
     out = all_checks(k1_record(), [page(tables)])
@@ -199,22 +199,22 @@ def test_unknown_coverage_wording_needs_a_person():
     assert [x["check"] for x in on(out, "coverages[auto=1,line=comprehensive]")] == ["unverified"]
 
 
-# --- Codex 7: a valid date in another format was reported as a blank cell ---
+# --- Finding 7: a valid date in another format was reported as a blank cell ---
 
-def test_codex_7_iso_dates_on_the_certificate_are_read_as_dates():
+def test_finding_7_iso_dates_on_the_certificate_are_read_as_dates():
     tables = with_cell(k1_tables(), 0, 1, 1, "2026-03-01")
     tables = with_cell(tables, 0, 1, 2, "2027-03-01")
     assert all_checks(k1_record(), [page(tables)]) == []
 
 
-def test_codex_7_unknown_date_format_is_unreadable_not_blank():
+def test_finding_7_unknown_date_format_is_unreadable_not_blank():
     tables = with_cell(k1_tables(), 0, 1, 1, "03/01/2026")
     out = on(all_checks(k1_record(), [page(tables)]), "policy.effective_date")
     assert [x["check"] for x in out] == ["unverified"]
     assert "blank" not in out[0]["message"]
 
 
-def test_codex_7_impossible_date_is_unreadable():
+def test_finding_7_impossible_date_is_unreadable():
     tables = with_cell(k1_tables(), 0, 1, 1, "2026/02/30")
     assert [x["check"] for x in on(all_checks(k1_record(), [page(tables)]), "policy.effective_date")] == ["unverified"]
 
@@ -225,7 +225,7 @@ def test_blank_date_cell_is_still_reported_as_blank():
     assert len(out) == 1 and "leaves this blank" in out[0]["message"]
 
 
-# --- Codex 2: C09-style letter, the make decided where make and model split ---
+# --- Finding 2: C09-style letter, the make decided where make and model split ---
 
 LETTER = (
     "Larkfield Test Insurance\n"
@@ -250,12 +250,12 @@ def letter(car):
     return [page([], text=BAND + LETTER.format(car=car))]
 
 
-def test_codex_2_letter_right_split_passes():
+def test_finding_2_letter_right_split_passes():
     out = all_checks(letter_record("Tesla", "MODEL 3 LONG RANGE AWD 4DR SEDAN"), letter("Tesla MODEL 3 LONG RANGE AWD 4DR SEDAN"))
     assert on(out, "autos[0].make") == [] and on(out, "autos[0].model_body") == []
 
 
-def test_codex_2_letter_wrong_split_is_caught():
+def test_finding_2_letter_wrong_split_is_caught():
     rec = letter_record("Tesla MODEL", "3 LONG RANGE AWD 4DR SEDAN")
     pages = letter("Tesla MODEL 3 LONG RANGE AWD 4DR SEDAN")
     out = all_checks(rec, pages)
@@ -263,14 +263,14 @@ def test_codex_2_letter_wrong_split_is_caught():
     assert run_case("L1", pages, scripted([rec]))["status"] != "clean"
 
 
-def test_codex_2_make_not_on_the_list_is_never_clean():
+def test_finding_2_make_not_on_the_list_is_never_clean():
     # "Zephyr Motors" is no make the reader knows, so it can't place the split: confirm, whatever the read says.
     out = all_checks(letter_record("Zephyr Motors", "ROADSTER 2DR COUPE"), letter("Zephyr Motors ROADSTER 2DR COUPE"))
     assert [x["check"] for x in on(out, "autos[0].make")] == ["unverified"]
     assert [x["check"] for x in on(out, "autos[0].model_body")] == ["unverified"]
 
 
-# --- Codex 4: the VIN year cycle (49 CFR 565.15 note to Table VII, 565.15(b), 565.25(b)) ---
+# --- Finding 4: the VIN year cycle (49 CFR 565.15 note to Table VII, 565.15(b), 565.25(b)) ---
 # 2T3H1RFVXNW184521: position 7 is R (a letter), position 10 is N. N is 1992 or 2022; a letter in
 # position 7 on a car, MPV or light truck means 2010 to 2039, so 2022 only.
 
@@ -284,23 +284,23 @@ def vin_year_findings(vin, year, body):
     return [x for x in rule_checks(vin_rec(vin, year, body)) if x["check"] == "vin_year"]
 
 
-def test_codex_4_letter_in_position_7_rules_out_1992():
+def test_finding_4_letter_in_position_7_rules_out_1992():
     assert len(vin_year_findings("2T3H1RFVXNW184521", 1992, "RAV4 LE 4DR SUV")) == 1
     assert vin_year_findings("2T3H1RFVXNW184521", 2022, "RAV4 LE 4DR SUV") == []
 
 
-def test_codex_4_digit_in_position_7_means_the_older_cycle():
+def test_finding_4_digit_in_position_7_means_the_older_cycle():
     # 1HGCM82633A004352: position 7 is 2 (a digit), position 10 is 3: 2003, never 2033.
     assert vin_year_findings("1HGCM82633A004352", 2003, "ACCORD EX 4DR SEDAN") == []
     assert len(vin_year_findings("1HGCM82633A004352", 2033, "ACCORD EX 4DR SEDAN")) == 1
 
 
-def test_codex_4_outside_the_scope_both_years_stay_open():
+def test_finding_4_outside_the_scope_both_years_stay_open():
     # A motorcycle is outside the position 7 rule, so N can still mean 1992.
     assert vin_year_findings("2T3H1RFVXNW184521", 1992, "TOURING MOTORCYCLE") == []
 
 
-# --- Codex 6: two extra copies of a row were counted as one ---
+# --- Finding 6: two extra copies of a row were counted as one ---
 
 def tiny_case():
     rec = k1_record()
@@ -324,7 +324,7 @@ def tiny_run(extra_bi=0, extra_44r=0):
             "status": "clean"}
 
 
-def test_codex_6_every_extra_copy_is_counted():
+def test_finding_6_every_extra_copy_is_counted():
     assert score_run(tiny_run(), tiny_case())["extra_rows"] == []
     assert len(score_run(tiny_run(extra_bi=2), tiny_case())["extra_rows"]) == 2
     assert len(score_run(tiny_run(extra_44r=2), tiny_case())["extra_rows"]) == 2
