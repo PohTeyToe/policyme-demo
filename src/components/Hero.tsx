@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useState, type ReactElement } from "react";
 import { DEFAULT_DROPPED, DRIVER, DROPPABLE, money, saved, TOTAL, TOWN, TRUCK } from "../lib/cover";
 import { POLICYME } from "../lib/quote";
 
 // The first screen: Gail's driveway in Sudbury. Each line of cover a cheaper quote leaves out changes the
 // picture (hail with no theft-and-hail cover, a dented bumper with no crash cover, a yard sign knocked
 // down) and the price, using the premiums printed on her made-up certificate.
-const ICON: Record<string, JSX.Element> = {
+const ICON: Record<string, ReactElement> = {
   collision: <path d="M3 15l2-5h10l2 5v3H3zM6 18v2M15 18v2M19 4l-2 3M22 8l-3 1M15 3l0 3" />,
   comprehensive: <path d="M6 14a4 4 0 010-8 5 5 0 019.6-1A4 4 0 1117 14zM8 18v1M12 17v1M16 18v1M10 21v1M14 21v1" />,
   increased_mrac: <path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10zM12 9v5M9.5 11.5h5" />,
