@@ -1,4 +1,5 @@
 {
+  "buildCommand": "vitest run && tsc --noEmit && vite build",
   "git": {
     "deploymentEnabled": {
       "**": false,
