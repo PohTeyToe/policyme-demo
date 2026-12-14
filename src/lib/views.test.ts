@@ -76,8 +76,8 @@ describe("new policy effective date", () => {
 
 describe("routes", () => {
   it("round-trips view, certificate, tab and run", () => {
-    for (const h of ["#/C04", "#/C03/spec", "#/C02/log/run2", "#/C01/oaf/run3", "#/results", "#/how"])
+    for (const h of ["#/C04", "#/C03/spec", "#/C02/log/run2", "#/C01/oaf/run3", "#/YOURS", "#/C03/oaf", "#/results", "#/how"])
       expect(routeHash(parseHash(h))).toBe(h);
   });
-  it("falls back to C03 for a hash it doesn't know", () => expect(routeHash(parseHash("#/nope"))).toBe("#/C03"));
+  it("falls back to C04 for a hash it doesn't know", () => expect(routeHash(parseHash("#/nope"))).toBe("#/C04"));
 });

@@ -1,0 +1,62 @@
+{
+  "source": "https://www.policyme.com/car-insurance-quotes",
+  "read": "2026-12-14",
+  "saved_text": "data/text/policyme-car-insurance-quotes.txt",
+  "heading": "What do you need to get a car insurance quote?",
+  "asks": [
+    {
+      "id": "people",
+      "text": "Name, address, and personal information for all drivers on your car insurance policy",
+      "on_certificate": true,
+      "covers": "Named insured and address; each driver's name, age, marital status and years licensed. No birth date.",
+      "elements": ["10.1", "104", "105", "106", "107"]
+    },
+    {
+      "id": "licence",
+      "text": "License number for all drivers on your policy",
+      "on_certificate": false,
+      "covers": "Not on a certificate. The broker asks, and the AGCO rule checks it against the birth date.",
+      "elements": []
+    },
+    {
+      "id": "vehicle",
+      "text": "Vehicle identification number (or make, model, year, and body style)",
+      "on_certificate": true,
+      "covers": "VIN, model year and make, model and body type, for every car.",
+      "elements": ["14.1", "15.1", "16.1"]
+    },
+    {
+      "id": "history",
+      "text": "Insurance history (including any past claims)",
+      "on_certificate": true,
+      "covers": "The current insurer, policy number and dates, and chargeable claims. Not earlier insurers.",
+      "elements": ["2", "4.1", "5.1", "6.2", "112"]
+    },
+    {
+      "id": "driving",
+      "text": "Driving history",
+      "on_certificate": true,
+      "covers": "Conviction counts by class (serious, major, minor). Not the dates or details.",
+      "elements": ["110"]
+    },
+    {
+      "id": "coverage",
+      "text": "Selected coverage options",
+      "on_certificate": true,
+      "covers": "Every coverage line with its limit, deductible and premium, plus the policy change forms.",
+      "elements": ["19", "22", "29", "33", "66", "71"]
+    }
+  ],
+  "driving_record": {
+    "heading": "Car insurance quotes by driving record",
+    "profile": "a 35-year-old woman living in London, ON",
+    "updated": "August 2026",
+    "rows": [
+      { "label": "Clean record", "premium": "$2,066", "vs": "0%" },
+      { "label": "Speeding", "premium": "$2,627", "vs": "+27%" },
+      { "label": "First at-fault accident", "premium": "$3,408", "vs": "+65%" },
+      { "label": "Major conviction", "premium": "$4,240", "vs": "+105%" },
+      { "label": "Impaired driving", "premium": "$7,020", "vs": "+240%" }
+    ]
+  }
+}

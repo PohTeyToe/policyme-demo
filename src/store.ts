@@ -1,7 +1,8 @@
 import { configureStore, createAsyncThunk, createSelector, createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { DEFAULT_CASE, routeHash, type Route, type Tab, type View } from "./route";
+import { DEFAULT_CASE, OWN, routeHash, type Route, type Tab, type View } from "./route";
 import { ruleChecks, tableCheck } from "./lib/checks";
 import { setValue } from "./lib/paths";
+import { playOrder, quoteGroups } from "./lib/quote";
 import type { CaseData, CertRecord, Finding, FormInfo, IndexData } from "./lib/types";
 
 export type { Tab, View };
@@ -20,11 +21,14 @@ interface State {
   edits: Record<string, Record<string, unknown>>; // case id -> path -> broker's value
   licence: Record<string, { licence: string; dob: string }>; // `${case}:${driverIndex}`
   scroll: Scroll | null;
+  // The read playing out on screen: which certificate and run, how many rows it has reached, and whether it's moving.
+  play: { key: string; step: number; playing: boolean };
 }
+export const DONE = 1e9;
 
 const initial: State = {
   view: "workbench", index: null, cases: {}, errors: {}, caseId: DEFAULT_CASE, run: 1, tab: "oaf",
-  selected: null, edits: {}, licence: {}, scroll: null,
+  selected: null, edits: {}, licence: {}, scroll: null, play: { key: "", step: DONE, playing: false },
 };
 
 export const loadIndex = createAsyncThunk("app/loadIndex", async () => {
@@ -38,7 +42,7 @@ export const loadCase = createAsyncThunk("app/loadCase", async (id: string) => {
   if (!r.ok) throw new Error(`${id}.json: HTTP ${r.status}`);
   return (await r.json()) as CaseData;
 }, {
-  condition: (id, { getState }) => !(getState() as { app: State }).app.cases[id],
+  condition: (id, { getState }) => id !== OWN && !(getState() as { app: State }).app.cases[id],
 });
 
 const slice = createSlice({
@@ -52,9 +56,27 @@ const slice = createSlice({
       if (r.select !== undefined) s.selected = r.select;
       if (r.scroll) s.scroll = { target: r.scroll, seq: (s.scroll?.seq ?? 0) + 1 };
     },
-    select: (s, a: PayloadAction<string | null>) => { s.selected = a.payload; },
+    // Picking a value takes over from the playback.
+    select: (s, a: PayloadAction<string | null>) => { s.selected = a.payload; s.play.step = DONE; s.play.playing = false; },
+    playStart: (s, a: PayloadAction<{ key: string; animate: boolean }>) => {
+      s.play = { key: a.payload.key, step: a.payload.animate ? -1 : DONE, playing: a.payload.animate };
+    },
+    playTick: (s, a: PayloadAction<number>) => {
+      if (!s.play.playing) return;
+      s.play.step += 1;
+      if (s.play.step >= a.payload) { s.play.step = DONE; s.play.playing = false; }
+    },
+    playToggle: (s) => {
+      if (s.play.step >= DONE) { s.play.step = -1; s.play.playing = true; } else s.play.playing = !s.play.playing;
+    },
+    // A PDF the visitor brought, read in the browser, becomes one more certificate with one run.
+    addOwn: (s, a: PayloadAction<CaseData>) => {
+      s.cases[OWN] = a.payload; s.edits[OWN] = {}; s.selected = null; s.play.key = "";
+      delete s.errors[OWN];
+    },
     // Edits name their certificate, so a form opened on one certificate can never write into another.
     edit: (s, a: PayloadAction<{ caseId: string; values: Record<string, unknown> }>) => {
+      s.play.step = DONE; s.play.playing = false;
       s.edits[a.payload.caseId] = { ...(s.edits[a.payload.caseId] ?? {}), ...a.payload.values };
     },
     undoEdit: (s, a: PayloadAction<{ caseId: string; paths: string[] }>) => {
@@ -139,3 +161,7 @@ export const selectListStatus = createSelector([sApp, selectForms], (a, forms): 
   }
   return out;
 });
+
+// PolicyMe's six items filled from the checked certificate, and the rows in the order the read plays them.
+export const selectQuote = createSelector([selectChecked], (c) => (c ? quoteGroups(c.record, c.findings) : null));
+export const selectPlayRows = createSelector([selectQuote], (g) => (g ? playOrder(g) : []));

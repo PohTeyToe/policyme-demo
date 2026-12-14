@@ -57,7 +57,12 @@ export function How() {
         <li>Real: the model runs. Claude Sonnet 5.5 through the Claude Code CLI, 2026-12-13, every attempt saved with cost and time.</li>
         <li>Made up: all {nine} certificates. Harbourline Mutual, Cedarpoint General, Larkfield Insurance and Kingsmere Insurance Brokers
           are invented names. People, addresses, VINs and premiums are invented. Each page is stamped as a made-up sample.</li>
-        <li>Not here: PolicyMe's systems, data or documents. Nothing on this page claims to know how they work.</li>
+        <li>PolicyMe's: only their public car-quote page, quoted word for word: the six things a quote needs, and their sample rates by
+          driving record. Not their systems, data or documents. Nothing on this page claims to know how their quote flow works inside.</li>
+        <li>In your browser, no model: a PDF you bring. pdf.js reads its text layer and a position reader written for FSRA's 2026 layout
+          places each value and keeps its box. On the eight made-up certificates in that layout it reads every value the answer key
+          has, and nothing else; on the letter (C09) it reads nothing rather than guess. Its values show as Unverified, since no second
+          read checks them. The rule checks on them are the same ones as everywhere else.</li>
       </ul>
 
       <h2>If this were real</h2>
@@ -79,8 +84,9 @@ export function How() {
         <li><a href="https://www.fsrao.ca/industry/auto-insurance/changes-statutory-accident-benefits-coverage-ontario-july-1-2026" target="_blank" rel="noreferrer">FSRA, changes to accident benefits coverage, July 1, 2026</a></li>
         <li><a href="https://www.fsrao.ca/industry/auto-insurance/changes-statutory-accident-benefits-coverage-ontario-july-1-2026/fsra-auto-reform-accident-benefits-optionality-qa-insurers" target="_blank" rel="noreferrer">FSRA, accident benefits optionality Q&A for insurers (updated October 14, 2026)</a></li>
         <li><a href="https://www.agco.ca/en/alcohol/information-sheet-checking-id" target="_blank" rel="noreferrer">AGCO, checking ID (Ontario licence number)</a></li>
+        <li><a href="https://www.policyme.com/car-insurance-quotes" target="_blank" rel="noreferrer">PolicyMe, car insurance quotes</a> (read 2026-12-14)</li>
       </ul>
-      <p className="src">All retrieved 2026-12-13. The pipeline, prompts, answer key and every saved run are in the repository:{" "}
+      <p className="src">FSRA and AGCO retrieved 2026-12-13. The pipeline, prompts, answer key and every saved run are in the repository:{" "}
         <a href={REPO}>github.com/PohTeyToe/policyme-demo</a>.</p>
     </main>
   );

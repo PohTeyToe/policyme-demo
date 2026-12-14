@@ -7,7 +7,10 @@ import { Panel } from "./components/Panel";
 import { Results } from "./components/Results";
 import { useAppDispatch, useAppSelector } from "./hooks";
 import { GITHUB, LINKEDIN, REPO } from "./links";
-import { certWord } from "./lib/facts";
+import { ASKS, ON_CERT, POLICYME } from "./lib/quote";
+import { OwnDrop } from "./components/OwnDrop";
+import { Proof } from "./components/Proof";
+import { OWN } from "./route";
 import { parseHash, routeHash } from "./route";
 import { actions, loadCase, loadIndex, selectChecked } from "./store";
 
@@ -65,7 +68,7 @@ export default function App() {
         <div className="brand">
           <span className="brand-mark" aria-hidden="true" />
           <span className="brand-name">Switch Intake</span>
-          <span className="brand-by">by Abdallah Safi · <a href={REPO}>code on GitHub</a></span>
+          <span className="brand-by">certificate intake for PolicyMe's AI full stack role, by Abdallah Safi · <a href={REPO}>code</a></span>
         </div>
         <nav className="nav" aria-label="Views">
           <NavLink to={{ view: "workbench" }} className={`nav-link${view === "workbench" ? " is-on" : ""}`} current={view === "workbench"}>Workbench</NavLink>
@@ -78,39 +81,13 @@ export default function App() {
 
       {view === "workbench" && (
         <main>
-          <section className="intro" aria-labelledby="intro-title">
-            <div className="intro-copy">
-              <h1 id="intro-title">A switching customer's certificate, read and checked before a broker quotes.</h1>
-              <p>
-                Since July 1, 2026 most Ontario accident benefits are optional, so a cheaper quote for someone switching insurers can
-                be cheaper because it covers less than the policy they hold. This demo has Claude read their current certificate into
-                an OAF 1 draft (Ontario's auto insurance application), checks every value in code, and tells a broker what to confirm,
-                what conflicts and which benefits to ask about.
-              </p>
-              <p className="intro-side">The same steps would work for a customer who uploads their own certificate: the checked values
-                fill in the quote form, and only the flagged ones need them.</p>
-              <p className="intro-go">
-                <NavLink to={{ caseId: "C03", tab: "spec" }} opts={{ scroll: ".panel" }} className="inline-link">Start with C03, the
-                  pre-reform certificate</NavLink>
-                <span aria-hidden="true"> · </span>
-                <NavLink to={{ caseId: "C04", tab: "oaf" }} opts={{ select: "autos[0].vin", scroll: ".frow.is-on .frow-pick" }}
-                  className="inline-link">Fix the VIN on C04</NavLink>
-              </p>
+          <section className="hero" aria-labelledby="hero-title">
+            <h1 id="hero-title">A switching driver's certificate holds {ON_CERT} of PolicyMe's {ASKS} quote inputs.</h1>
+            <div className="hero-side">
+              <p className="hero-try">Watch a recorded Claude read fill PolicyMe's list. Then fix the VIN, switch certificates, or bring your own PDF.</p>
+              <p className="hero-src fine">Source: the "{POLICYME.heading}" list on <a href={POLICYME.source} target="_blank"
+                rel="noreferrer">policyme.com</a>, read {POLICYME.read}. The one it can't fill: licence numbers.</p>
             </div>
-            <aside className="truth" aria-label="What is real and what is made up">
-              <h2>Real and made up</h2>
-              <dl>
-                <dt>Real</dt>
-                <dd>FSRA's 2026 certificate layout and data elements, OAF 1 (2026), the list of OPCF endorsement forms, the July 2026
-                  accident benefit rules, AGCO's licence-number rules, the VIN check digit. The model runs and every check.</dd>
-                <dt>Made up</dt>
-                <dd>All {index ? `${certWord(index)} ` : ""}certificates: insurers, broker, people, addresses, VINs, premiums. Each page says so.</dd>
-                <dt>Recorded</dt>
-                <dd>Claude (Sonnet 5.5) ran beforehand. This page replays its saved reads and calls no model, so no key is needed.
-                  Your edits re-run the checks live in your browser.</dd>
-              </dl>
-              <p className="truth-foot">PolicyMe didn't ask for this and isn't involved.</p>
-            </aside>
           </section>
 
           <div className="bench">
@@ -120,10 +97,13 @@ export default function App() {
                 <PageView />
                 <Panel />
               </div>
+            ) : caseId === OWN ? (
+              <div className="work work-own"><OwnDrop /></div>
             ) : (
               <div className="work work-loading" aria-busy="true"><div className="skeleton page-skel" /><div className="skeleton panel-skel" /></div>
             )}
           </div>
+          {index && <Proof />}
         </main>
       )}
       {view !== "workbench" && (index ? (view === "results" ? <Results /> : <How />) : (
@@ -133,8 +113,9 @@ export default function App() {
       <footer className="foot">
         <p>Built by Abdallah Safi · <a href={GITHUB}>github.com/PohTeyToe</a> · <a
           href={LINKEDIN}>LinkedIn</a> · <a href={REPO}>code</a></p>
-        <p className="fine">A job-application demo for PolicyMe's AI-Driven Full Stack role. Python (pdfplumber, LangGraph), React,
-          Redux Toolkit, TypeScript. Every certificate is made up, and nothing here is coverage advice.</p>
+        <p className="fine">A job-application demo for PolicyMe's AI-Driven Full Stack role. PolicyMe didn't ask for it and isn't involved;
+          the only thing of theirs here is their public car-quote page, quoted word for word. Python (pdfplumber, LangGraph), React,
+          Redux Toolkit, TypeScript, pdf.js. Every certificate is made up, and nothing here is coverage advice.</p>
       </footer>
     </div>
   );

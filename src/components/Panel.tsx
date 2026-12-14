@@ -5,7 +5,9 @@ import { askList, isPreReform, money, oafSections, rowPaths, sameCoverageSpec, t
 import { getValue, kindOf, parseInput } from "../lib/paths";
 import type { FieldState, Finding, Where } from "../lib/types";
 import { whereFor } from "../lib/where";
-import { actions, navigate, selectChecked, type Tab } from "../store";
+import { POLICYME } from "../lib/quote";
+import { OWN } from "../route";
+import { actions, DONE, navigate, selectChecked, selectPlayRows, selectQuote, type Tab } from "../store";
 import { STATUS_LABEL } from "./CaseList";
 
 const STATE_LABEL: Record<FieldState, string> = { filled: "Filled", confirm: "Confirm", conflict: "Conflict", edited: "Broker edit" };
@@ -39,11 +41,15 @@ function Crop({ where, page }: { where: Where; page: { width: number; height: nu
 const lowerFirst = (s: string) => (/^[A-Z]{2}/.test(s) ? s : s[0].toLowerCase() + s.slice(1));
 const RANK = { filled: 0, confirm: 1, conflict: 2 } as const;
 
-function FieldRow({ row }: { row: Row }) {
+// order: the row's place in the playback. Rows the read hasn't reached yet show as pending.
+function FieldRow({ row, order }: { row: Row; order?: number }) {
   const dispatch = useAppDispatch();
   const checked = useAppSelector(selectChecked)!;
-  const { selected, run } = useAppSelector((s) => s.app);
+  const { selected, run, play } = useAppSelector((s) => s.app);
   const caseId = checked.data.id;
+  const own = caseId === OWN;
+  const pending = order !== undefined && play.step < order;
+  const reading = order !== undefined && play.step === order;
   const [editing, setEditing] = useState(false);
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -92,23 +98,34 @@ function FieldRow({ row }: { row: Row }) {
     if (!editing && returnFocus.current) { returnFocus.current = false; editBtn.current?.focus(); }
   }, [editing]);
 
+  // A value the in-browser reader took from the visitor's PDF has no second check, so it says so.
+  const label = own && state === "filled" ? "Unverified" : STATE_LABEL[state];
+  const chipCls = own && state === "filled" ? "unverified" : state;
+  if (pending)
+    return (
+      <li className="frow is-pending" aria-hidden="true">
+        <div className="frow-main"><span className="frow-pick"><span className="frow-label">{row.label}</span><span className="ph" /></span></div>
+      </li>
+    );
   return (
-    <li className={`frow state-${path ? state : "derived"}${isOn ? " is-on" : ""}`}>
+    <li className={`frow state-${path ? state : "derived"}${isOn ? " is-on" : ""}${reading ? " is-reading" : ""}`}>
       <div className="frow-main">
         <button className="frow-pick" disabled={!path} onClick={() => dispatch(actions.select(isOn ? null : path!))}
           aria-expanded={path ? isOn : undefined}>
           <span className="frow-label">{row.label}</span>
           <span className="frow-value">{row.display || <em className="muted">blank</em>}</span>
         </button>
-        {path ? <span className={`chip chip-${state}`}>{STATE_LABEL[state]}</span> : <span className="chip chip-derived">{row.display === "Ask" ? "Ask" : "Derived"}</span>}
+        {path ? <span className={`chip chip-${chipCls}`}>{label}</span> : <span className="chip chip-derived">{row.display === "Ask" ? "Ask" : "Derived"}</span>}
       </div>
+      {reading && w && pg && <div className="frow-detail"><Crop where={w} page={pg} /></div>}
       {row.derived && <p className="frow-note">{row.derived}</p>}
       {fs.map((f, i) => (
         <p key={i} className={`finding sev-${f.severity}`}><strong>{CHECK_LABEL[f.check] ?? f.check}.</strong> {f.message}</p>
       ))}
       {path === "autos[0].vin" && checked.data.permit_vin && state === "conflict" && (
-        <p className="frow-note">In this demo the made-up ownership permit reads <code>{checked.data.permit_vin}</code>. Edit the VIN
-          to that and the checks run again.</p>
+        <p className="frow-note">The made-up ownership permit reads <code>{checked.data.permit_vin}</code>.{" "}
+          <button className="btn btn-fix" onClick={() => { dispatch(actions.edit({ caseId, values: { "autos[0].vin": checked.data.permit_vin } }));
+            dispatch(actions.select(path)); }}>Use the permit's VIN</button></p>
       )}
       {isOn && (
         <div className="frow-detail">
@@ -151,6 +168,73 @@ function FieldRow({ row }: { row: Row }) {
         </div>
       )}
     </li>
+  );
+}
+
+const STEP_MS = 230;
+const motionOk = () => typeof window !== "undefined" && typeof window.matchMedia === "function"
+  && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function DrivingRecord() {
+  const d = POLICYME.driving_record;
+  return (
+    <div className="pm-rates">
+      <p className="pm-rates-h">PolicyMe's own sample rates, {d.profile}:</p>
+      <ul>{d.rows.map((r) => <li key={r.label}><span>{r.label}</span> <strong>{r.vs}</strong></li>)}</ul>
+      <p className="fine">Their page, "{d.heading}", updated {d.updated}. A conviction read into the wrong count moves the quote this much.</p>
+    </div>
+  );
+}
+
+// PolicyMe's six items, filled from the certificate as the read plays out.
+function QuoteTab() {
+  const dispatch = useAppDispatch();
+  const checked = useAppSelector(selectChecked)!;
+  const groups = useAppSelector(selectQuote)!;
+  const rows = useAppSelector(selectPlayRows);
+  const { run, play } = useAppSelector((s) => s.app);
+  const key = `${checked.data.id}:${run}`;
+  useEffect(() => {
+    if (play.key !== key) dispatch(actions.playStart({ key, animate: motionOk() }));
+  }, [dispatch, key, play.key]);
+  useEffect(() => {
+    if (!play.playing) return;
+    const t = window.setInterval(() => dispatch(actions.playTick(rows.length)), STEP_MS);
+    return () => window.clearInterval(t);
+  }, [dispatch, play.playing, rows.length]);
+  // On a wide screen the panel scrolls on its own; keep the row being read in view inside it, never moving the page.
+  useEffect(() => {
+    if (play.step < 0 || play.step >= DONE) return;
+    const el = document.querySelector<HTMLElement>(".frow.is-reading");
+    const box = el?.closest<HTMLElement>(".panel");
+    if (!el || !box || box.scrollHeight <= box.clientHeight + 4 || getComputedStyle(box).overflowY !== "auto") return;
+    const top = el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+    box.scrollTo({ top: Math.max(0, top - box.clientHeight * 0.4), behavior: motionOk() ? "smooth" : "auto" });
+  }, [play.step]);
+  let order = 0;
+  let n = 0;
+  return (
+    <div className="tabbody quote">
+      <p className="quote-src">PolicyMe's list, word for word: <a href={POLICYME.source} target="_blank" rel="noreferrer">{POLICYME.heading}</a>{" "}
+        <span className="fine">(policyme.com, read {POLICYME.read})</span></p>
+      {groups.map((g) => (
+        <section key={g.id} className={`qgroup${g.ask ? "" : " is-extra"}${g.ask && !g.ask.on_certificate ? " is-off" : ""}`}
+          aria-labelledby={`q-${g.id}`}>
+          <h3 id={`q-${g.id}`}>{g.ask && <span className="qnum">{++n}</span>}<span>{g.title}</span>
+            {g.ask && <span className={`chip ${g.ask.on_certificate ? "chip-on" : "chip-off"}`}>{g.ask.on_certificate ? "On the certificate" : "Not on it"}</span>}</h3>
+          {g.ask && <p className="qcovers fine">{g.ask.covers}</p>}
+          {g.note && <p className="sec-note">{g.note}</p>}
+          {g.id === "licence" && checked.record.drivers.map((d, i) => (
+            <div key={i} className="lic-wrap"><p className="lic-who">Driver {d.driver}: {String(d.name.value ?? "")}</p>
+              <LicenceCheck caseId={checked.data.id} index={i} name={String(d.name.value ?? "")} /></div>
+          ))}
+          {g.rows.length > 0 && (
+            <ul className="frows">{g.rows.map((r, i) => <FieldRow key={`${checked.data.id}:${run}:${g.id}-${r.path ?? i}`} row={r} order={order++} />)}</ul>
+          )}
+          {g.id === "driving" && play.step >= DONE && <DrivingRecord />}
+        </section>
+      ))}
+    </div>
   );
 }
 
@@ -322,13 +406,16 @@ function LogTab() {
 }
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: "oaf", label: "OAF 1 draft" }, { id: "spec", label: "Same coverage" }, { id: "ask", label: "Ask the customer" }, { id: "log", label: "Run log" },
+  { id: "quote", label: "PolicyMe's quote list" }, { id: "oaf", label: "OAF 1 draft" }, { id: "spec", label: "Same coverage" }, { id: "ask", label: "Ask the customer" }, { id: "log", label: "Run log" },
 ];
 
 export function Panel() {
   const dispatch = useAppDispatch();
   const checked = useAppSelector(selectChecked)!;
-  const { tab, run, edits, caseId } = useAppSelector((s) => s.app);
+  const { tab, run, edits, caseId, play } = useAppSelector((s) => s.app);
+  const rows = useAppSelector(selectPlayRows);
+  const own = caseId === OWN;
+  const tabs = own ? TABS.filter((t) => t.id !== "log") : TABS;
   // Counted by value, not by finding: one value can fail two checks and is still one thing to look at.
   const worst = new Map<string, Finding["severity"]>();
   for (const f of checked.findings) if (f.severity === "error" || !worst.has(f.path)) worst.set(f.path, f.severity);
@@ -336,47 +423,78 @@ export function Panel() {
   const warns = worst.size - errs;
   const go = (t: Tab) => dispatch(navigate({ tab: t }));
   const onTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
-    const i = TABS.findIndex((t) => t.id === tab);
-    const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: TABS.length - 1 }[e.key];
+    const i = tabs.findIndex((t) => t.id === tab);
+    const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
     if (j === undefined) return;
     e.preventDefault();
-    const next = TABS[(j + TABS.length) % TABS.length].id;
+    const next = tabs[(j + tabs.length) % tabs.length].id;
     go(next);
     document.getElementById(`tab-${next}`)?.focus();
   };
   const nEdits = Object.keys(edits[caseId] ?? {}).length;
+  const reading = tab === "quote" && play.step < DONE;
+  // What the checks caught, conflicts first, each with the row it sits on, so one click opens it.
+  const rowOf = (f: Finding) => rows.findIndex((r) => rowPaths(r).some((p) => findingsFor(p, [f]).length > 0));
+  const caught = checked.findings.filter((f, i, all) => all.findIndex((g) => g.path === f.path) === i)
+    .map((f) => ({ f, at: rowOf(f) }))
+    .sort((a, b) => (a.f.severity !== b.f.severity ? (a.f.severity === "error" ? -1 : 1) : (a.at < 0 ? 1e6 : a.at) - (b.at < 0 ? 1e6 : b.at)))
+    .slice(0, 3).map(({ f, at }) => ({ f, path: at >= 0 ? rows[at].path ?? null : null }));
   return (
     <section className="panel" aria-label="Broker view">
+      <div className="panel-top">
       <div className="panel-head">
-        <p className={`status status-${checked.status}`} aria-live="polite">
-          <strong>{STATUS_LABEL[checked.status]}</strong>
-          <span>{errs} value{errs === 1 ? "" : "s"} in conflict, {warns} to confirm</span>
-        </p>
+        {reading ? (
+          <p className="status status-reading"><strong>Reading {Math.max(0, play.step + 1)} of {rows.length}</strong>
+            <span className="now">{rows[play.step] ? <>{rows[play.step].label}: <b>{rows[play.step].display || "blank"}</b></> : "the certificate"}</span></p>
+        ) : (
+          <p className={`status status-${checked.status}`} aria-live="polite">
+            <strong>{STATUS_LABEL[checked.status]}</strong>
+            <span>{errs} value{errs === 1 ? "" : "s"} in conflict, {warns} to confirm</span>
+          </p>
+        )}
         <div className="panel-tools">
-          <div className="seg" role="group" aria-label="Recorded run">
+          {tab === "quote" && (
+            <button className="btn btn-play" onClick={() => dispatch(actions.playToggle())} aria-label={play.playing ? "Pause the read" : reading ? "Resume the read" : "Replay the read"}>
+              {play.playing ? "Pause" : reading ? "Resume" : "Replay"}</button>
+          )}
+          {checked.data.runs.length > 1 && <div className="seg" role="group" aria-label="Recorded run">
             {[1, 2, 3].map((n) => (
               <button key={n} className={run === n ? "is-on" : ""} aria-pressed={run === n} onClick={() => dispatch(navigate({ run: n }))}>Run {n}</button>
             ))}
-          </div>
+          </div>}
           {nEdits > 0 && <button className="btn" onClick={() => dispatch(actions.resetEdits(caseId))}>Reset {nEdits} edit{nEdits === 1 ? "" : "s"}</button>}
         </div>
       </div>
+      {reading && <div className="readbar" aria-hidden="true"><span style={{ width: `${(Math.max(0, play.step + 1) / Math.max(1, rows.length)) * 100}%` }} /></div>}
+      {!reading && caught.length > 0 && (
+        <ul className="caught" aria-label="What the checks caught">
+          {caught.map(({ f, path }) => (
+            <li key={`${f.check}:${f.path}`} className={`sev-${f.severity}`}>
+              <button className="caught-pick" disabled={!path}
+                onClick={() => path && dispatch(navigate({ tab: tab === "quote" || tab === "oaf" ? tab : "quote" }, { select: path, scroll: ".frow.is-on .frow-pick" }))}>
+                <strong>{CHECK_LABEL[f.check] ?? f.check}.</strong> {f.message}</button>
+            </li>
+          ))}
+        </ul>
+      )}
       {isPreReform(checked.record) && tab !== "spec" && (
         <p className="reform-note">This policy started before July 1, 2026. Accident benefits it has today are optional on a new
           policy.{" "}<button className="inline-link" onClick={() => go("spec")}>See Same coverage</button></p>
       )}
       <div className="tabs" role="tablist" aria-label="Broker views">
-        {TABS.map((t) => (
+        {tabs.map((t) => (
           <button key={t.id} role="tab" id={`tab-${t.id}`} aria-selected={tab === t.id} aria-controls="tabpanel"
             tabIndex={tab === t.id ? 0 : -1} onKeyDown={onTabKey}
             className={tab === t.id ? "is-on" : ""} onClick={() => go(t.id)}>{t.label}</button>
         ))}
       </div>
+      </div>
       <div id="tabpanel" role="tabpanel" aria-labelledby={`tab-${tab}`} tabIndex={0}>
+        {tab === "quote" && <QuoteTab />}
         {tab === "oaf" && <OafTab />}
         {tab === "spec" && <SpecTab />}
         {tab === "ask" && <AskTab />}
-        {tab === "log" && <LogTab />}
+        {tab === "log" && !own && <LogTab />}
       </div>
     </section>
   );

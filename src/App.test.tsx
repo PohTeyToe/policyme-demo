@@ -14,7 +14,11 @@ const files = import.meta.glob("../public/data/*.json", { eager: true, import: "
 let failing = new Set<string>();
 const scrolled: Element[] = [];
 
+// Most tests check the settled screen, so they ask for reduced motion and the read lands at once.
+// The playback has its own tests below, with motion on.
+let reduce = true;
 beforeAll(() => {
+  window.matchMedia = ((q: string) => ({ matches: reduce && q.includes("reduce"), media: q, addEventListener() {}, removeEventListener() {} })) as never;
   window.scrollTo = () => {}; // jsdom has no layout
   Element.prototype.scrollIntoView = function (this: Element) { scrolled.push(this); };
   vi.stubGlobal("fetch", async (url: string) => {
@@ -22,10 +26,10 @@ beforeAll(() => {
     return body && !failing.has(url) ? { ok: true, status: 200, json: async () => body } : { ok: false, status: 404 };
   });
 });
-afterEach(() => { cleanup(); failing = new Set(); scrolled.length = 0; });
+afterEach(() => { cleanup(); failing = new Set(); scrolled.length = 0; reduce = true; vi.useRealTimers(); });
 
 function open(hash: string) {
-  window.history.replaceState(null, "", hash);
+  window.history.replaceState(null, "", hash || window.location.pathname);
   return render(<Provider store={makeStore()}><App /></Provider>);
 }
 const row = async (label: string) => (await screen.findByText(label)).closest("li") as HTMLElement;
@@ -158,7 +162,7 @@ describe("workbench", () => {
   });
 
   it("a bad value is refused on its own input, and nothing is worked out from it (Codex 7)", async () => {
-    open("#/C01");
+    open("#/C01/oaf");
     const conv = await row("Driver 1: serious / major / minor");
     fireEvent.click(within(conv).getByRole("button", { name: /Driver 1: serious/ }));
     fireEvent.click(within(conv).getByRole("button", { name: "Edit as the broker" }));
@@ -223,17 +227,18 @@ describe("navigation", () => {
     expect(screen.getByRole("button", { name: "Run 2" }).getAttribute("aria-pressed")).toBe("true");
   });
 
-  it("the intro's C04 link opens the VIN line and brings it on screen", async () => {
-    open("#/C01");
-    await row("Auto 1: VIN");
-    fireEvent.click(screen.getByRole("link", { name: "Fix the VIN on C04" }));
-    await waitFor(() => expect(window.location.hash).toBe("#/C04"));
-    await waitFor(() => expect(scrolled.at(-1)?.textContent).toMatch(/Auto 1: VIN/));
-    expect(document.activeElement?.textContent).toMatch(/Auto 1: VIN/);
+  it("one click puts the ownership permit's VIN on C04 and the VIN conflict clears", async () => {
+    open("#/C04");
+    const vin = await row("Auto 1: VIN");
+    expect(within(vin).getByText("Conflict")).toBeTruthy();
+    fireEvent.click(within(vin).getByRole("button", { name: "Use the permit's VIN" }));
+    const after = await row("Auto 1: VIN");
+    expect(within(after).getByText("Broker edit")).toBeTruthy();
+    expect(vinCheckOk(within(after).getByText(/^\w{17}$/, { selector: ".frow-value" }).textContent!)).toBe(true);
   });
 
   it("arrow keys move between tabs", async () => {
-    open("#/C01");
+    open("#/C01/oaf");
     const first = await screen.findByRole("tab", { name: "OAF 1 draft" });
     fireEvent.keyDown(first, { key: "ArrowRight" });
     const spec = screen.getByRole("tab", { name: "Same coverage" });
@@ -258,5 +263,65 @@ describe("navigation", () => {
     await row("Auto 1: VIN");
     expect(screen.getAllByText(/Abdallah Safi/).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link").some((a) => a.getAttribute("href") === REPO)).toBe(true);
+  });
+});
+
+describe("the first screen", () => {
+  it("opens on C04 with PolicyMe's six items, and the headline count comes from them", async () => {
+    open("");
+    expect(await screen.findByRole("heading", { level: 1 })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("A switching driver's certificate holds 5 of PolicyMe's 6 quote inputs.");
+    await row("Auto 1: VIN");
+    expect(window.location.hash).toBe("#/C04");
+    expect(screen.getByRole("tab", { name: "PolicyMe's quote list" }).getAttribute("aria-selected")).toBe("true");
+    for (const t of ["License number for all drivers on your policy", "Driving history", "Selected coverage options"])
+      expect(screen.getByText(t)).toBeTruthy();
+    expect(screen.getAllByText("On the certificate")).toHaveLength(5);
+    expect(screen.getAllByText("Not on it")).toHaveLength(1);
+  });
+
+  it("plays the read row by row, catches C04's VIN as it goes, and pauses", async () => {
+    reduce = false;
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    open("#/C04");
+    await screen.findByText("Auto 1: VIN");
+    expect(status()).toMatch(/Reading \d+ of \d+/);
+    expect(document.querySelectorAll(".frow.is-pending").length).toBeGreaterThan(10);
+    // Pause holds it still.
+    fireEvent.click(screen.getByRole("button", { name: "Pause the read" }));
+    const held = document.querySelectorAll(".frow.is-pending").length;
+    await act(async () => { vi.advanceTimersByTime(2000); });
+    expect(document.querySelectorAll(".frow.is-pending").length).toBe(held);
+    fireEvent.click(screen.getByRole("button", { name: "Resume the read" }));
+    await act(async () => { vi.advanceTimersByTime(15000); });
+    expect(document.querySelectorAll(".frow.is-pending").length).toBe(0);
+    expect(within(await row("Auto 1: VIN")).getByText("Conflict")).toBeTruthy();
+    expect(status()).toMatch(/Conflict/);
+    expect(screen.getByRole("button", { name: "Replay the read" })).toBeTruthy();
+  });
+
+  it("with reduced motion the read lands at once and nothing moves", async () => {
+    open("#/C04");
+    await row("Auto 1: VIN");
+    expect(document.querySelectorAll(".frow.is-pending").length).toBe(0);
+    expect(document.querySelector(".scan")).toBeNull();
+  });
+
+  it("typed values of your own run the rule checks for real", async () => {
+    open("#/YOURS");
+    fireEvent.click(await screen.findByRole("button", { name: "type the values" }));
+    const vin = await row("Auto 1: VIN");
+    fireEvent.click(within(vin).getByRole("button", { name: /Auto 1: VIN/ }));
+    fireEvent.click(within(vin).getByRole("button", { name: "Edit as the broker" }));
+    fireEvent.change(within(vin).getByLabelText(/Correct vin/i), { target: { value: "1FTFW1E55MFA32816" } });
+    fireEvent.click(within(vin).getByRole("button", { name: "Save and re-check" }));
+    expect(within(await row("Auto 1: VIN")).getByText("VIN check digit.")).toBeTruthy();
+    const fixed = await row("Auto 1: VIN");
+    fireEvent.click(within(fixed).getByRole("button", { name: "Edit as the broker" }));
+    fireEvent.change(within(fixed).getByLabelText(/Correct vin/i), { target: { value: "2HKRS3H7XSH302177" } });
+    fireEvent.click(within(fixed).getByRole("button", { name: "Save and re-check" }));
+    const ok = await row("Auto 1: VIN");
+    expect(within(ok).queryByText("VIN check digit.")).toBeNull();
+    expect(within(ok).getByText("Broker edit")).toBeTruthy();
   });
 });

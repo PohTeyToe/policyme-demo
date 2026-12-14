@@ -1,8 +1,12 @@
 # Switch Intake
 
-A switching customer's Ontario auto insurance certificate, read by Claude into an OAF 1 draft and checked by code before a broker quotes.
+Live: https://policyme-demo.vercel.app
 
-Most people switching car insurance already hold half the application: their current Certificate of Automobile Insurance. Since July 1, 2026, every accident benefit except medical, rehabilitation and attendant care is optional on a new policy. A policy from before that date renews with the benefits it has. A new quote has to show every optional benefit with its price, but one compared on liability and deductibles alone can be cheaper because it covers less. This demo reads the certificate into an OAF 1 draft (Ontario's auto insurance application), checks every value, and tells the broker what to confirm, what conflicts, and which benefits to ask about. The same steps would work for a customer who uploads their own certificate: the checked values fill in the quote form, and only the flagged ones need them.
+**A switching driver's certificate holds 5 of PolicyMe's 6 quote inputs.** PolicyMe's car insurance quote page lists what a quote needs ("What do you need to get a car insurance quote?", [policyme.com/car-insurance-quotes](https://www.policyme.com/car-insurance-quotes), read 2026-12-14, saved in [data/text/](data/text/policyme-car-insurance-quotes.txt)). Five of the six items are printed on the Ontario Certificate of Automobile Insurance the customer already holds: names, address and driver details; the VIN, year, make and body; the current insurer, policy dates and chargeable claims; conviction counts; and every coverage line. The sixth, licence numbers, never is. The mapping and its FSRA data element numbers are in [data/policyme.json](data/policyme.json), and a test checks every quoted line against the saved page.
+
+The first screen plays a recorded Claude read of a certificate into that list, row by row, with each value boxed on the page, and the checks catch the planted problem as it goes (C04's VIN check digit). Since July 1, 2026, every accident benefit except medical, rehabilitation and attendant care is optional on a new policy, and a policy from before that date renews with the benefits it has, so the demo also lists which benefits a like-for-like quote must ask about.
+
+A visitor can bring their own certificate: a PDF dropped on the page is read in the browser by pdf.js and a position reader for FSRA's 2026 layout ([src/lib/reader.ts](src/lib/reader.ts)), and the same rule checks run on it. No model runs on a visitor's PDF and nothing is uploaded.
 
 Built by Abdallah Safi, [github.com/PohTeyToe](https://github.com/PohTeyToe) · [LinkedIn](https://www.linkedin.com/in/abdallah-safi). Code: https://github.com/PohTeyToe/policyme-demo. It is a job-application demo for PolicyMe's AI-Driven Full Stack role. PolicyMe didn't ask for it and isn't involved.
 
@@ -12,6 +16,8 @@ Built by Abdallah Safi, [github.com/PohTeyToe](https://github.com/PohTeyToe) · 
 - **Real:** the model runs. Claude Sonnet 5.5 through the Claude Code CLI, 2026-12-13, every attempt saved with its cost and time.
 - **Made up:** all nine certificates. Insurers, broker, people, addresses, VINs and premiums are invented, and every PDF page says so.
 - **Recorded:** the site replays the saved runs and calls no model, so a visitor needs no key. Broker edits re-run the checks live in the browser.
+- **Real, PolicyMe's:** only their public car-quote page, quoted word for word (the six-item list and their driving-record sample rates). Nothing private of theirs is used.
+- **In the browser, no model:** a PDF the visitor brings. The position reader reads all eight FSRA-layout certificates here with every value matching the answer key, and reads nothing from the letter-style C09 rather than guess (`src/lib/reader.test.ts`). Its values show as Unverified, because no second read checks them; the rule checks on them are real.
 
 ## How it works
 
@@ -102,5 +108,6 @@ python pipeline/export_site.py         # writes public/data/
 - Clean digital PDFs only. Phone photos and scans would need OCR, and the cell reader would need fuzzy matching.
 - The cell reader knows two layouts. Any other layout gets the weaker quote check, which can't see a value the read left out, until someone writes its reader.
 - Nine certificates I wrote prove the method, not the accuracy. Real numbers need real certificates labelled by a broker and kept out of tuning.
-- No storage, uploads, CRM or quoting hand-off. Auto only, no home.
+- The in-browser reader for a visitor's PDF knows only FSRA's 2026 layout and needs a text layer. It places nothing it can't find by position; no model reads a visitor's file, so its values stay unverified.
+- No storage, server uploads, CRM or quoting hand-off. Auto only, no home.
 - Nothing here is coverage advice.

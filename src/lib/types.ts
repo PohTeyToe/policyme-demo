@@ -125,6 +125,8 @@ export interface CaseData {
   table: RatingTable;
   runs: Run[];
   permit_vin?: string | null; // the made-up ownership permit's VIN, only where the certificate's is wrong
+  // Only on a PDF the visitor brought: what the in-browser reader made of it.
+  reader?: { file: string; found: number; layout: "fsra" | "unknown" | "typed"; text: boolean };
 }
 
 export interface FormInfo {
