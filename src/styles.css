@@ -81,12 +81,13 @@ code { font: 0.86em var(--mono); background: var(--paper-2); padding: 0.05em 0.3
 .bench { border-top: 1px solid var(--line); max-width: 1440px; margin: 0 auto; }
 .cases { border-bottom: 1px solid var(--line); padding: 10px 24px 8px; }
 .cases-note { margin-top: 4px; }
-.case-list { list-style: none; margin: 0; padding: 0 0 4px; display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; }
+.case-list { list-style: none; margin: 0; padding: 0 0 4px; display: flex; gap: 5px; overflow-x: auto; scroll-snap-type: x proximity; }
 .case-list li { flex: 1 1 0; max-width: 170px; scroll-snap-align: start; }
 .case-list .case { padding: 6px 7px; }
 .case-list .case-title { font-size: 12.5px; }
 .case-list li { min-width: 0; }
-.case-list .case .chip { grid-column: 1 / -1; white-space: nowrap; }
+.case-list .case { min-width: 0; overflow: hidden; }
+.case-list .case .chip { grid-column: 1 / -1; white-space: nowrap; font-size: 10.5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .case {
   width: 100%; text-align: left; border: 1px solid transparent; background: none; border-radius: var(--r);
   padding: 8px 8px; cursor: pointer; display: grid; grid-template-columns: auto 1fr; gap: 2px 8px;

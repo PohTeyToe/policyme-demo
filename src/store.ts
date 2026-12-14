@@ -1,6 +1,6 @@
 import { configureStore, createAsyncThunk, createSelector, createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { DEFAULT_CASE, OWN, routeHash, type Route, type Tab, type View } from "./route";
-import { ruleChecks, tableCheck } from "./lib/checks";
+import { AS_OF, ruleChecks, tableCheck } from "./lib/checks";
 import { setValue } from "./lib/paths";
 import { playOrder, quoteGroups } from "./lib/quote";
 import type { CaseData, CertRecord, Finding, FormInfo, IndexData } from "./lib/types";
@@ -131,7 +131,10 @@ export interface Checked {
   findings: Finding[];
   edited: Set<string>;
   status: "clean" | "confirm" | "conflict";
+  asOf: string; // the day the rules are checked as of
 }
+// The visitor's local date, YYYY-MM-DD.
+export const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
 // A certificate and run, checked: the model's saved read, the broker's edits on top, grounding from the
 // pipeline (dropped for edited values), and every other check live. The list and the panel both use it.
@@ -141,9 +144,10 @@ export function checkCase(data: CaseData, runNo: number, edits: Record<string, u
   for (const [p, val] of Object.entries(edits)) record = setValue(record, p, val);
   const edited = new Set(Object.keys(edits));
   const grounding = run.grounding.filter((f) => !edited.has(f.path));
-  const findings = [...grounding, ...tableCheck(record, data.table), ...ruleChecks(record, forms)];
+  const asOf = data.id === OWN ? today() : AS_OF;
+  const findings = [...grounding, ...tableCheck(record, data.table), ...ruleChecks(record, forms, asOf)];
   const status = findings.some((f) => f.severity === "error") ? "conflict" : findings.length ? "confirm" : "clean";
-  return { data, record, findings, edited, status };
+  return { data, record, findings, edited, status, asOf };
 }
 
 export const selectChecked = createSelector([sApp, selectForms], (a, forms): Checked | null => {
@@ -163,5 +167,5 @@ export const selectListStatus = createSelector([sApp, selectForms], (a, forms): 
 });
 
 // PolicyMe's six items filled from the checked certificate, and the rows in the order the read plays them.
-export const selectQuote = createSelector([selectChecked], (c) => (c ? quoteGroups(c.record, c.findings) : null));
+export const selectQuote = createSelector([selectChecked], (c) => (c ? quoteGroups(c.record, c.findings, c.asOf) : null));
 export const selectPlayRows = createSelector([selectQuote], (g) => (g ? playOrder(g) : []));

@@ -243,7 +243,7 @@ function OafTab() {
   const run = useAppSelector((s) => s.app.run);
   return (
     <div className="tabbody">
-      {oafSections(checked.record, checked.findings).map((s) => (
+      {oafSections(checked.record, checked.findings, checked.asOf).map((s) => (
         <section key={s.id} className="oaf-sec" aria-labelledby={`sec-${s.id}`}>
           <h3 id={`sec-${s.id}`}>{s.title}</h3>
           {s.note && <p className="sec-note">{s.note}</p>}

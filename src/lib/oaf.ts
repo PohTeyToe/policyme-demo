@@ -47,19 +47,19 @@ export function isPreReform(rec: CertRecord): boolean {
 // The new policy's start. Right after the current one ends if that's soon; otherwise the customer decides,
 // since switching earlier means cancelling mid-term.
 const SOON_DAYS = 60;
-function effectiveDate(exp: unknown): Row {
+function effectiveDate(exp: unknown, asOf: string): Row {
   const label = "Effective date";
   // Only a real date is used to work anything out; the expiry row carries the error for anything else.
   if (typeof exp !== "string" || !parseIso(exp))
     return { label, display: "Ask", derived: "The current expiry date isn't readable. Ask for the date cover is needed from." };
-  if (exp < AS_OF) return { label, display: "Ask", derived: "The current policy has already ended. Ask for the date cover is needed from." };
-  const days = Math.round((Date.parse(exp) - Date.parse(AS_OF)) / 86_400_000);
+  if (exp < asOf) return { label, display: "Ask", derived: "The current policy has already ended. Ask for the date cover is needed from." };
+  const days = Math.round((Date.parse(exp) - Date.parse(asOf)) / 86_400_000);
   if (days <= SOON_DAYS) return { label, display: ymd(exp), derived: `The current policy ends in ${days} days. Starting then leaves no gap.` };
   return { label, display: "Ask", derived: `The current policy runs to ${ymd(exp)}. Ask when the new one should start; starting sooner means cancelling the current one.` };
 }
 
 // findings: a driver role with a finding gets a row even when it's blank, so no conflict is left without one.
-export function oafSections(rec: CertRecord, findings: Finding[] = []): Section[] {
+export function oafSections(rec: CertRecord, findings: Finding[] = [], asOf: string = AS_OF): Section[] {
   const p = rec.policy;
   const s: Section[] = [];
   s.push({
@@ -79,7 +79,7 @@ export function oafSections(rec: CertRecord, findings: Finding[] = []): Section[
       { label: "Expiry date", path: "policy.expiry_date", display: ymd(v(p.expiry_date)), edits: one("Expiry date", "policy.expiry_date") },
     ],
   });
-  s.push({ id: "s2", title: "2. Policy period", rows: [effectiveDate(v(p.expiry_date))] });
+  s.push({ id: "s2", title: "2. Policy period", rows: [effectiveDate(v(p.expiry_date), asOf)] });
   s.push({
     id: "s3", title: "3. Described automobiles",
     rows: rec.autos.flatMap((a, i): Row[] => {
@@ -97,7 +97,7 @@ export function oafSections(rec: CertRecord, findings: Finding[] = []): Section[
       ];
     }),
   });
-  const asOfYear = Number(AS_OF.slice(0, 4));
+  const asOfYear = Number(asOf.slice(0, 4));
   s.push({
     id: "s4", title: "4. Drivers",
     note: "Licence numbers and birth dates are never on a certificate. They're in Ask the customer.",

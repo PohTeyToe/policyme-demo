@@ -62,7 +62,8 @@ export function formCode(form: string): string {
   return (form || "").toUpperCase().replace(/\./g, "").replace(/\s+/g, " ").replace(/O E F/g, "OEF").trim();
 }
 
-export function ruleChecks(rec: CertRecord, forms: Record<string, FormInfo>): Finding[] {
+// asOf: the recorded certificates are checked as of the day they were run; a visitor's own PDF as of today.
+export function ruleChecks(rec: CertRecord, forms: Record<string, FormInfo>, asOfDay: string = AS_OF): Finding[] {
   const out: Finding[] = [];
   const add = (check: string, severity: "warn" | "error", path: string, message: string) =>
     out.push({ check, severity, path, message });
@@ -84,10 +85,10 @@ export function ruleChecks(rec: CertRecord, forms: Record<string, FormInfo>): Fi
     }
   }
   if (dx) {
-    const asOf = parseIso(AS_OF)!;
+    const asOf = parseIso(asOfDay)!;
     if (dx < asOf) {
       add("policy_expired", "error", "policy.expiry_date",
-        `Expired ${exp}, before ${AS_OF}. Ask whether the customer has been driving uninsured or has a newer certificate.`);
+        `Expired ${exp}, before ${asOfDay}. Ask whether the customer has been driving uninsured or has a newer certificate.`);
     } else {
       const days = Math.round((dx.getTime() - asOf.getTime()) / DAY);
       if (days <= 30)

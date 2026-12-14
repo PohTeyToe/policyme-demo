@@ -24,11 +24,11 @@ const HOME: Record<string, string> = { missing: "missing", s1: "people", s4: "pe
 // The vehicle rows PolicyMe's item names; the rest of section 3 shows only when something is flagged on it.
 const VEHICLE_CORE = /^autos\[\d+\]\.(vin|model_year|model_body)$/;
 
-export function quoteGroups(rec: CertRecord, findings: Finding[]): QuoteGroup[] {
+export function quoteGroups(rec: CertRecord, findings: Finding[], asOf?: string): QuoteGroup[] {
   const flagged = (r: Row) => rowPaths(r).some((p) => findingsFor(p, findings).length > 0);
   const byAsk: Record<string, Row[]> = {};
   const notes: Record<string, string[]> = {};
-  for (const s of oafSections(rec, findings)) {
+  for (const s of oafSections(rec, findings, asOf)) {
     const home = HOME[s.id] ?? "coverage";
     const rows = s.id === "s3" ? s.rows.filter((r) => (r.path && VEHICLE_CORE.test(r.path)) || flagged(r)) : s.rows;
     (byAsk[home] ??= []).push(...rows);

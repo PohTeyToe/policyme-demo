@@ -325,3 +325,17 @@ describe("the first screen", () => {
     expect(within(ok).getByText("Broker edit")).toBeTruthy();
   });
 });
+
+describe("a visitor's own values", () => {
+  it("are checked as of today, not the day the recorded runs were made", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true, now: new Date(2027, 2, 20, 12) });
+    open("#/YOURS");
+    fireEvent.click(await screen.findByRole("button", { name: "type the values" }));
+    const exp = await row("Expiry date");
+    fireEvent.click(within(exp).getByRole("button", { name: /Expiry date/ }));
+    fireEvent.click(within(exp).getByRole("button", { name: "Edit as the broker" }));
+    fireEvent.change(within(exp).getByLabelText(/Correct expiry date/i), { target: { value: "2027-03-01" } });
+    fireEvent.click(within(exp).getByRole("button", { name: "Save and re-check" }));
+    expect(within(await row("Expiry date")).getByText(/Expired 2027-03-01, before 2027-03-20/)).toBeTruthy();
+  });
+});
