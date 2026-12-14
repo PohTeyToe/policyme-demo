@@ -38,7 +38,7 @@ export function PageView() {
           <span key={i} className="hl" style={{ left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${b.w * 100}%`, height: `${b.h * 100}%` }} />
         ))}
       </div>
-      <p className="pv-hint">{w ? <>Highlighted: the line Claude quoted for this value. Code found it in the PDF's own words.</>
+      <p className="pv-hint">{w ? <>Highlighted: the line the model quoted for this value. Code found it in the PDF's own words.</>
         : <>Pick a value in the draft to see the line it came from.</>}</p>
     </section>
   );

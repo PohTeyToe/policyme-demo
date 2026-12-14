@@ -5,9 +5,9 @@ import { capital, certWord } from "../lib/facts";
 
 const STEPS: { n: string; title: string; body: string }[] = [
   { n: "1", title: "Read the PDF", body: "pdfplumber pulls the text, a layout copy of it, and every word with its position. Python, no model." },
-  { n: "2", title: "Extract", body: "Claude Sonnet 5.5 fills a fixed JSON schema. Every value comes with the exact words it was read from and the page number. Remarks are data; the prompt says never to follow them." },
+  { n: "2", title: "Extract", body: "The model fills a fixed JSON schema. Every value comes with the exact words it was read from and the page number. Remarks are data; the prompt says never to follow them." },
   { n: "3", title: "Check", body: "Code reads the certificate itself, with no model: each cell of the PDF's ruled tables, or the sentences of the one letter-style certificate. Every value is compared with its own cell (the right coverage, automobile, driver and column), as a number or a date, never as text found somewhere on the page. It checks the other way too: a driver, a bought coverage or a form the page prints must be in the read, once. A position-based read of the rating table checks the driver columns. Then the rules: VIN check digit, dates, the $200,000 minimum, direct compensation (DCPD) and Collision, OPCF endorsement forms, totals, the driver exclusion form, instructions in text." },
-  { n: "4", title: "Retry once", body: "If a reading check fails, Claude gets the reasons and reads again. Only the failed cells are replaced, one at a time. A problem in the document itself, like an expired policy, is never retried. It goes to the broker." },
+  { n: "4", title: "Retry once", body: "If a reading check fails, the model gets the reasons and reads again. Only the failed cells are replaced, one at a time. A problem in the document itself, like an expired policy, is never retried. It goes to the broker." },
   { n: "5", title: "Route", body: "Clean, confirm, or conflict. The broker sees each value with its source line, fixes what is wrong, and the checks run again." },
 ];
 
@@ -37,7 +37,7 @@ export function How() {
         character widths in a PDF text run. Image quality and fonts affect both the read and the highlight. Check the crop before
         relying on it. Your edits run format and VIN checks. A matching check digit cannot prove a VIN belongs to a car.</p>
       <p>The browser loads the tools from this site. Files stay in memory. Closing the reader clears its results.
-        The recorded experiment below is separate and used only clean digital PDFs.</p>
+        Only the recorded mock certificates have full application drafts. Your file yields candidate values to check.</p>
       <h2>The recorded experiment</h2>
       <p className="lede">A LangGraph graph in Python: extract, check, retry once if a reading check failed, route. It ran ahead of time. This
         page replays the saved runs and runs the same rule and table checks in TypeScript, so edits re-check in your browser. A test
@@ -52,9 +52,7 @@ export function How() {
 
       <details className="proof">
         <summary>How the tests check the checker</summary>
-        <p>The original review reported that 16 of 21 Python cases failed on the earlier code.
-          That historical count comes from the <a href={REPO}>README</a>. The published history starts after those fixes.
-          The fail-closed tests use two small certificates and hand-written answers, exercising the public Python and
+        <p>The fail-closed tests use two small certificates and hand-written answers, exercising the public Python and
           TypeScript entry points. Older known-answer tests reuse the generator, so they test for regressions.</p>
         <p>For cars, SUVs, vans and light trucks, VIN position 7 distinguishes the 1980 to 2009 cycle
           (digit) from 2010 to 2039 (letter) under 49 CFR 565.15. Outside that scope both cycles are accepted.</p>
@@ -88,7 +86,7 @@ export function How() {
       <ul className="plain">
         <li>Real: the FSRA certificate layout (AF-077E, 2026) and its {counts.elements} data elements, OAF 1 (AF-068, 2026), the list of {counts.forms} OPCF and OEF
           forms (the endorsements that change an Ontario auto policy), FSRA's July 2026 accident benefit pages, AGCO's licence number rules, the ISO 3779 VIN check digit.</li>
-        <li>Real: the model runs. Claude Sonnet 5.5 through the Claude Code CLI, 2026-12-13, every attempt saved with cost and time.</li>
+        <li>The model ran on 2026-12-13. Each saved attempt includes its cost and time.</li>
         <li>Made up: all {nine} certificates. Harbourline Mutual, Cedarpoint General, Larkfield Insurance and Kingsmere Insurance Brokers
           are invented names. People, addresses, VINs and premiums are invented. Each page is stamped as a made-up sample.</li>
         <li>The only PolicyMe data here comes from the public quote guide. There is no connection to their quoting system.</li>

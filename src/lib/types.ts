@@ -104,7 +104,6 @@ export interface Where {
 
 export interface Run {
   run: number;
-  model: string;
   pipeline: string;
   started: string;
   attempts: { attempt: number; feedback: string[]; cost_usd: number | null; duration_ms: number | null; first_findings: Finding[] }[];
@@ -166,6 +165,7 @@ export interface RunSummary {
 }
 
 export interface IndexData {
+  c04Premiums: { total: number; collision: number; comprehensive: number };
   as_of: string;
   reform_date: string;
   cases: { id: string; title: string; planted: string; layout: string; insured: string; insurer: string; expected: { check: string; path: string }[] }[];
@@ -174,7 +174,7 @@ export interface IndexData {
   runs_a: RunSummary[];
   forms: FormInfo[];
   counts: { elements: number; forms: number; vectors: number };
-  log: { started: string; finished?: string; model: string; runs: number; cases: string[]; prompt: string; pipeline?: string; answer_key_sha256: string; claude_cli: string; note?: string }[];
+  log: { started: string; finished?: string; runs: number; cases: string[]; prompt: string; pipeline?: string; answer_key_sha256: string; note?: string }[];
 }
 
 export type FieldState = "filled" | "confirm" | "conflict" | "edited";

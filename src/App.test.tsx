@@ -137,7 +137,7 @@ describe("workbench", () => {
     expect(document.querySelectorAll(".frow .chip-confirm")).toHaveLength(1);
   });
 
-  it("a draft opened on one certificate never saves into another (Codex 1)", async () => {
+  it("a draft opened on one certificate never saves into another", async () => {
     open("#/C04");
     const vin = await row("Auto 1: VIN");
     const c04 = within(vin).getByText(/^\w{17}$/, { selector: ".frow-value" }).textContent!;
@@ -159,7 +159,7 @@ describe("workbench", () => {
     expect(within(back).queryByText("Broker edit")).toBeNull();
   });
 
-  it("a bad value is refused on its own input, and nothing is worked out from it (Codex 7)", async () => {
+  it("a bad value is refused on its own input, and nothing is worked out from it", async () => {
     open("#/C01");
     const conv = await row("Driver 1: serious / major / minor");
     fireEvent.click(within(conv).getByRole("button", { name: /Driver 1: serious/ }));
@@ -183,7 +183,7 @@ describe("workbench", () => {
     expect(period()).toBe(start);
   });
 
-  it("the list badge follows the saved edits after leaving the certificate (Codex 10)", async () => {
+  it("the list badge follows the saved edits after leaving the certificate", async () => {
     open("#/C04");
     const vin = await row("Auto 1: VIN");
     const fixed = within(vin).getByText(/^1FTFW1E\w+$/, { selector: "code" }).textContent!;
@@ -288,4 +288,15 @@ describe("The public example and the separate mock interview", () => {
       cleanup();
     }
   });
+});
+
+it("keeps the retired claims and the mock quote separate from current results", async () => {
+  open("#/results");
+  const changes = await screen.findByRole("heading", { name: "What changed on 2026-12-14" });
+  const notes = changes.nextElementSibling!.textContent;
+  expect(notes).toMatch(/retired.*5 of 6.*two complete.*three partial/);
+  expect(notes).toMatch(/\$2,255.*\$1,382.*\$873/);
+  expect(notes).toContain("eight fully matching browser reads");
+  expect(notes).toContain("from six pages to eight pages");
+  expect(REPO).toBe("https://github.com/PohTeyToe/policyme-demo");
 });

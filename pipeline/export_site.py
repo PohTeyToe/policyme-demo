@@ -83,7 +83,7 @@ def main():
             else:
                 note = None
             runs.append({
-                "run": n, "model": r["model"], "pipeline": r["pipeline"], "started": r["started"],
+                "run": n, "pipeline": r["pipeline"], "started": r["started"],
                 "attempts": [{"attempt": a["attempt"], "feedback": [f["path"] for f in a["feedback"]],
                               "cost_usd": a["cost_usd"], "duration_ms": a["duration_ms"],
                               "first_findings": [f for f in (a.get("findings") or []) if f["check"] in ("grounded", "table_column")]}
@@ -119,12 +119,17 @@ def main():
         "a_v2": {"label": "Set A, re-checked with today's checks", "summary": res_a2["summary"]["claude-sonnet-5-5"]},
         "b": {"label": "Set B, pipeline v2", "summary": res_b["summary"]["claude-sonnet-5-5"]},
     }
+    # The earlier mock comparison subtracted two named premiums from C04's annual total.
+    policy = cases["C04"]
+    premiums = {row["line"]: row["premium"] for row in policy["coverages"]}
     dump(OUT / "index.json", {
+        "c04Premiums": {"total": policy["premiums"]["total_policy_premium"],
+                        "collision": premiums["collision"], "comprehensive": premiums["comprehensive"]},
         "as_of": AS_OF.isoformat(), "reform_date": REFORM_DATE.isoformat(), "cases": index_cases,
         "sets": sets, "runs_b": summary_rows(res_b), "runs_a": summary_rows(res_a1),
         "forms": [{"code": f["code"], "title": f["title"], "policy": f["policy"]} for f in FORMS.values()],
         "counts": {"elements": len(load(DATA / "fsra_certificate_elements.json")), "forms": len(FORMS), "vectors": len(vectors)},
-        "log": [{k: e.get(k) for k in ("started", "finished", "model", "runs", "cases", "prompt", "pipeline", "answer_key_sha256", "claude_cli", "note")} for e in log],
+        "log": [{k: e.get(k) for k in ("started", "finished", "runs", "cases", "prompt", "pipeline", "answer_key_sha256", "note")} for e in log],
     }, indent=None)
     dump(DATA / "check_vectors.json", vectors)
     print(f"{len(index_cases)} cases, {len(vectors)} check vectors")

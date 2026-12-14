@@ -81,11 +81,11 @@ export default function App() {
               <h1 id="intro-title">A switching customer's certificate, read and checked before a broker quotes.</h1>
               <p>
                 Since July 1, 2026 most Ontario accident benefits are optional, so a cheaper quote for someone switching insurers can
-                be cheaper because it covers less than the policy they hold. This demo has Claude read their current certificate into
-                an OAF 1 draft (Ontario's auto insurance application), checks every value in code, and tells a broker what to confirm,
+                be cheaper because it covers less than the policy they hold. The recorded model read each mock certificate into
+                an OAF 1 draft (Ontario's auto insurance application). Code checks each value and tells a broker what to confirm,
                 what conflicts and which benefits to ask about.
               </p>
-              <p className="intro-side">This desk replays mock cases. The local reader checks individual fields on your own file. A customer quote form could use checked fields and ask for the rest.</p>
+              <p className="intro-side">This desk replays mock cases. The local reader finds candidate values in your file. It cannot fill an application.</p>
               <p className="intro-go">
                 <NavLink to={{ caseId: "C03", tab: "spec" }} opts={{ scroll: ".panel" }} className="inline-link">Start with C03, the
                   pre-reform certificate</NavLink>
@@ -103,7 +103,7 @@ export default function App() {
                 <dt>Made up</dt>
                 <dd>All {index ? `${certWord(index)} ` : ""}certificates: insurers, broker, people, addresses, VINs, premiums. Each page says so.</dd>
                 <dt>Recorded</dt>
-                <dd>Claude (Sonnet 5.5) ran beforehand. This page replays its saved reads and calls no model, so no key is needed.
+                <dd>The model ran beforehand. This page replays its saved reads and calls no model, so no key is needed.
                   Your edits re-run the checks live in your browser.</dd>
               </dl>
               <p className="truth-foot">PolicyMe didn't ask for this and isn't involved.</p>

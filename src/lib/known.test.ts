@@ -17,7 +17,7 @@ const checks = (rec: CertRecord) => ruleChecks(rec, forms).map((f) => `${f.check
 describe("VIN model year (49 CFR 565.15, Table VII and its note)", () => {
   it("on a sedan, a digit in position 7 means 1980 to 2009", () => expect(vinYears("1HGCM82633A004352", "ACCORD EX 4DR SEDAN")).toEqual([2003]));
   it("with no body named, a letter in position 7 leaves both cycles", () => expect(vinYears("2T3H1RFVXNW184521")).toEqual([1992, 2022]));
-  it("a correct 2003 VIN raises nothing (Codex 9)", () => {
+  it("a correct 2003 VIN raises nothing", () => {
     const rec = setValue(setValue(base, "autos[0].vin", "1HGCM82633A004352"), "autos[0].model_year", 2003);
     expect(checks(rec).filter((c) => c.startsWith("vin_"))).toEqual([]);
   });
@@ -27,7 +27,7 @@ describe("VIN model year (49 CFR 565.15, Table VII and its note)", () => {
   });
 });
 
-describe("dates (Codex 7)", () => {
+describe("dates", () => {
   it("a bad expiry is an error on the expiry, not the effective date", () => {
     expect(checks(setValue(base, "policy.expiry_date", "zzz")).filter((c) => c.startsWith("policy_dates")))
       .toEqual(["policy_dates policy.expiry_date"]);
@@ -64,7 +64,7 @@ describe("rating table by position", () => {
   });
 });
 
-describe("each editable amount has its own control (Codex 6)", () => {
+describe("each editable amount has its own control", () => {
   it("a bought coverage row edits limit, deductible and premium separately", () => {
     const row = oafSections(base).flatMap((s) => s.rows).find((r) => r.label === "Auto 1: Collision or upset")!;
     expect(row.edits!.map((e) => e.path)).toEqual([

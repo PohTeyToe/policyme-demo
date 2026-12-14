@@ -1,3 +1,4 @@
+import { MAX_PDF_PAGES } from "./limits";
 import { findFields, type Field, type Page } from "./fields";
 import type { PDFPageProxy, PageViewport } from "pdfjs-dist";
 
@@ -63,7 +64,7 @@ export async function readFile(file: File, signal: AbortSignal, update: Update) 
   try {
     const doc = await task.promise;
     const pages: Page[] = [];
-    if (doc.numPages > 8) throw Error("Select a certificate of up to 8 pages.");
+    if (doc.numPages > MAX_PDF_PAGES) throw Error(`Select a certificate of up to ${MAX_PDF_PAGES} pages.`);
     for (let number = 1; number <= doc.numPages; number++) {
       signal.throwIfAborted();
       update(`Reading page ${number} of ${doc.numPages}…`);

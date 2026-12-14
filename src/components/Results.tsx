@@ -1,5 +1,5 @@
 import { useAppSelector } from "../hooks";
-import { RESULT_ROWS, SET_ORDER, capital, certWord, setAColumns, stillWrong, stillWrongNote } from "../lib/facts";
+import { CHANGES_TITLE, earlierDemo, RESULT_ROWS, SET_ORDER, capital, certWord, setAColumns, stillWrong, stillWrongNote } from "../lib/facts";
 import { REPO } from "../links";
 import { STATUS_LABEL } from "./CaseList";
 import { NavLink } from "./NavLink";
@@ -36,8 +36,7 @@ export function Results() {
         deductible inside "$500", a bought line marked not bought, a driver left out. Grounding was rebuilt. Code now reads each cell
         from the certificate itself (the PDF's ruled tables, or the letter's sentences on C09) and compares every value with its own
         cell: the right coverage, automobile, driver and column. It also checks the other way, so a driver, a bought coverage or a
-        form the page prints can't go missing from the read. A retry now replaces only the cells that failed. Every number on this
-        page is re-scored that way from the saved runs, with no new model call.</p>
+        form the page prints can't go missing from the read. A retry now replaces only the cells that failed. The build recalculates the set B scores from the saved runs without a new model call.</p>
       <p>A third review made the reader fail closed. A cell it can't read for certain (an amount with cents, a date format it doesn't
         know, a short row, an automobile or driver printed twice) now shows as Could not verify and goes to the broker. Before, the
         reader cut it short or dropped it, and the value could pass.</p>
@@ -47,6 +46,11 @@ export function Results() {
 
       <h2>Set B differences from the key</h2>
       <p>{stillWrong(index)} {stillWrongNote(index)}</p>
+
+      <h2>{CHANGES_TITLE}</h2>
+      <ul className="plain">
+        {earlierDemo(index).map(note => <li key={note}>{note}</li>)}
+      </ul>
 
       <h2>Every set B run</h2>
       <div className="tablewrap">
@@ -77,8 +81,8 @@ export function Results() {
       <h2>Run log</h2>
       <ul className="plain">
         {index.log.map((l, i) => (
-          <li key={i}>{l.started.slice(0, 16).replace("T", " ")} UTC: {l.model}, {l.runs} run{l.runs === 1 ? "" : "s"} of {l.cases.join(", ")},
-            prompt {l.prompt}{l.pipeline ? `, pipeline ${l.pipeline}` : ""}, {l.claude_cli}. {l.note}</li>
+          <li key={i}>{l.started.slice(0, 16).replace("T", " ")} UTC · {l.runs} run{l.runs === 1 ? "" : "s"} of {l.cases.join(", ")},
+            prompt {l.prompt}{l.pipeline ? `, pipeline ${l.pipeline}` : ""}. {l.note}</li>
         ))}
       </ul>
       <p className="src">Answer key SHA-256: <code className="hash">{index.log[0]?.answer_key_sha256}</code>. It is the hash of the

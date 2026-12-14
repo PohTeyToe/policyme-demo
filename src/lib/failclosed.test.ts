@@ -1,4 +1,4 @@
-// Known-answer tests for the round 2 Codex review (demo_review_codex_r2.md), findings 3 and 4, on the
+// Known-answer tests for the second review, findings 3 and 4, on the
 // browser side. The record below is typed by hand, not taken from the exported runs, and the answers
 // were worked out from the VINs and the typed inputs, not from the functions under test. Only the
 // entry points are called: ruleChecks (what the panel runs) and parseInput (what the edit box runs).
@@ -22,7 +22,7 @@ function car(vin: string, year: number, body: string): CertRecord {
 const vinYear = (vin: string, year: number, body: string) =>
   ruleChecks(car(vin, year, body), {}).filter((x) => x.check === "vin_year").length;
 
-describe("VIN year cycle, 49 CFR 565.15 note to Table VII (Codex 4)", () => {
+describe("VIN year cycle, 49 CFR 565.15 note to Table VII", () => {
   // 2T3H1RFVXNW184521: position 7 is R, a letter; position 10 is N, which is 1992 or 2022.
   it("a letter in position 7 on an SUV rules out 1992", () => expect(vinYear("2T3H1RFVXNW184521", 1992, "RAV4 LE 4DR SUV")).toBe(1));
   it("and allows 2022", () => expect(vinYear("2T3H1RFVXNW184521", 2022, "RAV4 LE 4DR SUV")).toBe(0));
@@ -34,7 +34,7 @@ describe("VIN year cycle, 49 CFR 565.15 note to Table VII (Codex 4)", () => {
   it("outside the rule's scope both years stay open", () => expect(vinYear("2T3H1RFVXNW184521", 1992, "TOURING MOTORCYCLE")).toBe(0));
 });
 
-describe("broker amounts are whole dollars, never rounded (Codex 3)", () => {
+describe("broker amounts are whole dollars, never rounded", () => {
   const ded = "coverages[auto=1,line=comprehensive].deductible";
   it("refuses cents with the reason", () => {
     const r = parseInput(ded, "500.50");
@@ -50,7 +50,7 @@ describe("broker amounts are whole dollars, never rounded (Codex 3)", () => {
   it("refuses a fraction where a count goes", () => expect(parseInput("autos[0].annual_km", "12.5").ok).toBe(false));
 });
 
-describe("broker dates: every supported format, real dates only (Codex 7)", () => {
+describe("broker dates: every supported format, real dates only", () => {
   const exp = "policy.expiry_date";
   it("reads the three formats a certificate prints", () => {
     expect(parseInput(exp, "2027-03-01")).toEqual({ ok: true, value: "2027-03-01" });

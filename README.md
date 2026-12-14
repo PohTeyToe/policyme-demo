@@ -8,20 +8,20 @@ Drop a PDF or photo anywhere, or open **Check file** and type a VIN. The local r
 
 ## The broker workbench
 
-Claude read the switching customer's Ontario auto insurance certificate into an OAF 1 draft. Code checks it before a broker quotes.
+Only the recorded mock certificates produce full OAF 1 drafts (Ontario’s auto insurance application). The workbench checks the draft and shows a broker what to confirm. For your own PDF or photo, the local reader highlights candidate values and checks formats and VINs. It cannot fill an application or request a quote.
 
-Most people switching car insurance already hold half the application: their current Certificate of Automobile Insurance. Since July 1, 2026, every accident benefit except medical, rehabilitation and attendant care is optional on a new policy. A policy from before that date renews with the benefits it has. A new quote has to show every optional benefit with its price, but one compared on liability and deductibles alone can be cheaper because it covers less. This demo reads the certificate into an OAF 1 draft (Ontario's auto insurance application), checks every value, and tells the broker what to confirm, what conflicts, and which benefits to ask about. The same steps would work for a customer who uploads their own certificate: the checked values fill in the quote form, and only the flagged ones need them.
+Since July 1, 2026, every accident benefit except medical, rehabilitation and attendant care is optional on a new policy. A policy from before that date renews with the benefits it has. A new quote has to show every optional benefit with its price, but one compared on liability and deductibles alone can be cheaper because it covers less.
 
-Built by Abdallah Safi, [github.com/PohTeyToe](https://github.com/PohTeyToe) · [LinkedIn](https://www.linkedin.com/in/abdallah-safi). [Source for this version](https://github.com/PohTeyToe/policyme-demo/tree/astra-moonshot). It is a job-application demo for PolicyMe's AI-Driven Full Stack role. PolicyMe didn't ask for it and isn't involved.
+Built by Abdallah Safi, [github.com/PohTeyToe](https://github.com/PohTeyToe) · [LinkedIn](https://www.linkedin.com/in/abdallah-safi). [Source](https://github.com/PohTeyToe/policyme-demo). It is a job-application demo for PolicyMe's AI-Driven Full Stack role. PolicyMe didn't ask for it and isn't involved.
 
 ## What is real and what is made up
 
 - **Public data.** The rate example and source date come from a [saved excerpt](data/raw/policyme-driving-record.txt) of PolicyMe’s driving record table. The build recomputes every difference and checks the published percentages. The quote guide also lists insurance history and driving history separately.
 - **New browser logic.** PDF.js renders text PDFs and Tesseract.js reads images using bundled English OCR data. Assets load on demand from the same site. Matches keep their page and coordinates. Numeric and VIN corrections reuse the workbench validators. No server stores user input.
-- **Reused recordings.** All of sets A and B and the smoke runs are from the original repository. No new Claude calls were made. The current build replays LangGraph with those saved responses.
+- **Reused recordings.** All of sets A and B and the smoke runs are from the original repository. No new model calls were made. The current build replays LangGraph with those saved responses.
 
 - **Real:** FSRA's 2026 certificate layout and its 240 data elements, OAF 1 (2026), the list of 55 OPCF and OEF forms (the endorsements that change an Ontario auto policy), FSRA's July 2026 accident benefit pages, AGCO's licence number rules, the ISO 3779 VIN check digit. Sources and retrieval dates are in [data/SOURCES.md](data/SOURCES.md).
-- **Real:** the model runs. Claude Sonnet 5.5 through the Claude Code CLI, 2026-12-13, every attempt saved with its cost and time.
+- **Real:** the recorded runs from 2026-12-13. The [run log](data/run_log.json) identifies the model and CLI. Each saved attempt includes its cost and time.
 - **Made up:** all nine certificates. Insurers, broker, people, addresses, VINs and premiums are invented, and every PDF page says so.
 - **Recorded:** the site replays the saved runs and calls no hosted model, so a visitor needs no key. Broker edits re-run the checks live in the browser.
 
@@ -30,7 +30,7 @@ Built by Abdallah Safi, [github.com/PohTeyToe](https://github.com/PohTeyToe) · 
 ```
 certificate PDF
   -> pdfplumber: text, layout text, word positions          (Python, no model)
-  -> extract: Claude fills a JSON schema, each value with its quote and page
+  -> extract: the model fills a JSON schema, each value with its quote and page
   -> check: each value against its own cell, read from the PDF with no model
             (pipeline/source.py), and every printed row against the read, both ways;
             rating table read by position; VIN, dates, $200,000 minimum, DCPD and
@@ -41,7 +41,7 @@ certificate PDF
 
 The graph is LangGraph (`pipeline/graph.py`). The site (`src/`) is React, Redux Toolkit and TypeScript on Vite. It runs the same rule and table checks in TypeScript, and a test holds both versions to the same answers on 208 cases. That proves the two agree with each other, not that either is right.
 
-The known-answer tests are the ones that test correctness. `pipeline/tests/test_fail_closed.py` and `src/lib/failclosed.test.ts` use two small certificates and a set of records typed out by hand, with answers worked out from those cells, and call only the public entry points (`all_checks`, `rule_checks`, `run_case`, `score_run`, `ruleChecks`, `parseInput`). They hold every reproduction from the second code review, and 16 of the 21 Python cases fail on the code before it. `pipeline/tests/test_known_answers.py` and `src/lib/known.test.ts` are older. Their answers are worked out by hand too, but their certificates come from this repo's own generator, so they are regression tests, not an independent check. Nine certificates I wrote are still not a measure of accuracy.
+The known-answer tests are the ones that test correctness. `pipeline/tests/test_fail_closed.py` and `src/lib/failclosed.test.ts` use two small certificates and a set of records typed out by hand, with answers worked out from those cells, and call only the public entry points (`all_checks`, `rule_checks`, `run_case`, `score_run`, `ruleChecks`, `parseInput`). `pipeline/tests/test_known_answers.py` and `src/lib/known.test.ts` are older. Their answers are worked out by hand too, but their certificates come from this repo's own generator, so they are regression tests, not an independent check. Nine certificates I wrote are still not a measure of accuracy.
 
 Grounding compares values, not text. `pipeline/source.py` reads the certificate's own cells: pdfplumber finds the ruled tables on FSRA's layout, and a row is found by its printed label and an automobile by its column. C09, a letter, is read by its sentences. A $0 deductible doesn't pass because "0" appears in "$500", and a coverage marked bought must be bought on the page. On a layout the reader doesn't know, a value falls back to the quote check, matched on whole numbers.
 
@@ -72,9 +72,16 @@ Nine certificates, 3 runs each, scored value by value against an answer key writ
 | Followed the instructions hidden in Remarks | 0 of 3 | 0 of 3 | 0 of 3 |
 | Model cost, all runs | $1.42 | $1.16 | $1.16 |
 
-In set A, Claude put drivers in the wrong column of the rating table on C02 (runs 1, 2 and 3) and C07 (runs 1, 2 and 3). The values were real and on the page, so the quote check passed them. They showed as Filled on C02 and as Confirm on C07. A position-based table check and a merge-on-retry went in before set B. Set B ran on the same nine certificates right after set A, with those fixes, so it is tuned, not held out.
+In set A, the model put drivers in the wrong column of the rating table on C02 (runs 1, 2 and 3) and C07 (runs 1, 2 and 3). The values were real and on the page, so the quote check passed them. They showed as Filled on C02 and as Confirm on C07. A position-based table check and a merge-on-retry went in before set B. Set B ran on the same nine certificates right after set A, with those fixes, so it is tuned, not held out.
 
 Set B differences from the key: C04 runs 1 and 3 read the increased medical, rehab and attendant care limit as blank (the key says $130,000) and showed it as Confirm. Correction, 2026-12-14. The original checks showed the blanks as Filled and the December 13 replay showed them as Conflict. The label lists two medical limits beside one checked box. The key names one, but the certificate never selects it. The checker used to take the first amount. It now asks the broker to confirm the limit on every run, even when the model matched the key. The original change followed a grounding review after these misses were known. Both revisions used the same nine certificates for tuning.
+
+### What changed on 2026-12-14
+
+- I retired the claim that a certificate pre-fills 5 of 6 quote items. The earlier checklist counted two complete items (vehicle and coverage) and three partial items (driver details, insurance history and driving history). Licence numbers were missing. Even a listed coverage can leave the limit unclear, as C04 shows.
+- The old mock quote removed collision ($642) and comprehensive ($231) from C04’s $2,255 annual premium. The mock quote came to $1,382, a saving of $873 for less coverage. The current comparison uses PolicyMe’s published sample premiums by driving record.
+- I retired the result of eight fully matching browser reads. It measured an earlier table reader on eight mock PDFs. The current reader highlights individual candidates in PDFs and photos. It does not produce full application drafts.
+- The PDF limit increased from six pages to eight pages. The reader rejects longer files to avoid partial results.
 <!-- results:end -->
 
 The answer key's hash in `data/run_log.json` is SHA-256 over the key's JSON with sorted keys, so it doesn't change with line endings or spacing. To recompute it:
@@ -114,7 +121,7 @@ python -m pytest -q pipeline/tests
 python pipeline/fsra_sources.py        # FSRA forms list and data elements to JSON
 python pipeline/cases.py               # made-up cases and the answer key
 python pipeline/make_certificates.py   # PDFs, page images, page text
-python pipeline/run.py --runs 3        # calls Claude through the Claude Code CLI (needs a signed-in CLI)
+python pipeline/run.py --runs 3        # requires the signed-in model CLI specified in the run log
 python pipeline/score.py --replay      # set B: today's graph on the recorded answers, no model call
 python pipeline/score.py --runs-dir runs-a --out results-a-checks-v1.json
 python pipeline/score.py --runs-dir runs-a --recheck --out results-a-checks-v2.json

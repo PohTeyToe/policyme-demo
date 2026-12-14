@@ -1,6 +1,7 @@
-// Every number and run list the Results page and the README state, computed from index.json.
-// Nothing here is typed by hand, so the prose can't drift from the data (src/readme.test.ts).
+// Shared results, computed from index.json, and dated notes on retired claims.
+// src/readme.test.ts checks the README against the same output the site uses.
 // Imports carry a .ts extension so scripts/readme.ts can run this file in plain Node.
+import { MAX_PDF_PAGES } from "../reader/limits.ts";
 import { fieldLabel } from "./labels.ts";
 import type { IndexData, RunSummary, SetSummary } from "./types";
 
@@ -86,7 +87,26 @@ export function setAColumns(index: IndexData): string {
   const statesOf = (c: string) => [...new Set(groups.filter((g) => g.case === c).flatMap((g) => g.states))];
   const where = listJoin(cases.map((c) => `${c} (${runsText(runsOf(c))})`));
   const shown = listJoin(cases.map((c) => `as ${states(statesOf(c))} on ${c}`));
-  return `In set A, Claude put drivers in the wrong column of the rating table on ${where}. The values were real and on the page, so the quote check passed them. They showed ${shown}.`;
+  return `In set A, the model put drivers in the wrong column of the rating table on ${where}. The values were real and on the page, so the quote check passed them. They showed ${shown}.`;
+}
+
+// The same dated notes appear on the Results page and in the generated README.
+export const CHANGES_TITLE = "What changed on 2026-12-14";
+
+export function earlierDemo(index: IndexData): string[] {
+  const { total, collision, comprehensive } = index.c04Premiums;
+  const difference = collision + comprehensive;
+  return [
+    "I retired the claim that a certificate pre-fills 5 of 6 quote items. The earlier checklist counted two complete items " +
+      "(vehicle and coverage) and three partial items (driver details, insurance history and driving history). " +
+      "Licence numbers were missing. Even a listed coverage can leave the limit unclear, as C04 shows.",
+    `The old mock quote removed collision (${money(collision)}) and comprehensive (${money(comprehensive)}) from C04’s ` +
+      `${money(total)} annual premium. The mock quote came to ${money(total - difference)}, a saving of ${money(difference)} for less coverage. ` +
+      "The current comparison uses PolicyMe’s published sample premiums by driving record.",
+    "I retired the result of eight fully matching browser reads. It measured an earlier table reader on eight mock PDFs. " +
+      "The current reader highlights individual candidates in PDFs and photos. It does not produce full application drafts.",
+    `The PDF limit increased from six pages to ${WORDS[MAX_PDF_PAGES] ?? MAX_PDF_PAGES} pages. The reader rejects longer files to avoid partial results.`,
+  ];
 }
 
 // The README's Results section, between the markers in README.md.
@@ -104,6 +124,10 @@ export function readmeResults(index: IndexData): string {
     `${setAColumns(index)} A position-based table check and a merge-on-retry went in before set B. Set B ran on the same ${certWord(index)} certificates right after set A, with those fixes, so it is tuned, not held out.`,
     "",
     `Set B differences from the key: ${stillWrong(index)} ${stillWrongNote(index)}`.trim(),
+    "",
+    `### ${CHANGES_TITLE}`,
+    "",
+    ...earlierDemo(index).map(note => `- ${note}`),
   ].join("\n");
 }
 

@@ -60,3 +60,26 @@ def test_every_run_log_uses_the_original_key():
 
     key = json.dumps(load("data/answer_key.json"), sort_keys=True).encode()
     assert {entry["answer_key_sha256"] for entry in load("data/run_log.json")} == {hashlib.sha256(key).hexdigest()}
+
+
+def test_earlier_mock_comparison_matches_every_recorded_c04_read():
+    premiums = load("public/data/index.json")["c04Premiums"]
+    reads = sorted((ROOT / "data/runs").glob("C04-*.json"))
+    assert reads
+    for path in reads:
+        record = load(path)["record"]
+        assert premiums["total"] == record["premiums"]["total_policy_premium"]["value"]
+        for line in ("collision", "comprehensive"):
+            row, = [r for r in record["coverages"] if r["line"] == line]
+            assert row["selected"] and premiums[line] == row["premium"]
+    difference = premiums["collision"] + premiums["comprehensive"]
+    assert (difference, premiums["total"] - difference) == (873, 1382)
+
+
+def test_site_export_omits_model_and_cli_identifiers():
+    index = load("public/data/index.json")
+    for entry in index["log"]:
+        assert "model" not in entry and "claude_cli" not in entry
+    for case in index["cases"]:
+        for run in load(f"public/data/{case['id']}.json")["runs"]:
+            assert "model" not in run

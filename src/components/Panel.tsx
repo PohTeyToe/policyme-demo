@@ -288,7 +288,6 @@ function LogTab() {
   return (
     <div className="tabbody">
       <dl className="facts">
-        <div><dt>Model</dt><dd>{r.model} through the Claude Code CLI</dd></div>
         <div><dt>Pipeline</dt><dd>{r.pipeline}, prompt p1</dd></div>
         <div><dt>Recorded</dt><dd>{r.started.replace("T", " ").replace("+00:00", " UTC")}</dd></div>
         <div><dt>Model calls</dt><dd>{r.attempts.length}</dd></div>

@@ -69,7 +69,7 @@ export function Review({ data, scenario }: { data: CaseData; scenario: Scenario 
   const caseLink = {caseId:data.id, tab:"oaf", run: data.runs[0].run} as const;
   return <section className="review" aria-label="Check the certificate">
     <NavLink className="extract" to={caseLink} opts={{select:path, scroll:".pageview"}}>
-      <div className="source-caption"><FileText size={17}/> Mock {data.id} · {`p.${page}`} <span>Claude replay</span><Focus size={18}/></div>
+      <div className="source-caption"><FileText size={17}/> Mock {data.id} · {`p.${page}`} <span>Model replay</span><Focus size={18}/></div>
       <div className="slip" key={path}>
         {labels.map((label,i) => <div key={label}><span>{label}</span><strong>{values[i]}</strong></div>)}
       </div>
